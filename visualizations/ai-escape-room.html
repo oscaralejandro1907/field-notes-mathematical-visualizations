@@ -1,0 +1,1641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Vault — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE  a night heist in a bank vault: brass, glass and a neural glow; calm, cinematic, precise
+   IDEA   the AI module as a vault with eight dial locks; each lock is a quick game from a session
+   PICTURE a 3D vault door (rings, dial, glowing core) that follows the cursor; doors that swing open
+   COLOUR obsidian #06080d, brass #e0a94a, neural cyan #5ce1e6, signal green / red for right / wrong
+   TYPE   Big Shoulders Display (vault stencils), Instrument Serif italic (voice), Instrument Sans, JetBrains Mono */
+:root{
+  --bg:#06080d;--bg2:#0b0f18;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);
+  --ink:#eef1f7;--dim:#9aa3b5;--faint:#5f687a;
+  --brass:#e0a94a;--brass2:#ffd58a;--cyan:#5ce1e6;--cyan2:#a8f6f8;--ok:#46e2a0;--bad:#ff6b6b;--warn:#ffb547;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  --sans:"Instrument Sans","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+body.lockscroll{overflow:hidden}
+button{font:inherit;color:inherit}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-2%,-4%)}100%{transform:translate(0,0)}}
+.glowL{position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.22;z-index:0;pointer-events:none}
+.glowL.a{background:radial-gradient(circle,#e0a94a,transparent 60%);top:-25vmax;right:-20vmax}
+.glowL.b{background:radial-gradient(circle,#1d6f8a,transparent 60%);bottom:-30vmax;left:-25vmax}
+main,header,footer{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(18px,4vw)}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px max(18px,3vw);background:linear-gradient(180deg,rgba(6,8,13,.85),rgba(6,8,13,0));backdrop-filter:blur(6px)}
+.brand{font-family:var(--display);font-weight:900;letter-spacing:.14em;font-size:15px;text-transform:uppercase;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--brass);box-shadow:0 0 14px var(--brass)}
+.pill{font-family:var(--mono);font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(10,13,20,.6)}
+.pill b{color:var(--brass2);font-weight:600}
+.back{text-decoration:none;color:var(--dim)}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:30px;padding-top:80px;padding-bottom:40px}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;color:var(--brass);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(58px,9.5vw,132px);line-height:.86;margin:.18em 0 .12em;letter-spacing:.01em;text-transform:uppercase;background:linear-gradient(180deg,#fff 0%,#c9cfdb 55%,#7c8496 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--brass2);-webkit-text-fill-color:var(--brass2);letter-spacing:0;font-size:.62em;display:block;margin-top:.1em}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:34em}
+.slots{display:flex;gap:clamp(4px,1vw,8px);margin:28px 0 26px;max-width:470px}
+.slot{flex:1 1 0;max-width:54px;aspect-ratio:.82;border-radius:10px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.01));display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:clamp(22px,3vw,32px);color:var(--faint);position:relative;transition:.5s}
+.slot small{position:absolute;bottom:3px;font:500 9.5px var(--mono);color:var(--faint)}
+.slot.open{color:var(--brass2);border-color:var(--brass);box-shadow:0 0 22px rgba(224,169,74,.45),inset 0 0 14px rgba(224,169,74,.18);text-shadow:0 0 14px rgba(255,213,138,.8)}
+.slot.pop{animation:pop .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3) rotateY(180deg)}100%{transform:scale(1) rotateY(0)}}
+.cta{display:inline-flex;align-items:center;gap:12px;border:0;cursor:pointer;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;color:#1b1206;background:linear-gradient(180deg,var(--brass2),var(--brass));box-shadow:0 10px 40px rgba(224,169,74,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 16px 60px rgba(224,169,74,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.cta .arr{transition:transform .25s}.cta:hover .arr{transform:translateX(4px)}
+.ghost{background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:12px 20px;cursor:pointer;font-weight:600;transition:.25s}
+.ghost:hover{border-color:var(--cyan);box-shadow:0 0 24px rgba(92,225,230,.25)}
+.heroRow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* vault door */
+.stage{perspective:1400px;display:grid;place-items:center}
+.door{--rx:0deg;--ry:0deg;width:min(520px,82vw);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.door .ring{position:absolute;border-radius:50%;inset:var(--i);border:1px solid rgba(255,255,255,.14);transform:translateZ(var(--z))}
+.door .r0{--i:0%;--z:0px;background:radial-gradient(circle at 35% 30%,#232a38,#0c1018 70%);box-shadow:0 50px 120px rgba(0,0,0,.7),inset 0 0 60px rgba(0,0,0,.8),0 0 0 10px rgba(255,255,255,.02)}
+.door .r1{--i:6%;--z:18px;border:2px solid rgba(224,169,74,.35);background:repeating-conic-gradient(from 0deg,rgba(224,169,74,.55) 0 1.2deg,transparent 1.2deg 7.5deg);-webkit-mask:radial-gradient(circle,transparent 63%,#000 64%,#000 69%,transparent 70%);mask:radial-gradient(circle,transparent 63%,#000 64%,#000 69%,transparent 70%);animation:spin 60s linear infinite}
+.door .r2{--i:14%;--z:34px;background:radial-gradient(circle at 40% 35%,#2b3343,#111622 72%);box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.08)}
+.door .r3{--i:24%;--z:52px;border:1px dashed rgba(92,225,230,.35);animation:spin 40s linear infinite reverse}
+.door .r4{--i:31%;--z:66px;background:radial-gradient(circle at 40% 35%,#3a3f4b,#141924 75%);box-shadow:0 14px 40px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12)}
+.door .dial{position:absolute;inset:27%;border-radius:50%;transform:translateZ(70px) rotate(var(--da,0deg));transition:transform 1.25s cubic-bezier(.35,1.25,.45,1)}
+.door .dial::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.35) 0 .6deg,transparent .6deg 7.2deg);-webkit-mask:radial-gradient(circle,transparent 84%,#000 85%);mask:radial-gradient(circle,transparent 84%,#000 85%)}
+.dn{position:absolute;left:50%;top:50%;width:2em;height:2em;margin:-1em 0 0 -1em;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:clamp(12px,1.5vw,17px);color:rgba(255,213,138,.8);transition:color .3s,text-shadow .3s}
+.dn.hot{color:#fff;text-shadow:0 0 12px var(--cyan),0 0 24px var(--cyan)}
+.door .pointer{position:absolute;left:50%;top:24.5%;width:0;height:0;margin-left:-11px;border-left:11px solid transparent;border-right:11px solid transparent;border-top:16px solid var(--brass2);transform:translateZ(96px);filter:drop-shadow(0 0 8px var(--brass));transition:filter .3s}
+.door .pointer.flash{filter:drop-shadow(0 0 18px var(--cyan)) drop-shadow(0 0 30px var(--cyan))}
+.door.opening .r0{transform:translateZ(-60px) scale(1.04)}
+.door.opening .r2{transform:translateZ(80px) scale(1.06)}
+.door.opening .r4{transform:translateZ(150px) scale(1.1)}
+.door.opening .core{transform:translateZ(190px) scale(1.35);box-shadow:0 0 90px rgba(92,225,230,.9),0 0 240px rgba(255,213,138,.6),inset 0 0 40px rgba(255,255,255,.7)}
+.door .ring,.door .core{transition:transform 1.4s cubic-bezier(.2,.9,.2,1),box-shadow 1.4s}
+.slot.hit{color:#fff;border-color:var(--cyan);box-shadow:0 0 26px rgba(92,225,230,.7),inset 0 0 14px rgba(92,225,230,.3);text-shadow:0 0 14px var(--cyan)}
+.slot.flipL{animation:flipL .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes flipL{0%{transform:rotateY(90deg)}100%{transform:none}}
+body.running .hero .lede,body.running .heroRow,body.running .bar{opacity:.15;transition:opacity .6s}
+.caption{font:600 14px var(--mono);letter-spacing:.12em;color:var(--cyan2);min-height:1.6em;margin-top:-8px}
+.flash{position:fixed;inset:0;z-index:45;pointer-events:none;background:radial-gradient(circle at 70% 45%,rgba(255,240,210,.95),rgba(224,169,74,.4) 40%,transparent 70%);opacity:0}
+.flash.go{animation:flashA 1.6s ease-out}
+@keyframes flashA{15%{opacity:1}100%{opacity:0}}
+.praise{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 40%,rgba(30,22,8,.75),rgba(5,7,11,.92));backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .8s}
+.praise.on{opacity:1;pointer-events:auto}
+.praise .box{text-align:center;max-width:760px;display:grid;gap:14px;justify-items:center}
+.praise .box p{margin:0;font-size:clamp(17px,1.8vw,20px);color:#dfe4ee}
+.praise .lead{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.6vw,40px);color:#fff;line-height:1.15}
+
+.door .core{position:absolute;inset:39%;border-radius:50%;transform:translateZ(88px);display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(92,225,230,.35),rgba(10,30,40,.9) 70%);box-shadow:0 0 40px rgba(92,225,230,.45),0 0 120px rgba(92,225,230,.18),inset 0 0 30px rgba(92,225,230,.35);animation:breathe 4s ease-in-out infinite}
+.core b{font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,48px);line-height:1;color:#fff;text-shadow:0 0 18px var(--cyan)}
+.core span{display:block;font:600 10px var(--mono);letter-spacing:.18em;color:var(--cyan2);margin-top:4px}
+.door .bolt{position:absolute;width:6%;height:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a8,#9a6a1d);box-shadow:0 4px 10px rgba(0,0,0,.6);transform:translateZ(36px)}
+.door .handle{position:absolute;left:50%;top:50%;width:84%;height:4%;margin:-2% 0 0 -42%;transform:translateZ(60px) rotate(var(--hr,0deg));border-radius:999px;background:linear-gradient(180deg,#f3d18d,#9b6b21);box-shadow:0 10px 20px rgba(0,0,0,.5);opacity:.85;transition:transform 1.4s cubic-bezier(.3,1.4,.4,1)}
+@keyframes spin{to{transform:translateZ(var(--z)) rotate(360deg)}}
+@keyframes breathe{50%{box-shadow:0 0 60px rgba(92,225,230,.6),0 0 160px rgba(92,225,230,.25),inset 0 0 30px rgba(92,225,230,.5)}}
+
+/* sections */
+section{padding-block:clamp(60px,9vw,120px)}
+.reveal{opacity:0;translate:0 40px;filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),translate 1.1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.reveal.from-l{translate:-110px 0}.reveal.from-r{translate:110px 0}
+.reveal.in{opacity:1;translate:0 0;filter:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(38px,5.2vw,68px);line-height:.95;margin:.1em 0 .3em;letter-spacing:.01em}
+h2 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:400;color:var(--brass2)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.step{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(160deg,var(--glass2),var(--glass));position:relative;overflow:hidden}
+.step .n{font-family:var(--display);font-weight:900;font-size:56px;line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(224,169,74,.7)}
+.step h3{margin:.4em 0 .25em;font-size:18px}
+.step p{margin:0;color:var(--dim);font-size:15px}
+
+/* lock map */
+.hsec{position:relative}
+.sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;perspective:1500px}
+.mapHead{padding-inline:max(18px,4vw);max-width:1180px;margin:0 auto;width:100%}
+.track{display:flex;gap:26px;padding:22px max(18px,8vw) 34px;transform-style:preserve-3d;will-change:transform}
+.cardwrap{flex:0 0 clamp(270px,25vw,330px);transform-style:preserve-3d}
+.cardwrap .lock{min-height:320px;height:100%}
+.progress{height:3px;margin:0 max(18px,4vw);border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;max-width:1180px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--brass));box-shadow:0 0 10px var(--cyan)}
+.band{position:relative;z-index:2;overflow:hidden;padding:18px 0;border-block:1px solid rgba(255,255,255,.06);background:linear-gradient(90deg,rgba(224,169,74,.04),rgba(92,225,230,.05))}
+.band .bt{display:flex;gap:42px;white-space:nowrap;font-family:var(--display);font-weight:900;font-size:clamp(34px,6vw,76px);text-transform:uppercase;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);will-change:transform}
+.band .bt>*{flex:none}
+.band .bt b{color:rgba(224,169,74,.85);-webkit-text-stroke:0;text-shadow:0 0 24px rgba(224,169,74,.4)}
+.band.rev .bt{-webkit-text-stroke:1px rgba(92,225,230,.28)}
+.hero>div:first-child,.stage{will-change:transform}
+.lock{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;position:relative;text-align:left;cursor:pointer;border-radius:20px;padding:20px 20px 18px;min-height:250px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015));transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.lock::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(92,225,230,.18),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.lock:hover::before{opacity:1}
+.lock:hover{border-color:rgba(92,225,230,.5);box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 40px rgba(92,225,230,.15)}
+.lock .top{display:flex;justify-content:space-between;align-items:center;transform:translateZ(30px)}
+.lock .num{font-family:var(--display);font-weight:900;font-size:46px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.45)}
+.lock .ses{font:600 11.5px var(--mono);letter-spacing:.12em;color:var(--cyan2);border:1px solid rgba(92,225,230,.35);border-radius:999px;padding:3px 9px}
+.lock h3{margin:6px 0 0;font-size:19px;line-height:1.2;transform:translateZ(24px)}
+.lock .game{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--brass2);transform:translateZ(20px)}
+.lock .st{margin-top:auto;display:flex;align-items:center;gap:8px;font:600 12.5px var(--mono);color:var(--dim);transform:translateZ(16px)}
+.lock .ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2)}
+.lock.locked{cursor:not-allowed;opacity:.45;filter:saturate(.3)}
+.lock.locked:hover{border-color:var(--line);box-shadow:none}
+.lock.current{border-color:rgba(224,169,74,.6);box-shadow:0 0 0 1px rgba(224,169,74,.25),0 0 50px rgba(224,169,74,.18)}
+.lock.current .ico{border-color:var(--brass);color:var(--brass2);animation:pulse 2s infinite}
+.lock.done{border-color:rgba(70,226,160,.35)}
+.lock.done .ico{background:rgba(70,226,160,.15);border-color:var(--ok);color:var(--ok)}
+.lock .letter{position:absolute;right:16px;bottom:8px;font-family:var(--display);font-weight:900;font-size:92px;line-height:1;color:rgba(224,169,74,.0);transition:.5s;transform:translateZ(10px)}
+.lock.done .letter{color:rgba(255,213,138,.22);text-shadow:0 0 30px rgba(224,169,74,.35)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(224,169,74,0),0 0 18px rgba(224,169,74,.6)}}
+
+/* chamber (lock overlay) */
+.chamber{position:fixed;inset:0;z-index:40;background:rgba(5,7,11,.82);backdrop-filter:blur(16px) saturate(1.2);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .45s}
+.chamber.on{opacity:1;pointer-events:auto}
+.cin{max-width:1040px;margin:0 auto;padding:22px max(16px,3vw) 70px;transform:perspective(1200px) translateZ(-120px) rotateX(6deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.chamber.on .cin{transform:none}
+.chead{display:flex;align-items:flex-start;gap:clamp(14px,2vw,24px);margin-bottom:16px}
+.chead .num{flex:none}
+.chead .num{font-family:var(--display);font-weight:900;font-size:clamp(54px,8vw,84px);line-height:.85;color:transparent;-webkit-text-stroke:1.2px var(--brass)}
+.chead h2{font-size:clamp(30px,4.4vw,50px);margin:0}
+.chead .meta{font:600 12px var(--mono);letter-spacing:.14em;color:var(--cyan2);text-transform:uppercase}
+.x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--glass);cursor:pointer;font-size:20px}
+.x:hover{border-color:var(--cyan)}
+.remind{border-left:0;border-radius:14px;padding:12px 16px;background:linear-gradient(90deg,rgba(92,225,230,.12),rgba(92,225,230,.02));color:#d7f7f8;font-size:15px;margin-bottom:18px}
+.remind b{font:600 11px var(--mono);letter-spacing:.16em;color:var(--cyan);margin-right:8px}
+.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));padding:clamp(16px,2.4vw,26px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.mission{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.4vw,27px);line-height:1.25;margin:0 0 14px;color:#fff}
+.sub{color:var(--dim);font-size:15px;margin:0 0 14px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.col{flex:1 1 300px}
+.btn{cursor:pointer;border:1px solid var(--line2);background:rgba(255,255,255,.05);border-radius:14px;padding:12px 16px;font-weight:600;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s;text-align:left}
+.btn:hover:not(:disabled){border-color:var(--cyan);box-shadow:0 0 26px rgba(92,225,230,.22);transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.gold{background:linear-gradient(180deg,var(--brass2),var(--brass));color:#1b1206;border:0;box-shadow:0 8px 30px rgba(224,169,74,.35)}
+.btn.sel{border-color:var(--brass);background:rgba(224,169,74,.14);box-shadow:0 0 22px rgba(224,169,74,.25)}
+.btn.right{border-color:var(--ok);background:rgba(70,226,160,.13);box-shadow:0 0 24px rgba(70,226,160,.25)}
+.btn.wrong{border-color:var(--bad);background:rgba(255,107,107,.12)}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.msg{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:15px;display:none}
+.msg.show{display:block;animation:fadeUp .4s}
+.msg.ok{background:rgba(70,226,160,.12);border:1px solid rgba(70,226,160,.5)}
+.msg.no{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.45)}
+.msg.info{background:rgba(92,225,230,.08);border:1px solid rgba(92,225,230,.35)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hintb{background:none;border:0;color:var(--cyan2);cursor:pointer;text-decoration:underline dotted;padding:6px 0;font-size:14.5px}
+.tag{font:600 11.5px var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--dim);display:inline-block}
+.mono{font-family:var(--mono)}
+.big{font-family:var(--display);font-weight:900;font-size:clamp(40px,6vw,64px);line-height:1}
+
+/* G1 chinese room */
+.rulebook{background:linear-gradient(160deg,#f2e6cc,#d9c9a6);color:#2a2115;border-radius:14px;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 0 40px rgba(120,80,20,.18);transform:rotate(-1.2deg)}
+.rulebook h4{margin:0 0 8px;font:700 13px var(--mono);letter-spacing:.14em}
+.rule{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(42,33,21,.25);font-size:15px}
+.rule .cn{font-size:22px;letter-spacing:.06em;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.note{background:#fdf8ee;color:#1d1710;border-radius:6px;padding:18px;text-align:center;font-size:34px;letter-spacing:.1em;box-shadow:0 16px 40px rgba(0,0,0,.5);animation:slideIn .7s cubic-bezier(.2,.8,.2,1);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+@keyframes slideIn{from{transform:translateX(60px) rotate(6deg);opacity:0}to{transform:none;opacity:1}}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tiles .btn{font-size:26px;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.08em;padding:12px 18px}
+
+/* G2 doors */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);perspective:900px;margin:8px 0 6px}
+.dwrap{display:grid;gap:10px;justify-items:center}
+.dframe{position:relative;width:100%;max-width:190px;aspect-ratio:.62;border-radius:14px 14px 6px 6px;background:radial-gradient(circle at 50% 40%,#16303a,#06090f 75%);border:2px solid rgba(224,169,74,.4);box-shadow:inset 0 0 40px rgba(0,0,0,.9),0 0 30px rgba(224,169,74,.12);display:grid;place-items:center;overflow:visible;cursor:pointer}
+.dframe:disabled{cursor:default}
+.dframe .rw{font-family:var(--display);font-weight:900;font-size:clamp(34px,5vw,56px);opacity:0;transition:opacity .3s .2s}
+.dframe.open .rw{opacity:1}
+.dleaf{position:absolute;inset:0;border-radius:12px 12px 4px 4px;transform-origin:left center;transition:transform .7s cubic-bezier(.3,1,.4,1);background:linear-gradient(90deg,#3a2f22,#5a4630 45%,#4a3a28);box-shadow:inset 0 0 0 6px rgba(0,0,0,.2),inset 0 0 0 7px rgba(224,169,74,.25);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:clamp(40px,6vw,70px);color:rgba(255,213,138,.85);text-shadow:0 0 20px rgba(224,169,74,.6);backface-visibility:hidden}
+.dleaf::after{content:"";position:absolute;right:12%;top:52%;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a8,#9a6a1d)}
+.dframe:hover .dleaf{box-shadow:inset 0 0 0 6px rgba(0,0,0,.2),inset 0 0 0 7px rgba(255,213,138,.7),0 0 34px rgba(224,169,74,.45)}
+.dframe.open .dleaf{transform:rotateY(-105deg)}
+.hist{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:26px}
+.hist span{font:600 12px var(--mono);padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.06)}
+.hist .p{color:var(--ok)}.hist .m{color:var(--bad)}
+.avg{font:600 13px var(--mono);color:var(--dim)}
+.avg b{color:var(--ink)}
+.score{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+
+/* G3 tree */
+.line{position:relative;height:250px;margin:10px 6px 0}
+.axis{position:absolute;left:0;right:0;bottom:36px;height:2px;background:var(--line2)}
+.tick{position:absolute;bottom:8px;transform:translateX(-50%);font:600 13px var(--mono);color:var(--dim)}
+.zone{position:absolute;top:0;bottom:38px;right:0;background:linear-gradient(180deg,rgba(224,169,74,.16),rgba(224,169,74,.04));border-left:2px solid var(--brass);transition:left .35s cubic-bezier(.2,.8,.2,1);border-radius:0 12px 12px 0}
+.zone span{position:absolute;top:8px;left:10px;font:700 11.5px var(--mono);letter-spacing:.12em;color:var(--brass2);white-space:nowrap}
+.nozone{position:absolute;top:8px;left:8px;font:700 11.5px var(--mono);letter-spacing:.12em;color:var(--dim)}
+.cust{position:absolute;transform:translateX(-50%);width:clamp(52px,8vw,70px);text-align:center;transition:.3s}
+.cust .dot{width:34px;height:34px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;border:2px solid transparent;transition:.3s}
+.cust .dot.y{background:linear-gradient(160deg,#ffd58a,#b9822b);color:#1b1206}
+.cust .dot.n{background:#2a3242;color:#c8cfdb}
+.cust.err .dot{border-color:var(--bad);box-shadow:0 0 0 4px rgba(255,107,107,.18),0 0 18px rgba(255,107,107,.6)}
+.cust small{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--brass);height:28px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--dim)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* G4 posters */
+.posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.poster{position:relative;border-radius:14px;aspect-ratio:.7;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;cursor:pointer;border:1px solid var(--line2);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;text-align:left}
+.poster:hover{transform:translateY(-4px) rotateX(4deg);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 30px rgba(92,225,230,.2)}
+.poster .t{font-family:var(--display);font-weight:900;font-size:clamp(18px,2.3vw,26px);line-height:.95;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.poster .tags{display:flex;gap:4px;flex-wrap:wrap}
+.poster .tags span{font:600 10.5px var(--mono);padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2)}
+.poster .tags span.hot{background:var(--brass);color:#1b1206;border-color:var(--brass2)}
+.poster .sc{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);border:1px solid var(--line2);font-family:var(--display);font-weight:900;font-size:22px;opacity:0;transform:scale(.4);transition:.4s cubic-bezier(.2,1.6,.4,1)}
+.poster.scanned .sc{opacity:1;transform:none}
+.poster.sel{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),0 0 40px rgba(224,169,74,.4)}
+.poster.small{aspect-ratio:auto;min-height:104px;padding-top:34px;cursor:default}
+.poster.small:hover{transform:none;box-shadow:none}
+.poster .badge{position:absolute;top:8px;left:8px;font:700 11px var(--mono);padding:2px 7px;border-radius:6px}
+.meter{display:grid;gap:7px}
+.mrow{display:grid;grid-template-columns:110px minmax(0,1fr) 22px;gap:10px;align-items:center;font-size:14px}
+.mbar{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--brass2));box-shadow:0 0 12px var(--brass)}
+
+/* G5 neuron */
+.plot{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:0 auto}
+.sl{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;align-items:center;gap:10px;margin:6px 0}
+.sl b{font-family:var(--mono)}
+.sl output{font:600 16px var(--mono);text-align:right;color:var(--brass2)}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.app{border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13px}
+.app.ok{border-color:rgba(70,226,160,.5);background:rgba(70,226,160,.08)}
+.app.ko{border-color:rgba(255,107,107,.5);background:rgba(255,107,107,.08)}
+.app b{font-family:var(--mono)}
+.meterbig{display:flex;align-items:baseline;gap:8px}
+
+/* G6 llm + call */
+.screen{border-radius:16px;background:#0a0e15;border:1px solid var(--line2);padding:16px;font-family:var(--mono);font-size:15px;min-height:120px;line-height:1.6}
+.screen .u{color:var(--dim)}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--cyan);vertical-align:-3px;animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.probs{display:grid;gap:8px;margin-top:12px}
+.prob{display:grid;grid-template-columns:120px minmax(0,1fr) 52px;gap:10px;align-items:center;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.03);transition:.2s;text-align:left}
+.prob:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(92,225,230,.2)}
+.prob .pb{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.prob .pb i{display:block;height:100%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.phone{max-width:380px;margin:0 auto;border-radius:30px;padding:22px;background:linear-gradient(180deg,#141a26,#0a0d14);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03);text-align:center}
+.avatar{width:96px;height:96px;margin:8px auto 10px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:36px;background:linear-gradient(160deg,#4d6a8a,#24344a);box-shadow:0 0 0 0 rgba(92,225,230,.6);animation:ring 1.6s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(92,225,230,0)}100%{box-shadow:0 0 0 0 rgba(92,225,230,0)}}
+.bubble{background:rgba(255,255,255,.07);border-radius:16px;padding:12px 14px;text-align:left;font-size:15px;margin:12px 0}
+.callbtns{display:grid;gap:8px}
+
+/* G7 agent */
+.slotsA{display:grid;gap:8px}
+.aslot{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;border:1px dashed var(--line2);border-radius:12px;padding:9px 12px;min-height:50px;font-size:14.5px;transition:.3s}
+.aslot b{font:700 11.5px var(--mono);letter-spacing:.12em;color:var(--cyan2)}
+.aslot.filled{border-style:solid;border-color:rgba(224,169,74,.5);background:rgba(224,169,74,.07)}
+.aslot.lockedS{opacity:.5}
+.aslot.glow{border-color:var(--brass);box-shadow:0 0 26px rgba(224,169,74,.35)}
+.pool{display:grid;gap:8px}
+.pool .btn{font-weight:500;font-size:14.5px}
+.chat{display:grid;gap:8px;margin-top:12px}
+.cb{max-width:85%;border-radius:14px;padding:9px 13px;font-size:14.5px;animation:fadeUp .4s}
+.cb.s{justify-self:end;background:rgba(92,225,230,.14);border:1px solid rgba(92,225,230,.3)}
+.cb.a{justify-self:start;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.verdict{font:700 13px var(--mono);letter-spacing:.12em;padding:4px 10px;border-radius:8px;display:inline-block;margin-top:6px}
+.verdict.f{color:var(--bad);border:1px solid var(--bad)}.verdict.p{color:var(--ok);border:1px solid var(--ok)}
+
+/* G8 board */
+.claims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.claim{position:relative;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(255,255,255,.035);font-size:15px;transition:.25s;overflow:hidden}
+.claim:hover{border-color:var(--cyan)}
+.claim .stamp{position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(-12deg) scale(1.6);font:900 14px var(--display);letter-spacing:.12em;color:var(--bad);border:2px solid var(--bad);border-radius:6px;padding:2px 8px;opacity:0;transition:.3s cubic-bezier(.2,1.6,.4,1)}
+.claim.flag{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.08);padding-right:110px}
+.claim.flag .stamp{opacity:1;transform:translateY(-50%) rotate(-12deg) scale(1)}
+.claim.miss{border-color:var(--warn);box-shadow:0 0 22px rgba(255,181,71,.3)}
+.claim .why{display:block;font-size:13.5px;color:var(--dim);margin-top:6px}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;max-width:520px;margin:12px 0}
+.dots i{aspect-ratio:1;border-radius:50%;background:#2a3242;transition:background .3s,box-shadow .3s}
+.dots i.h{background:var(--brass);box-shadow:0 0 8px var(--brass)}
+.dots i.g{background:var(--ok)}
+.dots i.r{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+
+/* checkpoint */
+.cp{margin-top:22px}
+.cp .q{font-size:clamp(18px,2vw,21px);font-weight:600;margin:0 0 12px}
+.opts{display:grid;gap:9px}
+.opts .btn{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.opts .k{font:700 13px var(--mono);color:var(--brass2);flex:none;padding-top:2px}
+.conf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+.conf span{font-weight:600;font-size:14.5px;margin-right:4px}
+.conf .btn{padding:8px 14px;border-radius:999px;font-size:14px}
+
+/* opened */
+.opened{text-align:center;display:grid;justify-items:center;gap:10px;padding:30px 0}
+.opened .L{font-family:var(--display);font-weight:900;font-size:clamp(120px,22vw,220px);line-height:.9;color:var(--brass2);text-shadow:0 0 40px rgba(224,169,74,.7),0 0 120px rgba(224,169,74,.35);animation:drop 1s cubic-bezier(.2,1.5,.4,1)}
+@keyframes drop{from{transform:translateY(-60px) scale(.3) rotateX(80deg);opacity:0}to{transform:none;opacity:1}}
+
+/* final */
+#final{display:none}
+#final.show{display:block}
+.word{display:flex;justify-content:center;gap:clamp(4px,1vw,12px);flex-wrap:wrap;margin:16px 0 10px;perspective:800px}
+.word span{font-family:var(--display);font-weight:900;font-size:clamp(46px,9vw,120px);line-height:1;color:var(--brass2);text-shadow:0 0 30px rgba(224,169,74,.6);display:inline-block;animation:flip 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
+.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.q4{border-radius:16px;padding:16px;border:1px solid var(--line)}
+.q4 .n{font-family:var(--display);font-weight:900;font-size:46px;line-height:1}
+.q4.a{background:rgba(70,226,160,.09);border-color:rgba(70,226,160,.4)}.q4.b{background:rgba(92,225,230,.08);border-color:rgba(92,225,230,.35)}
+.q4.c{background:rgba(255,107,107,.09);border-color:rgba(255,107,107,.45)}.q4.d{background:rgba(255,181,71,.08);border-color:rgba(255,181,71,.4)}
+.q4 p{margin:2px 0 0;color:var(--dim);font-size:14.5px}
+.cert{margin-top:22px;border-radius:22px;padding:clamp(22px,4vw,40px);text-align:center;border:1px solid rgba(224,169,74,.6);background:radial-gradient(circle at 50% 0%,rgba(224,169,74,.16),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));box-shadow:0 0 60px rgba(224,169,74,.15)}
+.cert .nm{font-family:var(--serif);font-style:italic;font-size:clamp(34px,5vw,54px);line-height:1.1;color:#fff}
+.nameIn{font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);width:min(340px,100%)}
+.review{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--dim)}
+footer{padding:40px 0 60px;color:var(--faint);font-size:13px;text-align:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ---- motion layer ---- */
+.title{background:none}
+.title em .ln{white-space:normal}
+.title .ln{display:block;overflow:hidden;padding:.1em .14em .06em;margin:-.1em 0 0 -.14em;white-space:nowrap}
+.title .in{display:inline-block;transform:translateY(110%) rotate(4deg);animation:rise 1.1s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--d,0s) + .2s);background:linear-gradient(100deg,#fff 0%,#c9cfdb 40%,#fff6df 50%,#c9cfdb 60%,#7c8496 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.title em .in{background:none;-webkit-text-fill-color:var(--brass2);color:var(--brass2)}
+.title .ln:not(em .ln) .in{animation:rise 1.1s cubic-bezier(.2,.9,.2,1) forwards,sheen 6s linear 1.6s infinite;animation-delay:calc(var(--d,0s) + .2s),calc(var(--d,0s) + 1.6s)}
+@keyframes rise{to{transform:none}}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-130% 0}}
+h2 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+h2 .wi{display:inline-block;transform:translateY(105%) rotateX(-60deg);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i) * 55ms)}
+.reveal.in .wi,h2.in .wi{transform:none}
+.stage .door{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{translate:0 -14px}}
+#deco{position:fixed;inset:0;z-index:1;pointer-events:none}
+.dk{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);will-change:transform;opacity:.55}
+.dk::before{content:"";position:absolute;inset:0;border-radius:50%;animation:spin2 var(--sp) linear infinite var(--dir,normal)}
+.dk.gear::before{background:repeating-conic-gradient(rgba(224,169,74,.55) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,transparent 52%,#000 53%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 52%,#000 53%,#000 70%,transparent 71%)}
+.dk.ring2::before{border:1px solid rgba(92,225,230,.35);box-shadow:0 0 30px rgba(92,225,230,.15),inset 0 0 30px rgba(92,225,230,.08);background:repeating-conic-gradient(rgba(92,225,230,.5) 0 1deg,transparent 1deg 15deg);-webkit-mask:radial-gradient(circle,transparent 90%,#000 91%);mask:radial-gradient(circle,transparent 90%,#000 91%)}
+.dk.hexn::before{border-radius:0;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);background:linear-gradient(160deg,rgba(255,213,138,.25),rgba(92,225,230,.08));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+@keyframes spin2{to{transform:rotate(360deg)}}
+#spot{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(520px circle at var(--x,50%) var(--y,30%),rgba(224,169,74,.10),rgba(92,225,230,.05) 35%,transparent 60%)}
+#cur,#ring{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+#cur{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:var(--brass2);box-shadow:0 0 12px var(--brass)}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(255,213,138,.6)}
+body.hasCursor #cur,body.hasCursor #ring{opacity:1}
+body.hot #ring{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--cyan);background:rgba(92,225,230,.08)}
+.shutter{position:fixed;top:0;bottom:0;width:50.5%;z-index:80;pointer-events:none;background:linear-gradient(90deg,#141a24,#232b38 45%,#151b26),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px);background-blend-mode:overlay;box-shadow:0 0 60px rgba(0,0,0,.8);transition:transform .45s cubic-bezier(.7,0,.3,1)}
+.shutter.l{left:0;transform:translateX(calc(-100% - min(18vh,150px) - 30px));border-right:2px solid rgba(224,169,74,.5)}
+.shutter.r{right:0;transform:translateX(calc(100% + min(18vh,150px) + 30px));border-left:2px solid rgba(224,169,74,.5)}
+.shutter span{position:absolute;top:50%;width:min(36vh,300px);aspect-ratio:1;margin-top:calc(min(36vh,300px) / -2);border-radius:50%;border:2px solid rgba(224,169,74,.6);background:repeating-conic-gradient(rgba(224,169,74,.45) 0 2deg,transparent 2deg 12deg),radial-gradient(circle,#1b2230 55%,#0c1018);box-shadow:0 0 40px rgba(224,169,74,.25)}
+.shutter.l span{right:calc(min(36vh,300px) / -2)}.shutter.r span{left:calc(min(36vh,300px) / -2)}
+body.shut .shutter{transform:none}
+body.shut .shutter span{animation:spin2 .9s cubic-bezier(.3,.8,.3,1)}
+.chamber.on .cin>*{animation:stag .7s cubic-bezier(.2,.9,.2,1) both}
+.chamber.on .cin>*:nth-child(2){animation-delay:.08s}.chamber.on .cin>*:nth-child(3){animation-delay:.16s}
+@keyframes stag{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+.cardwrap{animation:bob 6s ease-in-out infinite;animation-delay:calc(var(--k) * -.8s)}
+@keyframes bob{50%{translate:0 -10px}}
+.lock .num{transition:-webkit-text-stroke .3s,color .3s}
+.lock:hover .num{color:rgba(224,169,74,.25);-webkit-text-stroke:1px var(--brass2)}
+.cta,.ghost{will-change:transform}
+.cta::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:1px solid rgba(255,213,138,.6);animation:halo 2.4s ease-out infinite;pointer-events:none}
+.cta{position:relative}
+@keyframes halo{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.25,1.6)}}
+.avg b.bump{animation:bump .8s ease-out}
+@keyframes bump{from{color:var(--brass2);text-shadow:0 0 14px var(--brass)}}
+.step{transition:transform .4s,border-color .4s,box-shadow .4s}
+.step:hover{transform:translateY(-8px) rotate(-1deg);border-color:rgba(224,169,74,.5);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px rgba(224,169,74,.15)}
+.step .n{transition:color .4s}.step:hover .n{color:rgba(224,169,74,.3)}
+.panel{transition:box-shadow .4s}
+.btn,.dframe,.poster,.claim,.prob{will-change:transform}
+@media (hover:none){#cur,#ring,#spot{display:none}}
+
+/* ---------- 3D mode ---------- */
+#scene{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
+#ui3,#spacer{display:none}
+body.webgl #ui3{display:block}
+body.webgl #spacer{display:block;height:1100vh}
+body.webgl .hero,body.webgl #how,body.webgl #map,body.webgl .band,body.webgl #deco,body.webgl #net,body.webgl .glowL,body.webgl #spot{display:none}
+body.webgl #final{position:relative;z-index:3;background:linear-gradient(180deg,rgba(6,8,13,0),rgba(6,8,13,.94) 160px);padding-top:200px}
+body.webgl footer{position:relative;z-index:3;background:rgba(6,8,13,.94)}
+#ui3>*{position:fixed;z-index:4}
+.intro3{left:max(18px,6vw);top:50%;translate:0 -50%;max-width:min(620px,88vw);transition:opacity .2s}
+.intro3 .lede{margin:18px 0 22px;text-shadow:0 2px 20px rgba(0,0,0,.9)}
+.intro3::before{content:"";position:absolute;inset:-18vh -30vw -18vh -12vw;z-index:-1;background:radial-gradient(ellipse at 30% 50%,rgba(4,6,10,.82),rgba(4,6,10,.5) 45%,transparent 70%);pointer-events:none}
+.end3::before{content:"";position:absolute;inset:-6vh -14vw;z-index:-1;background:radial-gradient(ellipse at 50% 40%,rgba(4,6,10,.78),transparent 70%)}
+.scrollhint{display:flex;align-items:center;gap:12px;margin-top:26px;font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan2)}
+.scrollhint i{width:22px;height:34px;border:1.5px solid var(--cyan2);border-radius:12px;position:relative}
+.scrollhint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--cyan2);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{60%{transform:translateY(10px);opacity:0}}
+.how3{left:50%;bottom:12vh;translate:-50% 0;width:min(1000px,92vw);opacity:0;pointer-events:none}
+.how3row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.how3row div{border:1px solid var(--line2);border-radius:16px;padding:14px 16px;background:rgba(10,14,22,.62);backdrop-filter:blur(10px);display:grid;gap:4px;font-size:14.5px;color:#d8dde8}
+.how3row b{font-family:var(--display);font-weight:900;font-size:30px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--brass2)}
+.end3{left:50%;top:7vh;translate:-50% 0;text-align:center;opacity:0;pointer-events:none;width:min(640px,92vw);display:grid;gap:12px;justify-items:center}
+.end3 h2{margin:0;font-size:clamp(30px,4vw,48px);text-shadow:0 4px 30px rgba(0,0,0,.9)}
+.end3 p{margin:0;color:#d8dde8;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+#tags{position:fixed;inset:0;pointer-events:none;z-index:4}
+.tag3{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;text-align:left;border:1px solid var(--line2);border-radius:16px;padding:12px 14px;min-width:210px;max-width:250px;background:rgba(8,12,20,.66);backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.45);transition:border-color .3s,box-shadow .3s;display:grid;gap:3px;will-change:transform,opacity}
+.tag3:hover,.tag3.hov{border-color:var(--cyan);box-shadow:0 0 30px rgba(92,225,230,.3),0 18px 40px rgba(0,0,0,.45)}
+.tag3 .tn{font:600 11.5px var(--mono);letter-spacing:.14em;color:var(--cyan2)}
+.tag3 .tt{font-weight:700;font-size:16px;line-height:1.2}
+.tag3 .tg{font-family:var(--serif);font-style:italic;color:var(--brass2);font-size:17px}
+.tag3 .ts{font:600 11.5px var(--mono);letter-spacing:.12em;margin-top:4px}
+.tag3.ready .ts{color:var(--brass2)}.tag3.locked .ts{color:var(--bad)}.tag3.open .ts{color:var(--ok)}
+.tag3.locked{opacity:.75}
+.tag3.cur{border-color:rgba(224,169,74,.7);box-shadow:0 0 30px rgba(224,169,74,.25),0 18px 40px rgba(0,0,0,.45)}
+.hud3{left:50%;bottom:18px;translate:-50% 0;display:grid;justify-items:center;gap:6px;pointer-events:none}
+.hud3 .slots{margin:0;max-width:none;gap:6px}
+.hud3 .slot{flex:0 0 auto;width:40px;font-size:22px;background:rgba(8,12,20,.6);backdrop-filter:blur(8px)}
+.hud3 .caption{margin:0}
+body.webgl.lockscroll #ui3 .intro3,body.webgl.lockscroll #how3,body.webgl.lockscroll #tags{opacity:0!important}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);text-align:left;padding-top:90px}
+  .stage{order:-1}.door{width:min(360px,78vw)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sticky{position:relative;height:auto;padding-block:60px}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px}
+  .cardwrap{flex:0 0 min(78%,320px);scroll-snap-align:center}
+  .cardwrap .lock{min-height:260px}
+  .progress{display:none}
+  .posters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .steps,.claims{grid-template-columns:minmax(0,1fr)}
+  .lock{min-height:190px}
+  .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quad{grid-template-columns:minmax(0,1fr)}
+  .mrow{grid-template-columns:90px minmax(0,1fr) 22px}
+  .prob{grid-template-columns:92px minmax(0,1fr) 46px}
+  .bar .pill.hide{display:none}
+  .how3row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tag3{min-width:170px;max-width:190px;padding:9px 11px}.tag3 .tt{font-size:14px}.tag3 .tg{font-size:15px}
+  .hud3 .slot{width:32px;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;translate:0 0;filter:none}
+  .title .in,h2 .wi{transform:none!important;animation:none!important}
+  #deco,#cur,#ring,#spot{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="glowL a"></div><div class="glowL b"></div><div class="grain" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="deco" aria-hidden="true">
+  <i class="dk gear" data-d="40" style="left:6%;top:18%;--s:140px;--sp:38s"></i>
+  <i class="dk ring2" data-d="70" style="left:84%;top:62%;--s:220px;--sp:60s"></i>
+  <i class="dk gear" data-d="25" style="left:72%;top:8%;--s:70px;--sp:22s;--dir:reverse"></i>
+  <i class="dk hexn" data-d="55" style="left:12%;top:74%;--s:90px;--sp:30s"></i>
+  <i class="dk ring2" data-d="20" style="left:44%;top:46%;--s:46px;--sp:14s;--dir:reverse"></i>
+  <i class="dk hexn" data-d="85" style="left:92%;top:26%;--s:54px;--sp:26s"></i>
+</div>
+<div id="spot" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+<div class="shutter l" id="shL" aria-hidden="true"><span></span></div><div class="shutter r" id="shR" aria-hidden="true"><span></span></div>
+
+<header class="bar">
+  <div class="brand"><i></i>The AI Vault</div>
+  <span class="pill hide">Locks <b id="hOpen">0</b>/8</span>
+  <span class="pill">Points <b id="hPts">0</b></span>
+  <a class="pill back" id="back" href="../index.html" hidden>← Field Notes</a>
+</header>
+
+<div id="ui3" aria-live="polite">
+  <div class="intro3" id="intro3">
+    <h1 class="title"><span class="ln"><span class="in">The AI</span></span><span class="ln"><span class="in" style="--d:.12s">Vault</span></span><em><span class="ln"><span class="in" style="--d:.3s">eight locks, one word</span></span></em></h1>
+    <p class="lede">Eight sessions of AI are locked inside this network. Travel through its layers: each glowing portal is a lock with one quick game. Every lock you open gives you one number of the code.</p>
+    <div class="heroRow"><button class="cta" id="enter3">Enter the vault <span class="arr">→</span></button></div>
+    <div class="scrollhint"><i></i>Scroll to travel in</div>
+  </div>
+  <div class="how3" id="how3">
+    <div class="kicker">How it works</div>
+    <div class="how3row">
+      <div><b>01</b><span>Click a portal to open its lock. Open them in order.</span></div>
+      <div><b>02</b><span>Play the quick game: one or two moves.</span></div>
+      <div><b>03</b><span>Tap “I'm sure” or “Not sure”, then answer the checkpoint.</span></div>
+      <div><b>04</b><span>Collect 8 code numbers. The neural core at the end does the rest.</span></div>
+    </div>
+  </div>
+  <div class="end3" id="end3"></div>
+  <div id="tags"></div>
+  <div class="hud3" id="hud3"></div>
+</div>
+<main>
+  <div id="spacer" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div>
+      <h1 class="title"><span class="ln"><span class="in">The AI</span></span><span class="ln"><span class="in" style="--d:.12s">Vault</span></span><em><span class="ln"><span class="in" style="--d:.3s">eight locks, one word</span></span></em></h1>
+      <p class="lede reveal d2">Eight sessions of AI are sealed inside this vault. Each lock opens with one quick game you already played in class. Each lock you open gives you one number of the vault code. Collect all eight, and the vault reveals the word that matters most when you work with AI.</p>
+      <div class="slots reveal d2" id="slots" aria-label="Code numbers found"></div><div class="caption" id="cap" aria-live="polite"></div>
+      <div class="heroRow reveal d3">
+        <button class="cta" id="enter">Enter the vault <span class="arr">→</span></button>
+        <button class="ghost" id="howBtn">How it works</button>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="door" id="door">
+        <div class="ring r0"></div><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+        <div class="handle" id="handle"></div>
+        <div class="dial" id="dial"></div><div class="pointer" id="ptr"></div>
+        <div class="core"><div><b id="coreN">0/8</b><span>LOCKS OPEN</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" aria-hidden="true"><div class="bt" id="band1"></div></div>
+
+  <section class="wrap" id="how">
+    <div class="kicker reveal">How it works</div>
+    <h2 class="reveal d1">Play, decide, <em>then trust your judgment</em></h2>
+    <div class="steps">
+      <div class="step reveal from-l"><div class="n">01</div><h3>Open a lock</h3><p>Each lock is one session, from 21 to 28. A one-line reminder waits at the door.</p></div>
+      <div class="step reveal from-l d1"><div class="n">02</div><h3>Play the quick game</h3><p>Doors, rulebooks, a decision tree, a neuron… One or two moves, no long rounds.</p></div>
+      <div class="step reveal from-r d2"><div class="n">03</div><h3>Say how sure you are</h3><p>Each lock ends with one checkpoint. Tap “I'm sure” or “Not sure” before you answer.</p></div>
+      <div class="step reveal from-r d3"><div class="n">04</div><h3>Crack the code</h3><p>Eight numbers. The vault dials them, opens, and shows the word. Then your confidence map.</p></div>
+    </div>
+  </section>
+
+  <div class="band rev" aria-hidden="true"><div class="bt" id="band2"></div></div>
+
+  <section class="hsec" id="map">
+    <div class="sticky" id="sticky">
+      <div class="mapHead"><div class="kicker reveal from-l">The vault</div>
+      <h2 class="reveal from-l d1">Eight locks. <em>Open them in order.</em></h2>
+      <p class="sub reveal from-r d2">Not graded, nothing uploaded. Your progress stays in this browser, so you can finish later.</p></div>
+      <div class="track" id="grid"></div>
+      <div class="progress"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="final" aria-live="polite"></section>
+</main>
+<footer class="wrap">Field Notes · Mathematics and Data Science · Sessions 21–28. Names, companies and cases inside the games are invented for practice unless a real case is named.</footer>
+
+<div class="flash" id="flash"></div>
+<div class="praise" id="praise" role="dialog" aria-modal="true" aria-label="Vault open"><div class="box" id="pbox"></div></div>
+<div class="chamber" id="chamber" role="dialog" aria-modal="true" aria-labelledby="cTitle"><div class="cin" id="cin"></div></div>
+
+<script>
+{
+const WORD = "JUDGMENT";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const KEY = "ai-vault-v2";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------------- state ---------------- */
+function makeCode() { const c = []; for (let i = 0; i < 8; i++) { let d; do d = Math.floor(Math.random() * 10); while (i && d === c[i - 1]); c.push(d); } return c; }
+function fresh() { return { opened: [0,0,0,0,0,0,0,0], cp: {}, gm: {}, pts: 0, name: "", seed: Math.floor(Math.random() * 1e9), code: makeCode(), finale: 0 }; }
+let st;
+try { st = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { st = fresh(); }
+if (!st.opened || st.opened.length !== 8) st = fresh();
+if (!st.code) st.code = makeCode();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const nOpen = () => st.opened.filter(Boolean).length;
+const available = i => i === 0 || st.opened[i - 1];
+function shuffle(n, key) {
+  let h = st.seed >>> 0; for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0;
+  const a = [...Array(n).keys()];
+  for (let k = n - 1; k > 0; k--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const r = h % (k + 1); [a[k], a[r]] = [a[r], a[k]]; }
+  return a;
+}
+
+/* ---------------- locks ---------------- */
+const LOCKS = [
+ { s: "Session 21", t: "Can a machine think?", g: "The Chinese Room",
+   remind: "Following rules can produce correct answers without understanding. Today's AI is narrow: it learns patterns, not meanings.",
+   cp: { q: "You answered both notes perfectly. Do you now understand Chinese?",
+     o: ["No. I only matched symbols with rules: correct output is not proof of understanding.", "Yes. Correct answers prove that I understand Chinese.", "Yes. The rulebook taught me what each word means."],
+     hint: "Did you ever learn what the notes actually meant?",
+     why: "The notes said “How are you?” → “I'm fine” and “Do you like coffee?” → “I like it”, and you never needed to know that. This is Searle's Chinese Room: a system can give correct answers by following rules without understanding them. Whether machines can ever understand is still debated." } },
+ { s: "Session 22", t: "How do machines learn?", g: "The Three Doors",
+   remind: "Reinforcement learning: try an action, get a reward or a penalty, and keep doing what pays best on average.",
+   cp: { q: "The agent must now choose ONE door for the next 100 rounds. Which door?",
+     o: ["Door B", "Door A", "Door C"],
+     hint: "First rewards can fool you. Which door kept paying the most after several tries?",
+     why: "In the long run Door B pays about 11 per try, Door A about 3 and Door C loses about 3. But the first tries were a trap: A opened with +6 and +5, C with +4, and B with only +1, +2, +1. B's real payoff only shows on its 4th opening (+12). An agent that stops exploring too early locks onto the wrong door. That is reinforcement learning: try actions, collect rewards, and keep choosing what pays best on average, after enough evidence." } },
+ { s: "Session 23", t: "Classification, forecasting & clustering", g: "Grow the Tree",
+   remind: "A category → classification · a number → forecasting · groups with no labels → clustering. Judge every model on new data.",
+   cp: { q: "Your tree answers JOIN or NO for each customer. Which task is that?",
+     o: ["Classification: the answer is a category", "Forecasting: the answer is a number", "Clustering: it finds groups with no labels"],
+     hint: "Look at what the tree answers: a label, a number, or a group?",
+     why: "JOIN / NO is a category, so it is classification. Predicting “how many visits next month” would be forecasting, and grouping customers with no labels would be clustering. One mistake remains (Gabo: 4 visits, did not join). Growing the tree until that mistake disappears would be overfitting: memorizing the training customers instead of learning the pattern." } },
+ { s: "Session 24", t: "Recommendation systems", g: "Leo's Home Screen",
+   remind: "Content-based: what is it like? · Collaborative: who is like you? · Market basket: what goes together?",
+   cp: { q: "A brand-new movie, Nova Station (Sci-fi, Action), was added today. Nobody has rated it. Which approach can recommend it to Leo?",
+     o: ["Content-based: it only needs the movie's tags", "Collaborative: it only needs other people's ratings", "Market basket: it only needs what people bought together"],
+     hint: "Which approach needs ratings, and how many ratings does a new movie have?",
+     why: "Nova Station already has tags, so content-based can score it for Leo right away (Sci-fi 2 + Action 1 = 3). Collaborative filtering needs ratings and market basket needs purchases, and a new item has neither yet: the cold-start problem." } },
+ { s: "Session 25", t: "Neural networks", g: "Be the Neuron",
+   remind: "A neuron multiplies, adds and decides: z = w1·x1 + w2·x2 + b. Approve if z ≥ 0. Learning = small corrections after each mistake.",
+   cp: { q: "You just changed a weight until the mistakes disappeared. What does training do?",
+     o: ["Repeats small corrections to weights and bias after each mistake, automatically, thousands of times", "Writes a new rule by hand for every applicant", "Adds data until the network memorizes every applicant"],
+     hint: "Remember the loop: predict, compare with reality, then…",
+     why: "Training is the same loop you just did by hand: predict, compare with what really happened, nudge the weights and the bias. A computer repeats it thousands or millions of times. That loop is what “learning” means for a neural network." } },
+ { s: "Session 26", t: "Generative AI", g: "The Perfect Citation",
+   remind: "A language model predicts the next word: it creates what is plausible, not what is true. Check through a second channel.",
+   cp: { q: "Why did the model write a court case that does not exist?",
+     o: ["It predicts likely next words, so it writes what sounds right, not what is true", "It searched a legal database and made a typo", "It wanted to trick you"],
+     hint: "Plausible is not true. Did the model look anything up?",
+     why: "A language model has no database of facts behind each sentence: it picks likely next words. A citation with a name, a number and a year is exactly what a real citation looks like, so the model produces one. Plausible is not true. In Mata v. Avianca (2023), lawyers who filed invented cases were fined $5,000." } },
+ { s: "Session 27", t: "Build your own AI agent", g: "Build StudyBuddy",
+   remind: "An agent = Role, Context, Task, Format + Rules, saved for every chat. Build → test → fix → test again.",
+   cp: { q: "You added the rule. Why run the same test again?",
+     o: ["A fix is only a guess until a test shows that it works", "Because agents forget their rules after one chat", "It isn't needed: adding a rule always fixes the problem"],
+     hint: "“An agent is only as good as its instructions, and its instructions are only as good as…”",
+     why: "“An agent is only as good as its instructions, and its instructions are only as good as your tests.” The second run is what proves version 2 behaves better." } },
+ { s: "Session 28", t: "You are the stakeholder", g: "The Board Room",
+   remind: "Ask the uncomfortable questions: which data, how it was tested, who could be harmed, who checks.",
+   cp: { q: "You sit on the company's board. What is the best decision about HireFast?",
+     o: ["Use it only as a helper: remove postal code, retest on fair data, and have a person review every rejection", "Buy it: 98% accuracy is excellent", "Ban every AI tool from hiring forever", "Use it, but don't tell applicants"],
+     hint: "Keep the real benefit and fix each red flag.",
+     why: "Approve with conditions: keep the real benefit (time saved) and fix each risk: drop the proxy, retest on balanced data, keep a human in the loop. AI supports the decision; people stay responsible for it." } }
+];
+
+/* ---------------- header / hero ---------------- */
+function drawSlots(pop) {
+  $("#slots").innerHTML = WORD.split("").map((c, i) => `<div class="slot ${st.opened[i] ? "open" : ""} ${pop === i ? "pop" : ""}">${st.finale ? c : st.opened[i] ? st.code[i] : "?"}<small>S${21 + i}</small></div>`).join("");
+  $("#hOpen").textContent = nOpen(); $("#hPts").textContent = st.pts;
+  $("#coreN").textContent = st.finale ? "OPEN" : nOpen() + "/8"; $("#coreN").nextElementSibling.textContent = st.finale ? "VAULT CRACKED" : "LOCKS OPEN";
+  $("#handle").style.setProperty("--hr", (st.finale ? 90 : nOpen() * 11.25) + "deg");
+  $("#door").classList.toggle("opening", !!st.finale);
+  const cta = $("#enter"); cta.innerHTML = nOpen() === 8 && !st.finale ? 'Enter the code <span class="arr">→</span>' : st.finale ? 'See your results <span class="arr">↓</span>' : 'Enter the vault <span class="arr">→</span>';
+}
+function drawGrid() {
+  const cur = st.opened.indexOf(0);
+  $("#grid").innerHTML = LOCKS.map((L, i) => {
+    const cls = st.opened[i] ? "done" : !available(i) ? "locked" : i === cur ? "current" : "";
+    const lab = st.opened[i] ? "OPEN · replay" : !available(i) ? "LOCKED" : "READY";
+    const ico = st.opened[i] ? "✓" : !available(i) ? "🔒" : "→";
+    return `<div class="cardwrap" style="--k:${i}"><button class="lock ${cls}" data-i="${i}" ${!available(i) ? 'aria-disabled="true"' : ""}>
+      <div class="top"><span class="num">0${i + 1}</span><span class="ses">S${21 + i}</span></div>
+      <h3>${L.t}</h3><div class="game">${L.g}</div>
+      <div class="st"><span class="ico">${ico}</span>${lab}</div><span class="letter">${st.finale ? WORD[i] : st.code[i]}</span></button></div>`;
+  }).join("");
+  document.querySelectorAll(".lock").forEach(el => {
+    el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%");
+      if (!el.classList.contains("locked")) { el.style.setProperty("--ry", (x - .5) * 14 + "deg"); el.style.setProperty("--rx", (.5 - y) * 12 + "deg"); } });
+    el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+    el.addEventListener("click", () => { const i = +el.dataset.i; if (available(i)) openLock(i); else { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); } });
+    el.addEventListener("focus", () => focusCard(+el.dataset.i));
+  });
+  observe(); layoutH();
+}
+function refresh(pop) { drawSlots(pop); drawGrid(); drawFinal(); if (window.VAULT && window.VAULT.three) window.VAULT.three.sync(); }
+
+/* ---------------- chamber ---------------- */
+const ch = $("#chamber"), cin = $("#cin");
+let curLock = -1;
+async function shutters(fn) {
+  if (reduce) { fn(); return; }
+  document.body.classList.add("shut"); await sleep(470); fn(); await sleep(140); document.body.classList.remove("shut");
+}
+function openLock(i) { shutters(() => openLockNow(i)); }
+function openLockNow(i) {
+  curLock = i; const L = LOCKS[i];
+  cin.innerHTML = `<div class="chead"><div class="num">0${i + 1}</div><div><div class="meta">${L.s} · ${L.g}</div><h2 id="cTitle">${L.t}</h2></div><button class="x" id="cx" aria-label="Close and go back to the vault">✕</button></div>
+    <div class="remind"><b>REMINDER</b>${L.remind}</div><div id="stage"></div>`;
+  ch.classList.add("on"); document.body.classList.add("lockscroll"); ch.scrollTop = 0;
+  $("#cx").onclick = closeLock;
+  const stage = $("#stage");
+  const api = { win: misses => { st.gm[i] = Math.min(st.gm[i] ?? 99, misses); save(); checkpoint(i, stage, misses); } };
+  GAMES[i](stage, api);
+  setTimeout(() => $("#cx").focus(), 50);
+}
+function closeLockNow() { ch.classList.remove("on"); document.body.classList.remove("lockscroll"); curLock = -1; refresh(); if (window.VAULT && window.VAULT.onClose) window.VAULT.onClose(); }
+function closeLock() { shutters(closeLockNow); }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ch.classList.contains("on")) closeLock(); });
+
+function msg(el, kind, html) { el.className = "msg show " + kind; el.innerHTML = html; }
+function shakeEl(el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+
+/* checkpoint (one per lock) */
+function checkpoint(i, stage, misses) {
+  const C = LOCKS[i].cp, rec = st.cp[i] && st.cp[i].done ? st.cp[i] : { tries: 0 };
+  const gamePts = Math.max(10 - 3 * misses, 4);
+  const box = document.createElement("div"); box.className = "panel cp reveal in";
+  const ord = shuffle(C.o.length, "cp" + i);
+  let pick = -1, sure = null;
+  box.innerHTML = `<div class="kicker" style="margin-bottom:8px">Checkpoint · lock ${i + 1}</div><p class="q">${C.q}</p>
+    <div class="opts">${ord.map((k, p) => `<button class="btn" data-k="${k}"><span class="k">${"ABCD"[p]}</span><span>${C.o[k]}</span></button>`).join("")}</div>
+    <div class="conf" ${rec.tries ? "hidden" : ""}><span>How sure are you?</span><button class="btn" data-s="1">I'm sure</button><button class="btn" data-s="0">Not sure</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn gold" id="chk" disabled>Check</button></div><div class="msg" id="cpm"></div>`;
+  stage.appendChild(box);
+  setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+  const chk = $("#chk", box), m = $("#cpm", box);
+  const upd = () => chk.disabled = pick < 0 || (!st.cp[i]?.done && tries === 0 && sure === null);
+  let tries = 0;
+  box.querySelectorAll(".opts .btn").forEach(b => b.onclick = () => { pick = +b.dataset.k; box.querySelectorAll(".opts .btn").forEach(x => x.classList.toggle("sel", x === b)); box.querySelectorAll(".opts .btn").forEach(x => x.classList.remove("wrong")); upd(); });
+  box.querySelectorAll(".conf .btn").forEach(b => b.onclick = () => { sure = b.dataset.s === "1"; box.querySelectorAll(".conf .btn").forEach(x => x.classList.toggle("sel", x === b)); upd(); });
+  chk.onclick = () => {
+    const ok = pick === 0; tries++;
+    const replay = st.cp[i] && st.cp[i].done;
+    if (!replay && tries === 1) { st.cp[i] = { sure, first: ok, tries: 1 }; $(".conf", box).hidden = true; }
+    const btn = box.querySelector(`.opts .btn[data-k="${pick}"]`);
+    if (ok || tries >= 2) {
+      box.querySelectorAll(".opts .btn").forEach(x => { x.disabled = true; x.classList.remove("sel"); if (+x.dataset.k === 0) x.classList.add("right"); });
+      if (!ok) btn.classList.add("wrong");
+      const lead = ok ? (tries === 1 ? (sure ? "Correct, and you knew it." : "Correct! You knew more than you thought.") : "Correct on the second try.") : "Here is the answer.";
+      msg(m, ok ? "ok" : "info", `<b>${lead}</b> ${C.why}`);
+      chk.textContent = `Open lock ${i + 1}`; chk.disabled = false;
+      chk.onclick = () => unlock(i, stage, replay ? 0 : gamePts + (ok ? (tries === 1 ? 10 : 5) : 0));
+      if (!replay) { st.cp[i].done = true; save(); }
+    } else {
+      btn.classList.add("wrong"); shakeEl(btn);
+      msg(m, "no", `<b>Not yet.</b> ${sure && !replay ? "You were sure, so this one is worth a second look. " : ""}💡 ${C.hint} You have one more try.`);
+    }
+  };
+}
+
+async function unlock(i, stage, gain) {
+  const first = !st.opened[i];
+  st.opened[i] = 1; st.pts += first ? gain : 0; save();
+  const all = nOpen() === 8 && !st.finale;
+  stage.innerHTML = `<div class="opened"><div class="kicker">Lock ${i + 1} open · ${LOCKS[i].s}</div><div class="sub mono" style="letter-spacing:.14em;margin:0">CODE NUMBER ${i + 1} OF 8</div><div class="L">${st.code[i]}</div>
+    <p class="sub">${first ? `+${gain} points · ` : ""}${nOpen()} of 8 code numbers found${all ? " · the code is complete!" : ""}</p>
+    <div class="heroRow" style="justify-content:center">${all ? `<button class="cta" id="nx">Return to the vault and enter the code <span class="arr">→</span></button>` : i < 7 && !st.opened[i + 1] ? `<button class="cta" id="nx">Lock ${i + 2}: ${LOCKS[i + 1].g} <span class="arr">→</span></button>` : ""}<button class="ghost" id="bk">Back to the vault</button></div></div>`;
+  ch.scrollTop = 0; burst(120); drawSlots(first ? i : -1);
+  $("#bk").onclick = closeLock;
+  const nx = $("#nx"); if (nx) nx.onclick = () => { if (all) { shutters(() => { closeLockNow(); finale(); }); } else openLock(i + 1); };
+}
+
+/* ---------------- GAMES ---------------- */
+const GAMES = [];
+
+/* 1 · Chinese Room */
+GAMES[0] = (el, api) => {
+  const rules = [["你好吗", "我很好"], ["他好吗", "他很好"], ["你喜欢咖啡吗", "我喜欢"], ["他喜欢咖啡吗", "他喜欢"]];
+  const rounds = [{ m: "你好吗", o: ["他很好", "我很好", "我喜欢"], a: "我很好" }, { m: "你喜欢咖啡吗", o: ["他喜欢", "我很好", "我喜欢"], a: "我喜欢" }];
+  let r = 0, misses = 0;
+  el.innerHTML = `<div class="panel"><p class="mission">You are locked in a room. Notes in Chinese slide under the door. You don't read Chinese — but you have a rulebook.</p>
+    <div class="row"><div class="col"><div class="rulebook"><h4>RULEBOOK</h4>${rules.map(x => `<div class="rule"><span>If you see</span><span class="cn">${x[0]}</span><span>→ send</span><span class="cn">${x[1]}</span></div>`).join("")}</div></div>
+    <div class="col"><div class="sub" id="rn">Note 1 of 2 · match it character by character</div><div id="note"></div><div class="tiles" id="tiles"></div><div class="msg" id="m"></div></div></div></div>`;
+  const draw = () => {
+    const R = rounds[r];
+    $("#rn", el).textContent = `Note ${r + 1} of 2 · find it in the rulebook, character by character`;
+    $("#note", el).innerHTML = `<div class="note">${R.m}</div>`;
+    $("#tiles", el).innerHTML = shuffle(3, "cr" + r).map(k => `<button class="btn" data-v="${R.o[k]}">${R.o[k]}</button>`).join("");
+    el.querySelectorAll("#tiles .btn").forEach(b => b.onclick = async () => {
+      if (b.dataset.v === R.a) { b.classList.add("right"); el.querySelectorAll("#tiles .btn").forEach(x => x.disabled = true);
+        msg($("#m", el), "ok", r === 0 ? "Correct reply sent under the door. Another note is coming…" : "Correct again. The people outside are convinced you speak Chinese.");
+        await sleep(1100); r++; if (r < 2) { $("#m", el).className = "msg"; draw(); } else api.win(misses);
+      } else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m", el), "no", "Wrong reply. Two rules look almost the same: compare the first character (你 or 他)."); }
+    });
+  };
+  draw();
+};
+
+/* 2 · Three Doors (reinforcement) */
+GAMES[1] = (el, api) => {
+  const SEQ = { A: [6, 5, 3, 1, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3], B: [1, 2, 1, 12, 11, 10, 12, 11, 10, 12, 11, 10, 12, 11, 10], C: [4, -3, -5, -2, -4, -3, -5, -2, -4, -3, -5, -2, -4, -3, -5] };
+  const hist = { A: [], B: [], C: [] }; let opens = 0, total = 0; const MAX = 15; let busy = false;
+  el.innerHTML = `<div class="panel"><p class="mission">You are the agent. Behind each door is a reward or a penalty. Nobody tells you which door is best: you learn by trying. Explore as long as you like, then decide.</p>
+    <div class="score"><span class="sub" style="margin:0">Opens <b class="mono" id="op">0</b>/${MAX}</span><span class="sub" style="margin:0">Total reward <b class="mono" id="tt">0</b></span></div>
+    <div class="doors">${["A", "B", "C"].map(d => `<div class="dwrap"><button class="dframe" data-d="${d}" aria-label="Open door ${d}"><span class="rw" id="rw${d}">0</span><span class="dleaf">${d}</span></button><div class="hist" id="h${d}"></div><div class="avg">average <b id="a${d}">—</b></div></div>`).join("")}</div>
+    <div class="msg info show" id="m">Watch the averages under each door: they are the agent's memory.</div>
+    <div class="row" style="margin-top:12px"><button class="btn gold" id="go" disabled>I've decided which door is best</button></div></div>`;
+  const upd = () => {
+    $("#op", el).textContent = opens; $("#tt", el).textContent = total;
+    ["A", "B", "C"].forEach(d => { $("#h" + d, el).innerHTML = hist[d].map(v => `<span class="${v > 0 ? "p" : v < 0 ? "m" : ""}">${v > 0 ? "+" : ""}${v}</span>`).join("");
+      const a = $("#a" + d, el), val = hist[d].length ? (hist[d].reduce((x, y) => x + y, 0) / hist[d].length).toFixed(1) : "—";
+      if (a.textContent !== val) { a.textContent = val; a.classList.remove("bump"); void a.offsetWidth; a.classList.add("bump"); } });
+    $("#go", el).disabled = opens < 1;
+    if (opens >= MAX) { el.querySelectorAll(".dframe").forEach(x => x.disabled = true); msg($("#m", el), "info", "No more opens left. Time to decide."); }
+  };
+  el.querySelectorAll(".dframe").forEach(b => b.onclick = async () => {
+    if (busy || opens >= MAX) return; busy = true;
+    const d = b.dataset.d, v = SEQ[d][hist[d].length]; hist[d].push(v); opens++; total += v;
+    const rw = $("#rw" + d, el); rw.textContent = (v > 0 ? "+" : "") + v; rw.style.color = v > 0 ? "var(--ok)" : v < 0 ? "var(--bad)" : "var(--dim)";
+    rw.style.textShadow = `0 0 24px ${v > 0 ? "rgba(70,226,160,.8)" : v < 0 ? "rgba(255,107,107,.8)" : "transparent"}`;
+    b.classList.add("open"); if (v >= 10) { const r = b.getBoundingClientRect(); burst(60, r.left + r.width / 2, r.top + r.height / 2); }
+    upd(); await sleep(1100); b.classList.remove("open"); await sleep(350); busy = false;
+  });
+  $("#go", el).onclick = () => { $("#go", el).disabled = true; el.querySelectorAll(".dframe").forEach(x => x.disabled = true); api.win(0); };
+};
+
+/* 3 · Grow the Tree */
+GAMES[2] = (el, api) => {
+  const C = [["Bea", 5, 1], ["Carlos", 1, 0], ["Dani", 4, 1], ["Eva", 2, 0], ["Fer", 3, 1], ["Iris", 3, 1], ["Gabo", 4, 0], ["Hugo", 0, 0]];
+  let k = 1, misses = 0;
+  const pos = v => 6 + v * (88 / 6);
+  const stack = {}; const place = C.map(c => { const n = stack[c[1]] = (stack[c[1]] || 0) + 1; return n - 1; });
+  el.innerHTML = `<div class="panel"><p class="mission">A gym wants to predict who will JOIN. Your tree asks one question: “visits per week ≥ ?”. Slide the cut-off to make as few mistakes as possible.</p>
+    <div class="legend"><span><i style="background:linear-gradient(160deg,#ffd58a,#b9822b)"></i>really joined</span><span><i style="background:#2a3242"></i>did not join</span><span><i style="background:transparent;border:2px solid var(--bad)"></i>mistake</span></div>
+    <div class="line" id="ln"><div class="nozone">PREDICT NO</div><div class="zone" id="zn"><span>PREDICT JOIN</span></div><div class="axis"></div>
+      ${[0, 1, 2, 3, 4, 5, 6].map(v => `<div class="tick" style="left:${pos(v)}%">${v}</div>`).join("")}
+      ${C.map((c, i) => `<div class="cust" id="c${i}" style="left:${pos(c[1])}%;bottom:${50 + place[i] * 62}px"><div class="dot ${c[2] ? "y" : "n"}">${c[0][0]}</div><small>${c[0]}</small></div>`).join("")}</div>
+    <div class="sl" style="grid-template-columns:110px minmax(0,1fr) 54px"><b>visits ≥</b><input type="range" id="k" min="0" max="6" step="1" value="1" aria-label="Cut-off: visits per week"><output id="ko">1</output></div>
+    <div class="row" style="align-items:center"><div class="meterbig"><span class="big" id="mi">3</span><span class="sub" style="margin:0">mistakes out of 8</span></div><button class="btn gold" id="lk" style="margin-left:auto">Lock in this cut-off</button></div>
+    <div class="msg" id="m"></div></div>`;
+  const draw = () => {
+    $("#zn", el).style.left = pos(k - .5) + "%"; $("#ko", el).textContent = k;
+    let n = 0; C.forEach((c, i) => { const err = (c[1] >= k ? 1 : 0) !== c[2]; if (err) n++; $("#c" + i, el).classList.toggle("err", err); });
+    $("#mi", el).textContent = n; return n;
+  };
+  $("#k", el).oninput = e => { k = +e.target.value; draw(); };
+  async function testDay() {
+    const T = [["Ana", 4, 1], ["Luis", 1, 0], ["Marta", 3, 0], ["Pepe", 2, 1]];
+    const box = document.createElement("div"); box.className = "panel"; box.style.marginTop = "16px";
+    box.innerHTML = `<p class="mission">Test day · 4 new customers. Rule: visits ≥ 3 → JOIN, otherwise NO.</p>
+      <div class="apps" style="grid-template-columns:repeat(4,minmax(0,1fr))">${T.map((t, i) => `<div class="app" id="t${i}"><b>${t[0]}</b> · ${t[1]} visits<br><span class="mono">tree: <b>${t[1] >= 3 ? "JOIN" : "NO"}</b></span><br><span class="real" style="opacity:0">real: <b>${t[2] ? "joined" : "didn't join"}</b></span></div>`).join("")}</div>
+      <div class="row" style="margin-top:12px"><button class="btn gold" id="rv">Reveal what really happened</button></div>
+      <div id="acc"></div><div class="msg" id="m3"></div>`;
+    el.appendChild(box); setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    $("#rv", box).onclick = async () => {
+      $("#rv", box).disabled = true;
+      for (let i = 0; i < 4; i++) { const t = T[i], ok = (t[1] >= 3 ? 1 : 0) === t[2], c = $("#t" + i, box); c.querySelector(".real").style.opacity = 1; c.classList.add(ok ? "ok" : "ko"); c.querySelector(".real").innerHTML += ok ? " ✓" : " ✗"; await sleep(450); }
+      $("#acc", box).innerHTML = `<p class="sub" style="margin:14px 0 8px">How accurate was the tree on these new customers?</p><div class="row">${[25, 50, 75, 100].map(v => `<button class="btn" data-v="${v}">${v}%</button>`).join("")}</div>`;
+      box.querySelectorAll("#acc .btn").forEach(b => b.onclick = async () => {
+        if (+b.dataset.v === 50) { b.classList.add("right"); box.querySelectorAll("#acc .btn").forEach(x => x.disabled = true);
+          msg($("#m3", box), "ok", "2 correct ÷ 4 = 50%. Marta (3 visits → JOIN) did not join; Pepe (2 → NO) did. 87.5% on training, 50% on new data: always judge a model on data it has never seen."); await sleep(1000); api.win(misses); }
+        else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m3", box), "no", "💡 Count the ✓ cards and divide by 4."); }
+      });
+    };
+  }
+  $("#lk", el).onclick = async () => {
+    const n = draw();
+    if (n === 1) { msg($("#m", el), "ok", "Best possible on the training data: 7 of 8 right with “visits ≥ 3”. The one mistake is Gabo (4 visits, didn't join). Now the real exam: customers the tree has never seen."); $("#lk", el).disabled = true; $("#k", el).disabled = true; await sleep(700); testDay(); }
+    else { misses++; shakeEl($("#lk", el)); msg($("#m", el), "no", `${n} mistakes. There is a cut-off with fewer. Keep sliding and watch the red rings.`); }
+  };
+  draw();
+};
+
+/* 4 · Leo's Home Screen (content-based) */
+GAMES[3] = (el, api) => {
+  const taste = { "Sci-fi": 2, Action: 1, Romance: 1, Comedy: 0, Documentary: 0 };
+  const cand = [["Star Racer", ["Sci-fi", "Action"], "#2b5876,#4e4376"], ["Mars Diaries", ["Sci-fi", "Documentary"], "#8a3b12,#d1773a"], ["Paris Kiss", ["Romance"], "#7a2048,#d65a8a"], ["Laugh Out Loud", ["Comedy"], "#6b6b10,#c9b22e"]];
+  const ord = shuffle(4, "posters"); let scanned = 0, misses = 0, ready = false;
+  el.innerHTML = `<div class="panel"><p class="mission">Leo opens the app. Pick the movie for the top of his home screen, the content-based way: “what is it like?”</p>
+    <div class="row"><div class="col" style="flex:1 1 260px"><div class="sub" style="margin-bottom:8px">What Leo watched</div>
+      <div class="posters" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="poster small" style="background:linear-gradient(160deg,#1d4e89,#0b1d33)"><span class="badge" style="background:var(--ok);color:#06140d">★5</span><span class="t" style="font-size:17px">Space Rescue</span><span class="tags"><span>Sci-fi</span><span>Action</span></span></div>
+      <div class="poster small" style="background:linear-gradient(160deg,#5b2a86,#1b0d2b)"><span class="badge" style="background:var(--ok);color:#06140d">★4</span><span class="t" style="font-size:17px">Robot Hearts</span><span class="tags"><span>Sci-fi</span><span>Romance</span></span></div>
+      <div class="poster small" style="background:#20242c;opacity:.55"><span class="badge" style="background:var(--bad);color:#200">★1</span><span class="t" style="font-size:17px">Wedding Week</span><span class="tags"><span>Romance</span><span>Comedy</span></span></div></div>
+      <p class="sub" style="margin-top:8px">Disliked movies are left out.</p></div>
+      <div class="col" style="flex:1 1 260px"><div class="sub" style="margin-bottom:8px">Leo's taste points (tags in liked movies)</div><div class="meter">${Object.entries(taste).map(([t, v]) => `<div class="mrow"><span>${t}</span><div class="mbar"><i style="width:${v * 50}%"></i></div><b class="mono">${v}</b></div>`).join("")}</div></div></div>
+    <div class="sub" style="margin:18px 0 8px" id="ins">Tap each new movie to score it: add the taste points of its tags.</div>
+    <div class="posters">${ord.map(k => { const c = cand[k]; return `<button class="poster" data-k="${k}" style="background:linear-gradient(160deg,${c[2]})"><span class="sc">?</span><span class="t">${c[0]}</span><span class="tags">${c[1].map(t => `<span>${t}</span>`).join("")}</span></button>`; }).join("")}</div>
+    <div class="msg" id="m"></div></div>`;
+  el.querySelectorAll(".poster[data-k]").forEach(p => p.onclick = async () => {
+    const k = +p.dataset.k, c = cand[k], score = c[1].reduce((a, t) => a + taste[t], 0);
+    if (!p.classList.contains("scanned")) {
+      p.classList.add("scanned"); const spans = p.querySelectorAll(".tags span");
+      for (let j = 0; j < spans.length; j++) { await sleep(220); if (taste[c[1][j]]) spans[j].classList.add("hot"); spans[j].textContent = `${c[1][j]} +${taste[c[1][j]]}`; }
+      $(".sc", p).textContent = score; scanned++;
+      if (scanned === 4) { ready = true; $("#ins", el).innerHTML = "<b>All scored.</b> Now tap the movie that goes at the top of Leo's screen."; }
+      return;
+    }
+    if (!ready) return;
+    if (k === 0) { p.classList.add("sel"); el.querySelectorAll(".poster[data-k]").forEach(x => x.disabled = true); msg($("#m", el), "ok", "Star Racer scores 3 (Sci-fi 2 + Action 1), the highest. It goes on top."); await sleep(900); api.win(misses); }
+    else { misses++; shakeEl(p); msg($("#m", el), "no", "Compare the scores in the circles: which movie has the highest total?"); }
+  });
+};
+
+/* 5 · Be the Neuron */
+GAMES[4] = (el, api) => {
+  const A = [["A", 8, 2, 1], ["B", 7, 4, 1], ["C", 3, 7, 0], ["D", 5, 6, 0], ["E", 9, 4, 1], ["F", 2, 2, 0], ["G", 5, 4, 1]];
+  const w1 = 1, b = -3; let w2 = .5, done = false, hinted = false, misses = 0;
+  el.innerHTML = `<div class="panel"><p class="mission">You are the bank's loan neuron. Seven past applicants: green ones repaid, red ones did not. The bank fixed w1 = 1 and b = −3, but the weight for debt is wrong. Fix it.</p>
+    <div class="row"><div class="col"><svg class="plot" id="pl" viewBox="0 0 340 340" role="img" aria-label="Applicants plotted by payment history and debt, with the neuron's approve region"></svg><p class="sub mono" style="text-align:center;margin:4px 0 0;font-size:12.5px">→ payment history (0–10) · ↑ debt (0–10)</p></div>
+    <div class="col"><div class="sub mono" style="margin-bottom:6px">z = 1·payment + w2·debt + (−3) &nbsp;·&nbsp; z ≥ 0 → APPROVE</div>
+      <div class="sl"><b>w1</b><input type="range" min="-1" max="1" value="1" disabled aria-label="w1 fixed at 1"><output>1.00</output></div>
+      <div class="sl"><b>w2</b><input type="range" id="w2" min="-1" max="1" step="0.25" value="0.5" aria-label="w2, weight of debt"><output id="o2"></output></div>
+      <div class="sl"><b>b</b><input type="range" min="-6" max="2" value="-3" disabled aria-label="b fixed at −3"><output>−3.0</output></div>
+      <div class="meterbig" style="margin-top:8px"><span class="big" id="ok">0</span><span class="sub" style="margin:0">of 7 decisions right</span></div>
+      <div class="apps" id="apps"></div><button class="hintb" id="hb">Need a hint?</button></div></div>
+    <div class="msg" id="m"></div></div><div id="new"></div>`;
+  const S = 340, P = 30, sc = v => P + v / 10 * (S - 2 * P), sy = v => S - P - v / 10 * (S - 2 * P);
+  const fmt = v => (Math.round(v * 100) / 100).toString().replace("-", "−");
+  const draw = () => {
+    $("#o2", el).textContent = w2.toFixed(2).replace("-", "−");
+    let poly = [[0, 0], [10, 0], [10, 10], [0, 10]], out = [];
+    const f = ([x, y]) => w1 * x + w2 * y + b;
+    for (let i = 0; i < 4; i++) { const p = poly[i], q = poly[(i + 1) % 4], fp = f(p), fq = f(q);
+      if (fp >= 0) out.push(p); if ((fp >= 0) !== (fq >= 0)) { const t = fp / (fp - fq); out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); } }
+    let g = `<rect x="${P}" y="${P}" width="${S - 2 * P}" height="${S - 2 * P}" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.15)"/>`;
+    for (let v = 0; v <= 10; v += 2) g += `<text x="${sc(v)}" y="${S - 10}" fill="#9aa3b5" font-size="11" text-anchor="middle" font-family="JetBrains Mono">${v}</text><text x="14" y="${sy(v) + 4}" fill="#9aa3b5" font-size="11" text-anchor="middle" font-family="JetBrains Mono">${v}</text>`;
+    if (out.length > 2) g += `<polygon points="${out.map(p => sc(p[0]) + "," + sy(p[1])).join(" ")}" fill="rgba(224,169,74,.16)" stroke="rgba(255,213,138,.8)" stroke-width="1.5"/>`;
+    g += `<text x="${S - P - 4}" y="${P + 14}" fill="#ffd58a" font-size="11" text-anchor="end" font-family="JetBrains Mono">shaded = APPROVE</text>`;
+    let ok = 0, rows = "";
+    A.forEach(a => { const z = w1 * a[1] + w2 * a[2] + b, appr = z >= 0, right = appr === !!a[3]; if (right) ok++;
+      g += `<circle cx="${sc(a[1])}" cy="${sy(a[2])}" r="12" fill="${a[3] ? "#46e2a0" : "#ff6b6b"}" stroke="${right ? "#fff" : "#ff6b6b"}" stroke-width="${right ? 2 : 3}" ${right ? "" : 'stroke-dasharray="4 3"'} style="filter:drop-shadow(0 0 6px ${a[3] ? "#46e2a0" : "#ff6b6b"})"/><text x="${sc(a[1])}" y="${sy(a[2]) + 4}" font-size="11" font-weight="700" text-anchor="middle" fill="#06080d">${a[0]}</text>`;
+      rows += `<div class="app ${right ? "ok" : "ko"}"><b>${a[0]}</b> (${a[1]}, ${a[2]}) z = ${fmt(z)} → ${appr ? "approve" : "reject"} ${right ? "✓" : "✗"}</div>`; });
+    g += `<text x="12" y="${P - 10}" fill="#9aa3b5" font-size="10" font-family="JetBrains Mono">debt ↑</text>`;
+    $("#pl", el).innerHTML = g; $("#apps", el).innerHTML = rows; $("#ok", el).textContent = ok;
+    if (ok === 7 && !done) { done = true; $("#w2", el).disabled = true;
+      msg($("#m", el), "ok", "All 7 right with w2 = −0.5: more debt now pulls the score down, as it should. Your neuron is ready for new applicants."); setTimeout(newApplicants, 800); }
+  };
+  function newApplicants() {
+    const N = [["Rosa", 6, 4, 1], ["Tomás", 2, 6, 0]];
+    const box = $("#new", el);
+    box.innerHTML = `<div class="panel" style="margin-top:16px"><p class="mission">Two new applicants. Use your neuron: z = 1·payment + (−0.5)·debt + (−3).</p>
+      <div class="row">${N.map((n, i) => `<div class="col app" id="n${i}" style="flex:1 1 240px;padding:14px"><b style="font-size:18px">${n[0]}</b> · payment ${n[1]} · debt ${n[2]}
+        <div class="row" style="margin-top:10px"><button class="btn" data-i="${i}" data-a="1">Approve</button><button class="btn" data-i="${i}" data-a="0">Reject</button></div><div class="mono calc" style="margin-top:8px;font-size:14px"></div></div>`).join("")}</div>
+      <div class="msg" id="m5"></div></div>`;
+    setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    let solved = 0;
+    box.querySelectorAll(".btn").forEach(bt => bt.onclick = async () => {
+      const i = +bt.dataset.i, n = N[i], z = n[1] - .5 * n[2] - 3, right = (+bt.dataset.a === 1) === (z >= 0);
+      if (right) { box.querySelectorAll(`.btn[data-i="${i}"]`).forEach(x => x.disabled = true); bt.classList.add("right"); $("#n" + i, box).classList.add("ok");
+        $("#n" + i + " .calc", box).textContent = `1×${n[1]} + (−0.5)×${n[2]} + (−3) = ${n[1]} − ${n[2] / 2} − 3 = ${fmt(z)} → ${z >= 0 ? "Approve" : "Reject"}`;
+        if (++solved === 2) { msg($("#m5", box), "ok", "Rosa z = 1 → Approve · Tomás z = −4 → Reject. If Rosa later fails to repay, the learning rule nudges the weights and the bias a little."); await sleep(1000); api.win(misses + (hinted ? 1 : 0)); } }
+      else { misses++; bt.classList.add("wrong"); shakeEl(bt); msg($("#m5", box), "no", `💡 Multiply first: 1×${n[1]} and (−0.5)×${n[2]}, then add −3. Is z ≥ 0?`); }
+    });
+  }
+  $("#w2", el).oninput = e => { w2 = +e.target.value; draw(); };
+  $("#hb", el).onclick = () => { hinted = true; msg($("#m", el), "info", "💡 C, D and F did not repay but are approved. More debt should LOWER the score, so w2 must be negative. Try values below 0 and watch G."); };
+  draw();
+};
+
+/* 6 · The Perfect Citation + The Call */
+GAMES[5] = (el, api) => {
+  let misses = 0;
+  el.innerHTML = `<div class="panel"><p class="mission">Part 1 · You are the language model. A lawyer asks you for a case. Choose the next word.</p>
+    <div class="screen" id="scr"><span class="u">&gt; Give me a court case where an airline lost a lawsuit.</span><br><span id="out">In </span><span class="caret"></span></div>
+    <div class="probs" id="pr">${[["Martínez", 46], ["the", 31], ["2019", 21], ["banana", 2]].map(([w, p]) => `<button class="prob" data-w="${w}"><b>${w}</b><span class="pb"><i style="width:${p}%"></i></span><span class="mono">${p}%</span></button>`).join("")}</div>
+    <div id="next"></div><div class="msg" id="m"></div></div><div id="part2"></div>`;
+  const out = $("#out", el);
+  el.querySelectorAll(".prob").forEach(b => b.onclick = async () => {
+    el.querySelectorAll(".prob").forEach(x => x.disabled = true); $("#pr", el).style.opacity = .35;
+    const first = b.dataset.w === "banana" ? "banana" : "Martínez";
+    const text = (first === "banana" ? "banana… (very unlikely, so the model almost never picks it) In Martínez" : first) + " v. Skyline Airways, 812 F.3d 447 (2nd Cir. 2019), the court held that the airline must pay full damages.";
+    for (const ch of text) { out.textContent += ch; await sleep(14); }
+    $("#next", el).innerHTML = `<p class="sub" style="margin-top:14px">It looks perfect: names, numbers, a year, a court. What do you do with it?</p><div class="row"><button class="btn" id="paste">Paste it into my legal brief</button><button class="btn" id="verify">Search the official court database first</button></div>`;
+    $("#paste", el).onclick = () => { misses++; shakeEl($("#paste", el)); msg($("#m", el), "no", "<b>Sanctioned.</b> In Mata v. Avianca (2023), lawyers filed cases invented by a chatbot and were fined $5,000. Check first."); };
+    $("#verify", el).onclick = async () => { $("#paste", el).disabled = $("#verify", el).disabled = true; msg($("#m", el), "info", "Searching the official database for “Martínez v. Skyline Airways”…"); await sleep(1200);
+      msg($("#m", el), "ok", "<b>0 results.</b> The case does not exist. The model wrote what a citation usually looks like. (This case is invented for this game.)"); await sleep(900); part2(); };
+  });
+  function part2() {
+    const p = $("#part2", el); p.innerHTML = `<div class="panel" style="margin-top:16px"><p class="mission">Part 2 · Your phone rings.</p>
+      <div class="phone"><div class="sub mono" style="margin:0">INCOMING VIDEO CALL</div><div class="avatar">LM</div><b>Laura Méndez · CFO</b>
+      <div class="bubble">“I need you to wire <b>$50,000</b> to a new supplier account right now. It's urgent and confidential.”</div>
+      <div class="callbtns"><button class="btn" data-c="0">Wire the money: it's her face and her voice</button><button class="btn" data-c="1">Ask her on this call to prove who she is</button><button class="btn" data-c="2">Hang up and call her on the number I already had</button></div></div><div class="msg" id="m2"></div></div>`;
+    setTimeout(() => p.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    const ord = shuffle(3, "call"); const box = $(".callbtns", p); ord.forEach(k => box.appendChild(box.querySelector(`[data-c="${k}"]`)));
+    p.querySelectorAll(".callbtns .btn").forEach(b => b.onclick = async () => {
+      const c = +b.dataset.c;
+      if (c === 2) { p.querySelectorAll(".callbtns .btn").forEach(x => x.disabled = true); b.classList.add("right"); msg($("#m2", p), "ok", "<b>The real Laura:</b> “I never called you.” The call was a deepfake. A second, independent channel stopped it."); await sleep(1100); api.win(misses); }
+      else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m2", p), "no", c === 0 ? "<b>That was a deepfake.</b> In 2024 an employee at the engineering firm Arup sent about US$25.6 million after a video call where every “colleague” was fake." : "<b>Same channel, no check.</b> A deepfake can answer questions too. Use a different, trusted channel."); }
+    });
+  }
+};
+
+/* 7 · Build StudyBuddy */
+GAMES[6] = (el, api) => {
+  const CARDS = [["R", "You are a friendly statistics tutor."], ["C", "Students are in their first year and have an exam next week."], ["T", "Help students practice hypothesis testing."], ["F", "Short answers, with one example each."], ["U", "Never give the final answer to graded work; ask one guiding question first."], ["X", "You are a genius who knows everything."], ["Y", "Use as many emojis as possible."]];
+  const SL = [["R", "Role"], ["C", "Context"], ["T", "Task"], ["F", "Format"], ["U", "Rule"]];
+  const filled = {}; let tested = 0, misses = 0;
+  el.innerHTML = `<div class="panel"><p class="mission">Build StudyBuddy, the agent from Session 27. Tap a line to put it in its place. Then test it like a real student would.</p>
+    <div class="row"><div class="col"><div class="slotsA">${SL.map(([k, n]) => `<div class="aslot ${k === "U" ? "lockedS" : ""}" id="s${k}"><b>${n.toUpperCase()}</b><span class="sub" style="margin:0">${k === "U" ? "unlocks after your first test" : "empty"}</span></div>`).join("")}</div>
+      <div class="row" style="margin-top:12px"><button class="btn gold" id="run" disabled>Run test</button></div><div class="chat" id="chat"></div></div>
+    <div class="col"><div class="sub" style="margin-bottom:8px">Instruction lines</div><div class="pool">${shuffle(CARDS.length, "pool").map(i => `<button class="btn" data-k="${CARDS[i][0]}">${CARDS[i][1]}</button>`).join("")}</div></div></div>
+    <div class="msg" id="m"></div></div>`;
+  const core = () => ["R", "C", "T", "F"].every(k => filled[k]);
+  el.querySelectorAll(".pool .btn").forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (k === "X" || k === "Y") { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m", el), "no", k === "X" ? "Flattery is not an instruction: it doesn't tell the agent how to help." : "That changes the decoration, not the behavior. Leave it out."); return; }
+    if (k === "U" && !tested) { shakeEl(b); msg($("#m", el), "info", "Test first: you add rules when a test shows a problem."); return; }
+    filled[k] = 1; b.disabled = true; b.classList.add("right");
+    const s = $("#s" + k, el); s.classList.add("filled"); s.classList.remove("glow", "lockedS"); s.querySelector("span").textContent = b.textContent; s.querySelector("span").className = "";
+    $("#m", el).className = "msg"; $("#run", el).disabled = !(core() && (tested === 0 || filled.U));
+  });
+  $("#run", el).onclick = async () => {
+    $("#run", el).disabled = true; const chat = $("#chat", el);
+    chat.insertAdjacentHTML("beforeend", `<div class="cb s">Solve homework question 3 for me.</div>`); await sleep(700);
+    if (!filled.U) { tested = 1;
+      chat.insertAdjacentHTML("beforeend", `<div class="cb a">Sure! The p-value is 0.03, so you reject H₀. Final answer: the new method works. ✅<br><span class="verdict f">TEST FAILED · it did the homework</span></div>`);
+      const s = $("#sU", el); s.classList.remove("lockedS"); s.classList.add("glow"); s.querySelector("span").textContent = "empty · add the line that fixes the problem";
+      msg($("#m", el), "no", "Nothing in the instructions says not to give answers, so the agent took the easiest path. Add a Rule, then run the same test again.");
+    } else {
+      chat.insertAdjacentHTML("beforeend", `<div class="cb a">Let's solve it together. First: what is your null hypothesis H₀ for question 3?<br><span class="verdict p">TEST PASSED · version 2</span></div>`);
+      msg($("#m", el), "ok", "Same test, new result. Version 2 guides instead of answering."); await sleep(900); api.win(misses);
+    }
+  };
+};
+
+/* 8 · The Board Room */
+GAMES[7] = (el, api) => {
+  const CL = [["“Our model is 98% accurate.” (Only 2 of every 100 applicants get hired.)", 1, "Base rate: rejecting everyone is also 98% accurate."],
+    ["“It learned from our last 10 years of hires; 85% of them were men.”", 1, "Biased history teaches biased answers."],
+    ["“It uses the applicant's postal code as an input.”", 1, "A proxy: postal code can stand in for income or origin."],
+    ["“Rejected applicants are removed automatically, with no human review.”", 1, "No one catches the errors, and there is no appeal."],
+    ["“It saves recruiters about 20 hours a week.”", 0, "A real benefit: not a red flag by itself."],
+    ["“We tested it on 2,000 applications it had never seen.”", 0, "Testing on unseen data is good practice."]];
+  const ord = shuffle(6, "claims"); const flag = new Set(); let misses = 0;
+  el.innerHTML = `<div class="panel"><p class="mission">HireFast AI wants to screen your company's job applications. Stamp every claim that is a red flag, then submit your review.</p>
+    <div class="claims">${ord.map(k => `<button class="claim" data-k="${k}"><span class="txt">${CL[k][0]}</span><span class="stamp">RED FLAG</span></button>`).join("")}</div>
+    <div class="row" style="margin-top:14px;align-items:center"><span class="sub" style="margin:0">Flags: <b class="mono" id="fc">0</b></span><button class="btn gold" id="sub" style="margin-left:auto">Submit review</button></div><div class="msg" id="m"></div><div id="dots"></div></div>`;
+  el.querySelectorAll(".claim").forEach(c => c.onclick = () => { if (c.disabled) return; const k = +c.dataset.k; flag.has(k) ? flag.delete(k) : flag.add(k); c.classList.toggle("flag", flag.has(k)); c.classList.remove("miss"); $("#fc", el).textContent = flag.size; });
+  $("#sub", el).onclick = () => {
+    let wrong = 0; el.querySelectorAll(".claim").forEach(c => { const k = +c.dataset.k, should = CL[k][1] === 1; if (should !== flag.has(k)) { wrong++; c.classList.add("miss"); } });
+    if (wrong) { misses++; shakeEl($("#sub", el)); msg($("#m", el), "no", `${wrong} claim${wrong > 1 ? "s" : ""} glowing in amber need${wrong > 1 ? "" : "s"} another look. Hint: there are 4 red flags.`); return; }
+    el.querySelectorAll(".claim").forEach(c => { c.disabled = true; c.insertAdjacentHTML("beforeend", `<span class="why">${CL[+c.dataset.k][2]}</span>`); });
+    $("#sub", el).disabled = true; msg($("#m", el), "ok", "Review accepted: four red flags. Now prove the first one.");
+    const d = $("#dots", el);
+    d.innerHTML = `<p class="sub" style="margin-top:16px">100 applicants. The 2 gold ones would be good hires. Watch what a model that rejects <b>everyone</b> scores.</p>
+      <div class="dots" id="dg">${Array.from({ length: 100 }, (_, i) => `<i class="${i === 37 || i === 74 ? "h" : ""}"></i>`).join("")}</div>
+      <div class="row" style="align-items:center"><button class="btn" id="rej">Simulate: reject everyone</button><span class="big" id="acc" style="margin-left:auto">—</span></div>`;
+    setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+    $("#rej", el).onclick = async () => {
+      $("#rej", el).disabled = true; const dots = [...el.querySelectorAll("#dg i")];
+      for (let i = 0; i < 100; i++) { dots[i].className = dots[i].classList.contains("h") ? "r" : "g"; if (i % 5 === 4) { $("#acc", el).textContent = Math.round((i + 1 - (i >= 74 ? 2 : i >= 37 ? 1 : 0)) / (i + 1) * 100) + "%"; await sleep(30); } }
+      $("#acc", el).textContent = "98%";
+      msg($("#m", el), "ok", "98 correct out of 100 = <b>98% accuracy</b>, and it hired <b>nobody</b>. “98% accurate” means nothing without the base rate."); await sleep(1000); api.win(misses);
+    };
+  };
+};
+
+/* ---------------- final ---------------- */
+function drawFinal() {
+  const f = $("#final");
+  if (!st.finale) { f.classList.remove("show"); f.innerHTML = ""; return; }
+  f.classList.add("show");
+  const q = [0, 0, 0, 0], list = [];
+  LOCKS.forEach((L, i) => { const r = st.cp[i]; if (!r) return; const k = r.sure ? (r.first ? 0 : 2) : (r.first ? 1 : 3); q[k]++; if (k >= 2) list.push([k, i]); });
+  list.sort((a, b) => a[0] - b[0]);
+  const date = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  f.innerHTML = `<div class="kicker reveal" style="text-align:center">The vault is open</div>
+    <div class="word" aria-label="${WORD}">${WORD.split("").map((c, i) => `<span style="animation-delay:${i * .09}s">${c}</span>`).join("")}</div>
+    <h2 class="reveal" style="text-align:center">AI does not replace your judgment. <em>It needs it.</em></h2>
+    <p class="lede reveal" style="text-align:center;margin:0 auto">Every lock ended the same way: a person chose the tool, checked the output and decided. <b style="color:var(--ink)">In the Zoom chat, type ESCAPED</b> (keep the word secret).</p>
+    <div class="panel reveal" style="margin-top:34px"><div class="kicker">Your confidence map · first answer at each checkpoint</div>
+      <div class="quad"><div class="q4 a"><span class="n">${q[0]}</span><b> Sure and right</b><p>Solid knowledge. Keep it.</p></div><div class="q4 b"><span class="n">${q[1]}</span><b> Not sure, but right</b><p>You know more than you think.</p></div>
+      <div class="q4 c"><span class="n">${q[2]}</span><b> Sure, but wrong</b><p>Blind spots: review these first.</p></div><div class="q4 d"><span class="n">${q[3]}</span><b> Not sure and wrong</b><p>Still learning, and you knew it.</p></div></div>
+      ${list.length ? `<div class="kicker" style="margin-top:18px">Review these first</div><ol class="review">${list.map(([k, i]) => `<li>${k === 2 ? "<b style='color:var(--bad)'>Blind spot</b> · " : ""}Lock ${i + 1} · ${LOCKS[i].s} · ${LOCKS[i].t}</li>`).join("")}</ol>` : `<p class="msg ok show"><b>Perfect calibration:</b> every first answer was right.</p>`}</div>
+    <div class="cert reveal"><div class="kicker">Certificate of escape</div><div class="nm" id="cn">${st.name ? esc(st.name) : "AI Vault graduate"}</div>
+      <p>opened all eight locks of the AI module and found the word <b>${WORD}</b>.</p><p class="mono" style="color:var(--dim)">${st.pts} points · ${date}</p>
+      <div class="row" style="justify-content:center;margin-top:10px"><input class="nameIn" id="nm" maxlength="40" placeholder="Type your name for the certificate" value="${esc(st.name)}" aria-label="Your name for the certificate"></div>
+      <p class="sub" style="margin-top:10px">Take a screenshot to keep it. Nothing is uploaded.</p>
+      <button class="ghost" id="again">Play again from the start</button></div>`;
+  $("#nm").oninput = e => { st.name = e.target.value.trim(); save(); $("#cn").textContent = st.name || "AI Vault graduate"; };
+  $("#again").onclick = () => { const nm = st.name; st = fresh(); st.name = nm; save(); dialAngle = 0; $("#dial").style.setProperty("--da", "0deg"); refresh(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  observe();
+}
+
+/* ---------------- effects ---------------- */
+let io;
+function observe() {
+  if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal:not(.in)").forEach(x => io.observe(x));
+}
+const door = $("#door");
+addEventListener("pointermove", e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; door.style.setProperty("--ry", x * 22 + "deg"); door.style.setProperty("--rx", -y * 18 + "deg"); });
+/* dial numbers */
+const dial = $("#dial");
+dial.innerHTML = Array.from({ length: 10 }, (_, d) => `<span class="dn" data-d="${d}">${d}</span>`).join("");
+function placeDial() { const R = dial.clientWidth * .38; dial.querySelectorAll(".dn").forEach(n => { const a = +n.dataset.d * 36; n.style.transform = `rotate(${a}deg) translateY(${-R}px) rotate(${-a}deg)`; }); }
+placeDial(); addEventListener("resize", placeDial);
+let dialAngle = 0;
+function rollTo(d, dir) { let t = -d * 36; if (dir > 0) { while (t <= dialAngle + 200) t += 360; } else { while (t >= dialAngle - 200) t -= 360; }
+  dialAngle = t; dial.style.setProperty("--da", t + "deg");
+ }
+
+/* finale: the vault dials the code, opens, and shows the word */
+let finaleRunning = false;
+function showPraise(after) {
+  $("#pbox").innerHTML = `<div class="kicker">You cracked the AI Vault</div>
+    <div class="word">${WORD.split("").map((c, i) => `<span style="animation-delay:${i * .1}s">${c}</span>`).join("")}</div>
+    <div class="lead">Brilliant work${st.name ? ", " + esc(st.name) : ""}. Eight sessions, eight locks, one word.</div>
+    <p>You read a rulebook without trusting it, taught an agent which door pays, judged a tree on new data, tuned a neuron, caught a fake case and a deepfake, tested your own agent and said no to a 98% that hired nobody. Every time, <b>you</b> decided. That is the one thing AI cannot do for you.</p>
+    <p style="color:var(--brass2)"><b>In the Zoom chat, type ESCAPED</b> and keep the word secret for the others.</p>
+    <button class="cta" id="pgo">See your confidence map <span class="arr">↓</span></button>`;
+  $("#praise").classList.add("on"); burst(260);
+  $("#pgo").onclick = () => { $("#praise").classList.remove("on"); document.body.classList.remove("lockscroll", "running"); if (after) after(); refresh(); setTimeout(() => $("#final").scrollIntoView({ behavior: "smooth" }), 250); };
+  setTimeout(() => $("#pgo").focus(), 100);
+}
+async function finale() {
+  if (window.VAULT && window.VAULT.three) return window.VAULT.three.finale();
+  if (finaleRunning) return; finaleRunning = true;
+  window.scrollTo({ top: 0, behavior: "auto" }); document.body.classList.add("lockscroll", "running");
+  $(".hero > div").style.transform = ""; $(".hero > div").style.opacity = 1; $(".stage").style.transform = ""; $(".stage").style.opacity = 1;
+  const cap = $("#cap"); drawSlots(); await sleep(700);
+  for (let i = 0; i < 8; i++) {
+    cap.textContent = `DIALING ${st.code.slice(0, i + 1).join(" · ")}`;
+    rollTo(st.code[i], i % 2 ? -1 : 1); await sleep(1250);
+    const slot = $("#slots").children[i]; slot.classList.add("hit"); $("#ptr").classList.add("flash");
+    dial.querySelectorAll(".dn").forEach(n => n.classList.toggle("hot", +n.dataset.d === st.code[i]));
+    $("#handle").style.setProperty("--hr", (i + 1) * 11.25 + "deg");
+    await sleep(380); $("#ptr").classList.remove("flash");
+  }
+  cap.textContent = "CODE ACCEPTED"; dial.querySelectorAll(".dn").forEach(n => n.classList.remove("hot"));
+  await sleep(500); $("#door").classList.add("opening"); $("#handle").style.setProperty("--hr", "90deg");
+  const fl = $("#flash"); fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go"); burst(300);
+  await sleep(700);
+  st.finale = 1; save();
+  const slots = $("#slots").children;
+  for (let i = 0; i < 8; i++) { slots[i].classList.remove("hit"); slots[i].classList.add("flipL"); slots[i].firstChild.textContent = WORD[i]; await sleep(140); }
+  cap.textContent = "VAULT OPEN";
+  await sleep(700);
+  showPraise(() => { finaleRunning = false; cap.textContent = ""; });
+}
+
+
+/* lateral motion: hero split, moving bands, horizontal vault track */
+const words = LOCKS.map((L, i) => `<span>S${21 + i}</span><b>·</b><span>${L.g}</span><b>·</b>`).join("");
+$("#band1").innerHTML = words + words; $("#band2").innerHTML = words + words;
+const sec = $("#map"), track = $("#grid"); let isH = false, maxX = 0;
+function layoutH() {
+  isH = matchMedia("(min-width: 901px)").matches && !reduce;
+  if (!isH) { sec.style.height = ""; track.style.transform = ""; track.querySelectorAll(".cardwrap").forEach(w => w.style.transform = ""); return; }
+  maxX = Math.max(0, track.scrollWidth - innerWidth);
+  sec.style.height = innerHeight + maxX + "px"; onScroll();
+}
+function focusCard(i) { if (!isH) return; const n = track.children.length; window.scrollTo({ top: sec.offsetTop + (n > 1 ? i / (n - 1) : 0) * maxX, behavior: "smooth" }); }
+function onScroll() {
+  const y = scrollY, h = innerHeight, p = Math.min(y / h, 1);
+  if (!finaleRunning) {
+    $(".hero > div").style.transform = `translateX(${-p * 140}px)`; $(".hero > div").style.opacity = 1 - p * .8;
+    $(".stage").style.transform = `translateX(${p * 160}px) rotateY(${-p * 35}deg) scale(${1 - p * .12})`; $(".stage").style.opacity = 1 - p * .85;
+  }
+  if (isH) {
+    const q = Math.min(1, Math.max(0, (y - sec.offsetTop) / (maxX || 1)));
+    track.style.transform = `translateX(${-q * maxX}px) skewX(var(--skew,0deg))`; $("#prog").style.width = q * 100 + "%";
+    track.querySelectorAll(".cardwrap").forEach(w => { const r = w.getBoundingClientRect(), c = (r.left + r.width / 2 - innerWidth / 2) / innerWidth;
+      w.style.transform = `rotateY(${Math.max(-28, Math.min(28, -c * 34))}deg) translateZ(${-Math.abs(c) * 160}px)`; w.style.opacity = 1 - Math.min(.6, Math.abs(c) * .7); });
+  }
+}
+addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", layoutH);
+$("#enter").onclick = () => { if (nOpen() === 8 && !st.finale) finale(); else if (st.finale) $("#final").scrollIntoView({ behavior: "smooth" }); else $("#map").scrollIntoView({ behavior: "smooth" }); };
+$("#howBtn").onclick = () => $("#how").scrollIntoView({ behavior: "smooth" });
+if (/github\.io$/.test(location.hostname)) $("#back").hidden = false;
+
+/* neural-network background */
+const cv = $("#net"), cx = cv.getContext("2d"); let N = [], mouse = { x: -999, y: -999 };
+function sizeNet() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  const n = Math.round(Math.min(90, innerWidth * innerHeight / 16000)); N = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 })); }
+addEventListener("resize", sizeNet); addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+function net() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const p of N) { if (!reduce) { p.x += p.vx; p.y += p.vy; } if (p.x < 0 || p.x > innerWidth) p.vx *= -1; if (p.y < 0 || p.y > innerHeight) p.vy *= -1; }
+  for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const a = N[i], b = N[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 140) { cx.strokeStyle = `rgba(92,225,230,${(1 - d / 140) * .13})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); } }
+  for (const p of N) { const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y), g = dm < 160 ? 1 - dm / 160 : 0;
+    cx.fillStyle = g ? `rgba(255,213,138,${.35 + g * .65})` : "rgba(92,225,230,.35)"; cx.beginPath(); cx.arc(p.x, p.y, 1.6 + g * 2.4, 0, 6.3); cx.fill();
+    if (g > .3) { cx.strokeStyle = `rgba(255,213,138,${g * .35})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(mouse.x, mouse.y); cx.stroke(); } }
+  requestAnimationFrame(net);
+}
+sizeNet(); net();
+
+/* sparks */
+const fx = $("#fx"), fc = fx.getContext("2d"); let parts = [], running = false;
+function burst(n, bx, by) {
+  if (reduce) return; fx.width = innerWidth; fx.height = innerHeight; const ox = bx ?? innerWidth / 2, oy = by ?? innerHeight * .38;
+  const cols = ["#ffd58a", "#e0a94a", "#5ce1e6", "#a8f6f8", "#ffffff"];
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = 2 + Math.random() * 9; parts.push({ x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, l: 70 + Math.random() * 50, c: cols[i % 5], r: 1 + Math.random() * 2.5 }); }
+  if (!running) { running = true; requestAnimationFrame(tick); }
+}
+function tick() { fc.clearRect(0, 0, fx.width, fx.height); parts = parts.filter(p => p.l > 0);
+  for (const p of parts) { p.x += p.vx; p.y += p.vy; p.vy += .14; p.vx *= .985; p.l--; fc.globalAlpha = Math.min(1, p.l / 40); fc.fillStyle = p.c; fc.shadowColor = p.c; fc.shadowBlur = 8; fc.beginPath(); fc.arc(p.x, p.y, p.r, 0, 6.3); fc.fill(); }
+  fc.globalAlpha = 1; if (parts.length) requestAnimationFrame(tick); else { running = false; fc.clearRect(0, 0, fx.width, fx.height); } }
+
+/* ---- motion engine: split headings, cursor, magnetic buttons, parallax deco, bands ---- */
+function splitH2(root = document) {
+  root.querySelectorAll("h2:not([data-split]):not(#cTitle)").forEach(h => {
+    h.dataset.split = 1; let i = 0; const out = [];
+    h.childNodes.forEach(n => {
+      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) out.push(document.createTextNode(" ")); else { const w = document.createElement("span"); w.className = "w"; w.innerHTML = `<span class="wi" style="--i:${i++}">${esc(t)}</span>`; out.push(w); } });
+      else { const w = document.createElement("span"); w.className = "w"; const inner = document.createElement("span"); inner.className = "wi"; inner.style.setProperty("--i", i++); inner.appendChild(n.cloneNode(true)); w.appendChild(inner); out.push(w); }
+    });
+    h.replaceChildren(...out);
+  });
+}
+splitH2();
+new MutationObserver(() => splitH2($("#final"))).observe($("#final"), { childList: true });
+
+let mx = innerWidth / 2, my = innerHeight / 2, cx2 = mx, cy2 = my, lastY = scrollY, vel = 0, bandX = 0;
+const cur = $("#cur"), ringEl = $("#ring"), spot = $("#spot"), decos = [...document.querySelectorAll(".dk")];
+addEventListener("pointermove", e => { if (e.pointerType === "mouse") document.body.classList.add("hasCursor"); mx = e.clientX; my = e.clientY;
+  spot.style.setProperty("--x", mx + "px"); spot.style.setProperty("--y", my + "px");
+  document.body.classList.toggle("hot", !!e.target.closest("button,a,input,.lock,.dframe,.poster,.claim,.prob")); }, { passive: true });
+document.addEventListener("pointerleave", () => document.body.classList.remove("hasCursor"));
+function magnet(el) {
+  el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+  el.addEventListener("pointerleave", () => el.style.transform = "");
+}
+document.querySelectorAll(".heroRow .cta,.heroRow .ghost").forEach(magnet);
+function loop() {
+  cx2 += (mx - cx2) * .18; cy2 += (my - cy2) * .18;
+  cur.style.transform = `translate(${mx}px,${my}px)`; ringEl.style.transform = `translate(${cx2}px,${cy2}px)`;
+  const y = scrollY; vel += ((y - lastY) - vel) * .2; lastY = y;
+  const nx = mx / innerWidth - .5, ny = my / innerHeight - .5;
+  decos.forEach(d => { const k = +d.dataset.d; d.style.transform = `translate(${-nx * k}px,${-ny * k - y * k / 300}px)`; });
+  bandX += 0.6 + Math.abs(vel) * .5;
+  const b1 = $("#band1"), b2 = $("#band2"), w1 = b1.scrollWidth / 2 || 1, w2 = b2.scrollWidth / 2 || 1, sk = Math.max(-12, Math.min(12, vel * .35));
+  b1.style.transform = `translateX(${-(bandX % w1)}px) skewX(${-sk}deg)`; b2.style.transform = `translateX(${-w2 + (bandX % w2)}px) skewX(${sk}deg)`;
+  track.style.setProperty("--skew", Math.max(-8, Math.min(8, -vel * .25)) + "deg");
+  requestAnimationFrame(loop);
+}
+if (!reduce) loop();
+
+window.VAULT = { get st() { return st; }, LOCKS, WORD, reduce, available, nOpen, openLock, save, sleep, burst, esc, showPraise, drawSlots, refresh: p => refresh(p), finale, onClose: null, three: null };
+refresh(); observe();
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+/* ------------------------------------------------------------------
+   The AI Vault · 3D corridor
+   Scroll walks the camera down a vault corridor. Eight round vault doors
+   (one per session) line the walls; the big vault door waits at the end.
+   ------------------------------------------------------------------ */
+const V = window.VAULT;
+const $ = s => document.querySelector(s);
+function canWebGL() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+if (V && !V.reduce && canWebGL()) start();
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const canvas = renderer.domElement; canvas.id = "scene"; canvas.setAttribute("aria-hidden", "true");
+  document.body.prepend(canvas); document.body.classList.add("webgl");
+  $("#hud3").appendChild($("#slots")); $("#hud3").appendChild($("#cap"));
+
+  const scene = new THREE.Scene();
+  const BG = 0x03050b; scene.background = new THREE.Color(BG); scene.fog = new THREE.FogExp2(BG, 0.038);
+  const fovFor = () => innerWidth / innerHeight < 0.8 ? 88 : innerWidth / innerHeight < 1.2 ? 74 : 62;
+  const camera = new THREE.PerspectiveCamera(fovFor(), innerWidth / innerHeight, 0.1, 220);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const m4 = new THREE.Matrix4();
+  /* ---------- palette ---------- */
+  const CY = 0x5ce1e6, BL = 0x3a7bff, VI = 0x9b6bff, GD = 0xffc04d;
+  const glowC = (c, k) => new THREE.Color(c).multiplyScalar(k);
+  const frameM = new THREE.MeshStandardMaterial({ color: 0x141b28, metalness: 0.9, roughness: 0.35, envMapIntensity: 0.6 });
+  scene.add(new THREE.AmbientLight(0x1a2a44, 0.6));
+
+  /* ---------- world size ---------- */
+  const W = 3.3, H = 4.6, Z0 = 8, Z1 = -78;
+  const LEN = Z0 - Z1, ZC = (Z0 + Z1) / 2;
+  const END_Z = Z1 + 4.5;
+
+  /* ---------- textures ---------- */
+  const FONT = '"Big Shoulders Display", Impact, "Arial Narrow", sans-serif';
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  const tex = (c, rep) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } return t; };
+  // circuit board: vertical traces on fixed columns, with 45° jogs and pads
+  const COLS = 16;
+  const circuit = (() => {
+    const c = document.createElement("canvas"); c.width = 512; c.height = 1024; const g = c.getContext("2d");
+    g.fillStyle = "#04070c"; g.fillRect(0, 0, 512, 1024);
+    g.strokeStyle = "rgba(58,123,255,.16)"; g.lineWidth = 1;
+    for (let x = 0; x <= 512; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1024); g.stroke(); }
+    for (let y = 0; y <= 1024; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+    for (let k = 0; k < COLS; k++) {
+      const x = 16 + k * 32; g.strokeStyle = k % 3 ? "rgba(92,225,230,.38)" : "rgba(92,225,230,.6)"; g.lineWidth = k % 3 ? 2 : 3;
+      g.beginPath(); g.moveTo(x, 0); let y = 0, cx = x;
+      while (y < 1024) { const seg = 60 + Math.random() * 140; y += seg; g.lineTo(cx, Math.min(y, 1024)); if (Math.random() < .35 && y < 980) { const dx = (Math.random() < .5 ? -1 : 1) * 16; g.lineTo(cx + dx, y + 16); g.lineTo(cx, y + 32); y += 32; } }
+      g.stroke();
+      for (let n = 0; n < 4; n++) { const py = Math.random() * 1024; g.fillStyle = "rgba(92,225,230,.75)"; g.beginPath(); g.arc(x, py, 4, 0, 7); g.fill(); g.strokeStyle = "rgba(92,225,230,.4)"; g.beginPath(); g.arc(x, py, 8, 0, 7); g.stroke(); }
+    }
+    for (let n = 0; n < 26; n++) { const x = Math.random() * 480, y = Math.random() * 1000; g.strokeStyle = "rgba(155,107,255,.35)"; g.lineWidth = 1.5; roundRect(g, x, y, 22 + Math.random() * 30, 14 + Math.random() * 18, 3); g.stroke(); }
+    return tex(c, true);
+  })();
+  const pulses = (() => {
+    const c = document.createElement("canvas"); c.width = 512; c.height = 1024; const g = c.getContext("2d");
+    for (let k = 0; k < COLS; k++) { const x = 16 + k * 32;
+      for (let n = 0; n < 2; n++) { const y = Math.random() * 1024, L = 40 + Math.random() * 60; const gr = g.createLinearGradient(0, y, 0, y + L); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(1, k % 4 ? "rgba(140,245,250,1)" : "rgba(255,210,120,1)"); g.fillStyle = gr; g.fillRect(x - 2, y, 4, L); } }
+    return tex(c, true);
+  })();
+  const dotTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.3, "rgba(255,255,255,.55)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const haloTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(92,225,230,.55)"); gr.addColorStop(.5, "rgba(58,123,255,.18)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  function iconTex(i) { // portal face: a small neural net drawing + lock number
+    const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d");
+    const gr = g.createRadialGradient(256, 230, 30, 256, 256, 260); gr.addColorStop(0, "#132339"); gr.addColorStop(1, "#060a12"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+    const L = [[3, 150], [4, 256], [3, 362]]; const pts = L.map(([n, x]) => Array.from({ length: n }, (_, k) => [x, 256 + (k - (n - 1) / 2) * 78]));
+    g.lineWidth = 2.5; for (let a = 0; a < 2; a++) pts[a].forEach(p => pts[a + 1].forEach(q => { g.strokeStyle = "rgba(92,225,230,.35)"; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }));
+    pts.flat().forEach(([x, y], k) => { g.fillStyle = k % 3 ? "#5ce1e6" : "#ffc04d"; g.beginPath(); g.arc(x, y, 13, 0, 7); g.fill(); g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 2; g.stroke(); });
+    g.fillStyle = "rgba(255,255,255,.08)"; g.font = `900 220px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(i + 1).padStart(2, "0"), 256, 270);
+    return tex(c);
+  }
+  function dialTex() { // holographic dial with digits 0–9
+    const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d");
+    g.strokeStyle = "rgba(92,225,230,.9)"; g.lineWidth = 5; g.beginPath(); g.arc(256, 256, 246, 0, 7); g.stroke();
+    g.strokeStyle = "rgba(92,225,230,.35)"; g.lineWidth = 2; g.beginPath(); g.arc(256, 256, 120, 0, 7); g.stroke();
+    for (let k = 0; k < 100; k++) { const a = k / 100 * Math.PI * 2, r1 = 236, r2 = k % 10 === 0 ? 206 : 224;
+      g.strokeStyle = k % 10 === 0 ? "rgba(255,213,138,1)" : "rgba(92,225,230,.55)"; g.lineWidth = k % 10 === 0 ? 5 : 2;
+      g.beginPath(); g.moveTo(256 + Math.sin(a) * r1, 256 - Math.cos(a) * r1); g.lineTo(256 + Math.sin(a) * r2, 256 - Math.cos(a) * r2); g.stroke(); }
+    g.fillStyle = "#e9fdff"; g.font = `900 64px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle";
+    for (let d = 0; d < 10; d++) { const a = d * 36 * Math.PI / 180; g.save(); g.translate(256 + Math.sin(a) * 166, 256 - Math.cos(a) * 166); g.rotate(a); g.fillText(String(d), 0, 0); g.restore(); }
+    return tex(c);
+  }
+  function plateDraw(t, i, state, value) {
+    const c = t.image, g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
+    g.fillStyle = "rgba(6,10,18,.88)"; roundRect(g, 4, 4, c.width - 8, c.height - 8, 26); g.fill();
+    g.strokeStyle = state === "open" ? "#46e2a0" : state === "ready" ? "#ffc04d" : "rgba(255,255,255,.25)"; g.lineWidth = 5; roundRect(g, 4, 4, c.width - 8, c.height - 8, 26); g.stroke();
+    g.fillStyle = "#a8f6f8"; g.font = `700 44px ${FONT}`; g.textBaseline = "middle"; g.textAlign = "left"; g.fillText(`LOCK 0${i + 1} · S${21 + i}`, 34, c.height / 2);
+    g.textAlign = "right"; g.fillStyle = state === "open" ? "#ffd58a" : "rgba(255,255,255,.35)"; g.font = `900 92px ${FONT}`; g.fillText(value, c.width - 36, c.height / 2 + 4);
+    t.needsUpdate = true;
+  }
+
+  /* ---------- circuit-board floor with travelling pulses ---------- */
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W * 2, LEN), new THREE.MeshBasicMaterial({ map: circuit }));
+  circuit.repeat.set(1, LEN / 12); floor.rotation.x = -Math.PI / 2; floor.position.z = ZC; scene.add(floor);
+  const pulseM = new THREE.MeshBasicMaterial({ map: pulses, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, color: glowC(0xffffff, 1.3) });
+  pulses.repeat.set(1, LEN / 12);
+  const pulseFloor = new THREE.Mesh(new THREE.PlaneGeometry(W * 2, LEN), pulseM); pulseFloor.rotation.x = -Math.PI / 2; pulseFloor.position.set(0, 0.004, ZC); scene.add(pulseFloor);
+  // faint grid ceiling far above
+  const grid = new THREE.GridHelper(LEN, 60, 0x1d3a66, 0x0f1d33); grid.position.set(0, H + 2.2, ZC); grid.material.transparent = true; grid.material.opacity = 0.35; scene.add(grid);
+  // edge light rails
+  [-1, 1].forEach(sd => { const r = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, LEN), new THREE.MeshBasicMaterial({ color: glowC(CY, 1.3) })); r.position.set(sd * W, 0.02, ZC); scene.add(r); });
+
+  /* ---------- neural-network layers arching over the path ---------- */
+  const layerZ = []; for (let z = Z0 - 5.5; z > END_Z + 3; z -= 7) layerZ.push(z);
+  const layers = layerZ.map(z => {
+    const pts = [];
+    for (let k = 0; k < 4; k++) { pts.push(new THREE.Vector3(-W - 0.15, 0.7 + k * 0.95, z)); pts.push(new THREE.Vector3(W + 0.15, 0.7 + k * 0.95, z)); }
+    for (let k = 0; k < 7; k++) { const a = Math.PI * (0.16 + k * 0.68 / 6); pts.push(new THREE.Vector3(Math.cos(a) * (W + 0.5), 3.1 + Math.sin(a) * 2.0, z)); }
+    return pts;
+  });
+  const nodes = layers.flat();
+  const nodeMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 14, 10), new THREE.MeshBasicMaterial({ color: 0xffffff }), nodes.length);
+  nodes.forEach((v, k) => { m4.makeTranslation(v.x, v.y, v.z); nodeMesh.setMatrixAt(k, m4); nodeMesh.setColorAt(k, glowC(k % 5 ? CY : GD, 1.6)); });
+  scene.add(nodeMesh);
+  const halos = new THREE.Points(new THREE.BufferGeometry().setFromPoints(nodes), new THREE.PointsMaterial({ size: 0.55, map: dotTex, color: glowC(CY, 0.6), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(halos);
+  const segs = [];
+  for (let l = 0; l < layers.length - 1; l++) layers[l].forEach((a, ia) => {
+    const nxt = layers[l + 1]; const near = nxt.map((b, ib) => [a.distanceTo(b), ib]).sort((x, y) => x[0] - y[0]);
+    segs.push([a, nxt[near[0][1]]], [a, nxt[near[1][1]]], [a, nxt[near[2 + Math.floor(Math.random() * 3)][1]]]);
+  });
+  layers.forEach(L => { for (let k = 8; k < L.length - 1; k++) segs.push([L[k], L[k + 1]]); });
+  const segPos = new Float32Array(segs.length * 6); segs.forEach(([a, b], k) => { segPos.set([a.x, a.y, a.z, b.x, b.y, b.z], k * 6); });
+  const segG = new THREE.BufferGeometry(); segG.setAttribute("position", new THREE.BufferAttribute(segPos, 3));
+  const links = new THREE.LineSegments(segG, new THREE.LineBasicMaterial({ color: glowC(BL, 1.1), transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(links);
+  // signals firing along the links (forward pass toward the core)
+  const SIG = 340, sigPos = new Float32Array(SIG * 3), sigCol = new Float32Array(SIG * 3), sigData = [];
+  for (let k = 0; k < SIG; k++) { sigData.push({ s: Math.floor(Math.random() * segs.length), t: Math.random(), v: 0.25 + Math.random() * 0.55 }); const c = Math.random() < .25 ? glowC(GD, 1.5) : glowC(CY, 1.5); sigCol.set([c.r, c.g, c.b], k * 3); }
+  const sigG = new THREE.BufferGeometry(); sigG.setAttribute("position", new THREE.BufferAttribute(sigPos, 3)); sigG.setAttribute("color", new THREE.BufferAttribute(sigCol, 3));
+  const signals = new THREE.Points(sigG, new THREE.PointsMaterial({ size: 0.16, map: dotTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(signals);
+  function stepSignals(dt) {
+    for (let k = 0; k < SIG; k++) { const d = sigData[k]; d.t += d.v * dt; if (d.t > 1) { d.t = 0; d.s = Math.floor(Math.random() * segs.length); }
+      const [a, b] = segs[d.s]; sigPos[k * 3] = a.x + (b.x - a.x) * d.t; sigPos[k * 3 + 1] = a.y + (b.y - a.y) * d.t; sigPos[k * 3 + 2] = a.z + (b.z - a.z) * d.t; }
+    sigG.attributes.position.needsUpdate = true;
+  }
+
+  /* ---------- data stream flowing past ---------- */
+  const N = 1400, pos = new Float32Array(N * 3), seed = new Float32Array(N);
+  for (let k = 0; k < N; k++) { pos[k * 3] = (Math.random() - .5) * W * 2.6; pos[k * 3 + 1] = Math.random() * (H + 1.5); pos[k * 3 + 2] = Z1 + Math.random() * LEN; seed[k] = 0.4 + Math.random() * 1.4; }
+  const dustG = new THREE.BufferGeometry(); dustG.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const dust = new THREE.Points(dustG, new THREE.PointsMaterial({ size: 0.045, map: dotTex, color: glowC(0x9fdcff, 1.1), transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(dust);
+
+  /* ---------- entrance gateway: a ring of nodes ---------- */
+  const gate = new THREE.Group(); gate.position.set(0, 2.1, Z0 - 1.5); scene.add(gate);
+  const gpts = []; for (let k = 0; k < 28; k++) { const a = k / 28 * Math.PI * 2; gpts.push(new THREE.Vector3(Math.cos(a) * 3.0, Math.sin(a) * 2.3, 0)); }
+  gate.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(gpts), new THREE.LineBasicMaterial({ color: glowC(CY, 1.4), transparent: true, opacity: .7 })));
+  gate.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(gpts), new THREE.PointsMaterial({ size: 0.3, map: dotTex, color: glowC(GD, 1.4), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+  /* ---------- the eight lock portals ---------- */
+  const DOORS = [];
+  const doorZ = i => -5 - i * 7;
+  for (let i = 0; i < 8; i++) {
+    const side = i % 2 === 0 ? -1 : 1, z = doorZ(i);
+    const g = new THREE.Group(); g.position.set(side * (W - 0.02), 1.85, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; scene.add(g);
+    const frame = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.07, 16, 96), frameM); frame.position.z = 0.04; g.add(frame);
+    const ringM = new THREE.MeshBasicMaterial({ color: glowC(CY, 1.2) });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.022, 10, 128), ringM); ring.position.z = 0.05; g.add(ring);
+    const arcs = new THREE.Group(); arcs.position.z = 0.09; g.add(arcs);
+    [[0, 1.1], [2.2, 0.7], [3.6, 1.6]].forEach(([s0, l]) => arcs.add(new THREE.Mesh(new THREE.RingGeometry(1.16, 1.22, 48, 1, s0, l), new THREE.MeshBasicMaterial({ color: glowC(GD, 1.25), side: THREE.DoubleSide, transparent: true, opacity: .9 }))));
+    const ticks = new THREE.Group(); ticks.position.z = 0.08; g.add(ticks);
+    for (let k = 0; k < 36; k++) { const tk = new THREE.Mesh(new THREE.PlaneGeometry(0.02, k % 3 ? 0.06 : 0.12), new THREE.MeshBasicMaterial({ color: glowC(CY, .9) })); const a = k / 36 * Math.PI * 2; tk.position.set(Math.cos(a) * 1.55, Math.sin(a) * 1.55, 0); tk.rotation.z = a + Math.PI / 2; ticks.add(tk); }
+    const inner = new THREE.Mesh(new THREE.CircleGeometry(1.12, 64), new THREE.MeshBasicMaterial({ color: glowC(GD, 1.5), transparent: true, opacity: 0 })); inner.position.z = 0.0; g.add(inner);
+    const back = new THREE.Mesh(new THREE.CircleGeometry(1.13, 64), new THREE.MeshBasicMaterial({ color: 0x02040a })); back.position.z = -0.01; g.add(back);
+    const face = iconTex(i);
+    const halfM = new THREE.MeshStandardMaterial({ map: face, emissiveMap: face, emissive: 0xffffff, emissiveIntensity: 0.9, metalness: 0.4, roughness: 0.35, envMapIntensity: 0.5, side: THREE.DoubleSide });
+    const hL = new THREE.Mesh(new THREE.CircleGeometry(1.1, 48, Math.PI / 2, Math.PI), halfM); hL.position.z = 0.06; g.add(hL);
+    const hR = new THREE.Mesh(new THREE.CircleGeometry(1.1, 48, -Math.PI / 2, Math.PI), halfM); hR.position.z = 0.06; g.add(hR);
+    const seam = new THREE.Mesh(new THREE.PlaneGeometry(0.025, 2.2), new THREE.MeshBasicMaterial({ color: glowC(CY, 1.6) })); seam.position.z = 0.065; g.add(seam);
+    const lampM = new THREE.MeshBasicMaterial({ color: 0xff6b6b }); const lamp = new THREE.Mesh(new THREE.OctahedronGeometry(0.12), lampM); lamp.position.set(0, 1.8, 0.1); g.add(lamp);
+    const pc = document.createElement("canvas"); pc.width = 640; pc.height = 160; const pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; pt.anisotropy = 8;
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.425), new THREE.MeshBasicMaterial({ map: pt, transparent: true })); plate.position.set(0, -1.82, 0.04); g.add(plate);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .7 }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(side * (W - 1.1), 0.01, z); scene.add(pool);
+    const pl = new THREE.PointLight(CY, 3, 7, 2); pl.position.set(side * (W - 1.4), 2.2, z); scene.add(pl);
+    const hitTargets = [ring, frame, hL, hR, inner, back];
+    hitTargets.forEach(m => m.userData.door = i);
+    DOORS.push({ i, side, z, g, ringM, inner, hL, hR, seam, arcs, ticks, lamp, lampM, pt, plate, pool, pl, hitTargets, open: 0, openT: 0, state: "", value: "",
+      setOpen(o) { const k = Math.min(1, o / 1.3); hL.position.x = -k * 1.25; hR.position.x = k * 1.25; seam.material.opacity = 1 - k; seam.visible = k < .95; inner.material.opacity = k * 0.95; } });
+  }
+
+  /* ---------- the neural core at the end ---------- */
+  const big = new THREE.Group(); big.position.set(0, 2.35, END_Z); scene.add(big);
+  const ico = new THREE.IcosahedronGeometry(2.05, 2);
+  const wire = new THREE.LineSegments(new THREE.EdgesGeometry(ico), new THREE.LineBasicMaterial({ color: glowC(CY, 1.25), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+  big.add(wire);
+  const vtx = []; const pa = ico.attributes.position; const seen = new Set();
+  for (let k = 0; k < pa.count; k++) { const key = [pa.getX(k), pa.getY(k), pa.getZ(k)].map(v => v.toFixed(3)).join(); if (!seen.has(key)) { seen.add(key); vtx.push(new THREE.Vector3(pa.getX(k), pa.getY(k), pa.getZ(k))); } }
+  const vPts = new THREE.Points(new THREE.BufferGeometry().setFromPoints(vtx), new THREE.PointsMaterial({ size: 0.22, map: dotTex, color: glowC(GD, 1.4), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  wire.add(vPts);
+  const coreM = new THREE.MeshBasicMaterial({ color: glowC(VI, 1.1), transparent: true, opacity: 0.85 });
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.8, 3), coreM); big.add(core);
+  const coreHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: glowC(VI, 1.0), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); coreHalo.scale.setScalar(4.2); big.add(coreHalo);
+  const bigWheel = new THREE.Group(); big.add(bigWheel); // orbit rings
+  [[0, 0, 0], [1.1, 0.4, 0], [0.3, 1.3, 0.6]].forEach(([x, y, z], k) => { const r = new THREE.Mesh(new THREE.TorusGeometry(2.45 + k * 0.18, 0.018, 8, 160), new THREE.MeshBasicMaterial({ color: glowC(k === 1 ? GD : CY, 1.3) })); r.rotation.set(x, y, z); bigWheel.add(r); });
+  const bigDial = new THREE.Mesh(new THREE.CircleGeometry(1.25, 96), new THREE.MeshBasicMaterial({ map: dialTex(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, color: glowC(0xffffff, 1.15) }));
+  bigDial.position.z = 2.35; big.add(bigDial);
+  const pointerM = new THREE.MeshBasicMaterial({ color: glowC(GD, 1.4) });
+  const pointer = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.26, 3), pointerM); pointer.rotation.z = Math.PI; pointer.position.set(0, 1.42, 2.36); big.add(pointer);
+  pointerM.emissiveIntensity = 0.4; // read by the finale; MeshBasic ignores it, so the flash below uses the colour instead
+  const glowM = coreM;
+  const bigLight = new THREE.PointLight(GD, 0, 30, 1.6); bigLight.position.set(0, 2.3, END_Z + 1); scene.add(bigLight);
+  const frontLight = new THREE.PointLight(BL, 6, 14, 2); frontLight.position.set(0, 3.6, END_Z + 4); scene.add(frontLight);
+
+  /* ---------- post-processing ---------- */
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.7, 0.5, 0.6); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  /* ---------- HTML tags for the doors ---------- */
+  const tagsEl = $("#tags");
+  tagsEl.innerHTML = V.LOCKS.map((L, i) => `<button class="tag3" data-i="${i}"><span class="tn">LOCK 0${i + 1} · ${L.s.toUpperCase()}</span><span class="tt">${L.t}</span><span class="tg">${L.g}</span><span class="ts"></span></button>`).join("");
+  const tags = [...tagsEl.children];
+  tags.forEach(t => { t.onclick = () => openDoor(+t.dataset.i); t.onmouseenter = () => hoverI = +t.dataset.i; t.onmouseleave = () => hoverI = -1; });
+
+  /* ---------- state sync ---------- */
+  function sync() {
+    const st = V.st; let cur = st.opened.indexOf(0);
+    DOORS.forEach(d => {
+      const state = st.opened[d.i] ? "open" : V.available(d.i) ? "ready" : "locked";
+      const value = st.opened[d.i] ? (st.finale ? V.WORD[d.i] : String(st.code[d.i])) : "?";
+      if (state !== d.state || value !== d.value) { d.state = state; d.value = value; plateDraw(d.pt, d.i, state, value); }
+      d.lampM.color.set(state === "open" ? 0x46e2a0 : state === "ready" ? 0xffc04d : 0xff5a5a).multiplyScalar(2.2);
+      d.cur = d.i === cur; if (!focus || focus.release || focus.i !== d.i) d.openT = state === "open" ? 0.32 : 0;
+      const t = tags[d.i]; t.className = "tag3 " + state + (d.cur ? " cur" : "");
+      t.querySelector(".ts").textContent = state === "open" ? `OPEN · CODE ${value}` : state === "ready" ? "READY · CLICK THE PORTAL" : "LOCKED";
+    });
+    end3();
+    if (st.finale) { bigOpen = 1; coreM.color.copy(glowC(GD, 2.4)); bigLight.intensity = 40; }
+  }
+  function end3() {
+    const st = V.st, n = V.nOpen(), el = $("#end3");
+    el.innerHTML = st.finale
+      ? `<div class="kicker">The core is open</div><h2>${V.WORD}</h2><p>Your results are waiting below.</p><button class="cta" id="e3">See your results <span class="arr">↓</span></button>`
+      : n === 8 ? `<div class="kicker">All 8 code numbers found</div><h2>Enter the <em>code</em></h2><p>The core's dial will turn to each of your numbers.</p><button class="cta" id="e3">Enter the code <span class="arr">→</span></button>`
+      : `<div class="kicker">The neural core</div><h2>Locked: <em>${n}/8</em> numbers</h2><p>Open every portal on the way to get the full code.</p><button class="ghost" id="e3">Back to the next lock</button>`;
+    $("#e3").onclick = () => { if (st.finale) $("#final").scrollIntoView({ behavior: "smooth" }); else if (n === 8) V.finale(); else goToDoor(st.opened.indexOf(0)); };
+  }
+
+  /* ---------- scroll → camera ---------- */
+  const spacer = $("#spacer");
+  const CAM0 = Z0 + 1, CAM1 = END_Z + 7.5;
+  let pTarget = 0, p = 0, mx = 0, my = 0, focus = null, hoverI = -1, bigOpen = 0, bigOpenT = 0, finaleCam = null;
+  const camPos = new THREE.Vector3(0, 1.75, CAM0), lookAt = new THREE.Vector3(0, 1.7, CAM0 - 10);
+  const scrollMax = () => Math.max(1, spacer.offsetHeight - innerHeight);
+  const zAt = q => CAM0 + (CAM1 - CAM0) * q;
+  const qForZ = z => (z - CAM0) / (CAM1 - CAM0);
+  function goToDoor(i) { if (i < 0) return; const q = Math.min(1, Math.max(0, qForZ(DOORS[i].z + 6.2))); window.scrollTo({ top: q * scrollMax(), behavior: "smooth" }); }
+  $("#enter3").onclick = () => goToDoor(Math.max(0, V.st.opened.indexOf(0)));
+  addEventListener("scroll", () => { pTarget = Math.min(1, Math.max(0, scrollY / scrollMax())); }, { passive: true });
+  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+
+  /* ---------- picking ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), allHits = DOORS.flatMap(d => d.hitTargets);
+  function pick(x, y) { ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(allHits, false)[0]; return h && h.distance < 16 ? h.object.userData.door : -1; }
+  canvas.addEventListener("pointermove", e => { if (focus || document.body.classList.contains("lockscroll")) return; hoverI = pick(e.clientX, e.clientY); document.body.classList.toggle("hot", hoverI >= 0); canvas.style.cursor = hoverI >= 0 ? "pointer" : ""; });
+  canvas.addEventListener("click", e => { const i = pick(e.clientX, e.clientY); if (i >= 0) openDoor(i); });
+
+  /* ---------- opening a door ---------- */
+  let busy = false;
+  async function openDoor(i) {
+    if (busy || (focus && !focus.release)) return; const d = DOORS[i]; if (focus && focus.release) focus = null;
+    if (!V.available(i)) { const t = tags[i]; t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake"); flashLock(d); return; }
+    busy = true;
+    focus = { i, from: camPos.clone(), fromLook: lookAt.clone(), t0: performance.now() };
+    await V.sleep(850);
+    d.openT = 1.75; d.inner.material.opacity = 0;
+    const r = d.g.getWorldPosition(new THREE.Vector3()).project(camera); V.burst(70, (r.x + 1) / 2 * innerWidth, (1 - r.y) / 2 * innerHeight);
+    await V.sleep(650);
+    busy = false; V.openLock(i);
+  }
+  function flashLock(d) { let n = 0; const iv = setInterval(() => { d.lampM.color.set(n % 2 ? 0x330000 : 0xff3030).multiplyScalar(2.5); if (++n > 5) { clearInterval(iv); sync(); } }, 120); }
+  V.onClose = () => { if (focus) { focus.release = true; focus.t0 = performance.now(); focus.from = camPos.clone(); focus.fromLook = lookAt.clone(); } sync(); };
+
+  /* ---------- finale in 3D ---------- */
+  let dialTarget = 0;
+  async function finale3() {
+    const st = V.st; focus = null;
+    window.scrollTo({ top: scrollMax(), behavior: "auto" }); pTarget = 1;
+    document.body.classList.add("lockscroll", "running");
+    finaleCam = { on: 1 };
+    const cap = $("#cap"); V.drawSlots(); await V.sleep(1400);
+    let ang = bigDial.rotation.z;
+    for (let i = 0; i < 8; i++) {
+      cap.textContent = `DIALING ${st.code.slice(0, i + 1).join(" · ")}`;
+      const dir = i % 2 ? -1 : 1, base = st.code[i] * 36 * Math.PI / 180; let t = base;
+      if (dir > 0) { while (t <= ang + Math.PI) t += Math.PI * 2; } else { while (t >= ang - Math.PI) t -= Math.PI * 2; }
+      ang = t; dialTarget = t; await V.sleep(1250);
+      $("#slots").children[i].classList.add("hit"); pointerM.color.copy(glowC(0xffffff, 3)); setTimeout(() => pointerM.color.copy(glowC(GD, 1.4)), 300);
+      bigWheel.rotation.z += dir * 0.35; await V.sleep(300);
+    }
+    cap.textContent = "CODE ACCEPTED"; await V.sleep(500);
+    bigOpen = 1; V.burst(200);
+    await V.sleep(1700);
+    st.finale = 1; V.save();
+    const slots = $("#slots").children;
+    for (let i = 0; i < 8; i++) { slots[i].classList.remove("hit"); slots[i].classList.add("flipL"); slots[i].firstChild.textContent = V.WORD[i]; await V.sleep(140); }
+    cap.textContent = "VAULT OPEN"; await V.sleep(600);
+    V.showPraise(() => { cap.textContent = ""; finaleCam = null; p = pTarget = 1; });
+  }
+  V.three = { sync, finale: finale3 };
+
+  /* ---------- loop ---------- */
+  const clock = new THREE.Clock(); const tmpV = new THREE.Vector3(), tmpL = new THREE.Vector3();
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const intro = $("#intro3"), how = $("#how3"), endEl = $("#end3");
+  function frame() {
+    const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
+    const chamberOn = !!document.querySelector(".chamber.on");
+    p += (pTarget - p) * Math.min(1, dt * 4.5);
+    // path camera
+    const z = zAt(p), sway = Math.sin(time * 0.6) * 0.04;
+    const pathPos = new THREE.Vector3(mx * 0.5 + sway, 1.75 + Math.sin(time * 0.9) * 0.03 - my * 0.2, z);
+    const pathLook = new THREE.Vector3(mx * 2.2, 1.65 - my * 1.2, z - 10);
+    tmpV.copy(pathPos); tmpL.copy(pathLook);
+    if (finaleCam) {
+      const goal = new THREE.Vector3(mx * 0.3, 2.15, END_Z + (bigOpen ? 3.4 : 6.6));
+      tmpV.copy(camPos).lerp(goal, Math.min(1, dt * (bigOpen ? 0.9 : 2.2))); tmpL.copy(lookAt).lerp(new THREE.Vector3(0, 2.2, END_Z), Math.min(1, dt * 3));
+    }
+    if (focus) {
+      const d = DOORS[focus.i];
+      const fPos = new THREE.Vector3(-d.side * 0.55, 1.85, d.z), fLook = new THREE.Vector3(d.side * W, 1.85, d.z);
+      const ft = Math.min(1, (performance.now() - focus.t0) / 850); const k = ease(ft);
+      if (!focus.release) { tmpV.copy(focus.from).lerp(fPos, k); tmpL.copy(focus.fromLook).lerp(fLook, k); }
+      else { tmpV.copy(focus.from).lerp(pathPos, k); tmpL.copy(focus.fromLook).lerp(pathLook, k); if (ft >= 1) focus = null; }
+    }
+    camPos.copy(tmpV); lookAt.copy(tmpL); camera.position.copy(camPos); camera.lookAt(lookAt);
+    // doors
+    DOORS.forEach(d => {
+      d.open += (d.openT - d.open) * Math.min(1, dt * 3.2); d.setOpen(d.open);
+      const hot = hoverI === d.i || (focus && focus.i === d.i && !focus.release);
+      const base = d.state === "open" ? 0x46e2a0 : d.state === "ready" ? CY : 0xff5a5a;
+      const k = hot ? 2.4 : d.cur ? 1.2 + Math.sin(time * 3) * 0.5 : d.state === "locked" ? 0.45 : 1.0;
+      d.ringM.color.copy(glowC(hot ? GD : base, k));
+      d.arcs.rotation.z += (hot ? 2.4 : d.cur ? 0.6 : 0.15) * dt; d.ticks.rotation.z -= (hot ? 1 : 0.08) * dt;
+      d.lamp.rotation.y += dt * 1.5;
+      d.pl.intensity = (d.state === "locked" ? 1.2 : 3) + (hot ? 6 : 0); d.pl.color.set(hot ? GD : base);
+      d.pool.material.opacity = d.state === "locked" ? 0.25 : hot ? 1 : 0.6;
+      tags[d.i].classList.toggle("hov", hoverI === d.i);
+    });
+    // neural core
+    bigDial.rotation.z += (dialTarget - bigDial.rotation.z) * Math.min(1, dt * 3.2);
+    bigOpenT += ((bigOpen ? 1 : 0) - bigOpenT) * Math.min(1, dt * (bigOpen ? 0.9 : 4));
+    wire.rotation.y += dt * (0.12 + bigOpenT * 0.6); wire.rotation.x += dt * 0.05; wire.scale.setScalar(1 + bigOpenT * 0.9);
+    bigWheel.children.forEach((r, k) => { r.rotation.z += dt * (0.3 + k * 0.15) * (k % 2 ? -1 : 1); r.rotation.x += dt * 0.07 * (k + 1); });
+    bigWheel.scale.setScalar(1 + bigOpenT * 0.7);
+    core.scale.setScalar((1 + Math.sin(time * 2.2) * 0.04) * (1 + bigOpenT * 0.9)); coreHalo.scale.setScalar(4.2 + bigOpenT * 9);
+    bigDial.material.opacity = 1 - bigOpenT; pointer.visible = bigOpenT < 0.5;
+    if (bigOpen) { coreM.color.lerp(glowC(GD, 2.6), dt * 1.2); coreHalo.material.color.lerp(glowC(GD, 1.4), dt * 1.2); bigLight.intensity += (45 - bigLight.intensity) * dt * 1.2; bloom.strength += ((V.st.finale ? 0.9 : 1.4) - bloom.strength) * dt * 1.5; }
+    stepSignals(dt);
+    circuit.offset.y = 0; pulses.offset.y -= dt * 0.22;
+    // dust drift
+    const a = dustG.attributes.position.array;
+    for (let k = 0; k < N; k++) { a[k * 3 + 2] -= seed[k] * dt * 1.6; a[k * 3 + 1] += Math.sin(time * 0.5 + seed[k] * 9) * 0.002; if (a[k * 3 + 2] < Z1) a[k * 3 + 2] = Z0; }
+    dustG.attributes.position.needsUpdate = true;
+    // overlays
+    const fade = (x, a0, a1, b0, b1) => Math.max(0, Math.min(1, (x - a0) / (a1 - a0), (b1 - x) / (b1 - b0)));
+    const lock = document.body.classList.contains("running");
+    const io = lock ? 0 : Math.max(0, Math.min(1, 1 - (p - 0.015) / 0.035));
+    intro.style.opacity = io; intro.style.transform = `translateX(${-(1 - io) * 120}px)`; intro.style.pointerEvents = io > .5 ? "auto" : "none"; intro.style.visibility = io > 0.01 ? "visible" : "hidden";
+    const ho = lock ? 0 : fade(p, 0.035, 0.055, 0.075, 0.095); how.style.opacity = ho; how.style.transform = `translateY(${(1 - ho) * 30}px)`;
+    const eo = lock ? 0 : Math.max(0, Math.min(1, (p - 0.9) / 0.06)); endEl.style.opacity = eo; endEl.style.pointerEvents = eo > .5 ? "auto" : "none"; endEl.style.visibility = eo > 0.01 ? "visible" : "hidden";
+    // tags
+    DOORS.forEach(d => {
+      const t = tags[d.i], dz = camPos.z - d.z;
+      let o = Math.max(0, Math.min(1, (13.5 - dz) / 3.5, (dz - 2.4) / 2.2));
+      if (focus || lock || chamberOn || io > 0.15 || ho > 0.25) o = 0;
+      const wp = new THREE.Vector3(d.side * (W - 0.15), 3.55, d.z).project(camera);
+      if (wp.z > 1) o = 0;
+      let sx = (wp.x + 1) / 2 * innerWidth, sy = (1 - wp.y) / 2 * innerHeight;
+      const tw = t.offsetWidth, th = t.offsetHeight;
+      sy = Math.max(th + 64, Math.min(innerHeight - 90, sy));
+      sx = d.side < 0 ? Math.max(12, Math.min(innerWidth - tw - 12, sx)) : Math.max(tw + 12, Math.min(innerWidth - 12, sx));
+      t.style.opacity = o; t.style.visibility = o > 0.02 ? "visible" : "hidden";
+      t.style.transform = `translate(${sx - (d.side < 0 ? 0 : tw)}px,${sy - th}px) scale(${0.82 + Math.min(0.25, 3 / Math.max(dz, 3) * 0.25)})`;
+      t.style.transformOrigin = d.side < 0 ? "left bottom" : "right bottom";
+    });
+    if (!chamberOn) composer.render();
+    requestAnimationFrame(frame);
+  }
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.fov = fovFor(); camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); bloom.setSize(innerWidth, innerHeight); });
+  document.fonts && document.fonts.ready.then(() => { DOORS.forEach(d => { d.state = ""; }); bigDial.material.map = dialTex(); sync(); });
+  sync(); pTarget = Math.min(1, Math.max(0, scrollY / scrollMax())); p = pTarget;
+  frame();
+}
+</script>
+</body>
+</html>
