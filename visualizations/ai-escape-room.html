@@ -750,7 +750,8 @@ function quick(el, q, done) {
   }
   setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
 }
-const PASS = atob("UVVJRVQgTkVVUk9O"); // pass phrase shown only after the vault opens (encoded so it does not appear in plain text)
+// personal escape code, shown only after the vault opens: unique per student, so a copied code shows up as a duplicate in the chat
+const escapeCode = () => "AI-" + ((st.code.reduce((a, d) => (a * 10 + d) % 1000003, 7) * 7919 + 3141) % 9000 + 1000);
 const Q = {
   rules: { id: "rules", type: "sort", p: "Warm-up: was each system's rule written by a person, or learned from data?", bins: ["Written by a person", "Learned from data"],
     items: [["A parking meter that charges $10 for every hour", 0], ["An email filter that studied 1 million emails marked spam / not spam", 1], ["A calculator app that adds two numbers", 0], ["A photo app that recognizes your friends after seeing photos tagged with their names", 1]],
@@ -1302,7 +1303,7 @@ function drawFinal() {
   f.innerHTML = `<div class="kicker reveal" style="text-align:center">The vault is open</div>
     <div class="word" aria-label="${WORD}">${WORD.split("").map((c, i) => `<span style="animation-delay:${i * .09}s">${c}</span>`).join("")}</div>
     <h2 class="reveal" style="text-align:center">AI does not replace your judgment. <em>It needs it.</em></h2>
-    <p class="lede reveal" style="text-align:center;margin:0 auto">Every lock ended the same way: a person chose the tool, checked the output and decided. Your proof of escape: <b style="color:var(--ink)">send the pass phrase <span class="pass">${PASS}</span> to the host in a private Zoom chat message</b>. Keep it and the word secret.</p>
+    <p class="lede reveal" style="text-align:center;margin:0 auto">Every lock ended the same way: a person chose the tool, checked the output and decided. Your escape code: <span class="pass">${escapeCode()}</span> <b style="color:var(--ink)">Type it in the Zoom chat</b> to show you escaped. Keep the word to yourself.</p>
     <div class="panel reveal" style="margin-top:34px"><div class="kicker">Your confidence map · first answer at each checkpoint</div>
       <div class="quad"><div class="q4 a"><span class="n">${q[0]}</span><b> Sure and right</b><p>Solid knowledge. Keep it.</p></div><div class="q4 b"><span class="n">${q[1]}</span><b> Not sure, but right</b><p>You know more than you think.</p></div>
       <div class="q4 c"><span class="n">${q[2]}</span><b> Sure, but wrong</b><p>Blind spots: review these first.</p></div><div class="q4 d"><span class="n">${q[3]}</span><b> Not sure and wrong</b><p>Still learning, and you knew it.</p></div></div>
@@ -1342,7 +1343,7 @@ function showPraise(after) {
     <div class="word">${WORD.split("").map((c, i) => `<span style="animation-delay:${i * .1}s">${c}</span>`).join("")}</div>
     <div class="lead">Brilliant work${st.name ? ", " + esc(st.name) : ""}. Eight sessions, eight locks, one word.</div>
     <p>You read a rulebook without trusting it, taught an agent which door pays, judged a tree on new data, tuned a neuron, caught a fake case and a deepfake, tested your own agent and said no to a 98% that hired nobody. Every time, <b>you</b> decided. That is the one thing AI cannot do for you.</p>
-    <div class="passbox"><div class="kicker">Your proof of escape</div><span class="pass">${PASS}</span><p>Send this pass phrase to the host in a <b>private</b> Zoom chat message (To: the host, not Everyone). Keep it and the word secret: the others have to earn them.</p></div>
+    <div class="passbox"><div class="kicker">Your escape code</div><span class="pass">${escapeCode()}</span><p><b>Type this code in the Zoom chat</b> to show you escaped. It is yours alone: every student gets a different one. Keep the word to yourself: the others have to earn it.</p></div>
     <button class="cta" id="pgo">See your confidence map <span class="arr">↓</span></button>`;
   $("#praise").classList.add("on"); burst(260);
   $("#pgo").onclick = () => { $("#praise").classList.remove("on"); document.body.classList.remove("lockscroll", "running"); if (after) after(); refresh(); setTimeout(() => $("#final").scrollIntoView({ behavior: "smooth" }), 250); };
