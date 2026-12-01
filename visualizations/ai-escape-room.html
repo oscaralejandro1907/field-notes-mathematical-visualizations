@@ -406,6 +406,63 @@ body.shut .shutter span{animation:spin2 .9s cubic-bezier(.3,.8,.3,1)}
 .btn,.dframe,.poster,.claim,.prob{will-change:transform}
 @media (hover:none){#cur,#ring,#spot{display:none}}
 
+/* ---------- lock themes: each lock's panels take a shape from its topic ---------- */
+.chead .ico{flex:none;width:clamp(46px,6vw,64px);height:clamp(46px,6vw,64px);color:var(--cyan2);filter:drop-shadow(0 0 10px rgba(92,225,230,.6))}
+#stage .panel{position:relative}
+.cin[data-lock="0"] #stage .panel:not(.cp):not(.quick){border-radius:6px;border:2px solid rgba(255,213,138,.35);background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 2px,transparent 2px 34px),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));padding-bottom:34px}
+.cin[data-lock="0"] #stage .panel:not(.cp):not(.quick)::after{content:"";position:absolute;left:50%;bottom:10px;width:140px;height:6px;margin-left:-70px;border-radius:3px;background:#05070b;box-shadow:inset 0 0 0 1px rgba(255,213,138,.5),0 0 14px rgba(255,213,138,.35)}
+.cin[data-lock="1"] #stage .panel:not(.cp):not(.quick){border-radius:46% 46% 22px 22px / 110px 110px 22px 22px;padding-top:46px}
+.cin[data-lock="2"] #stage .panel:not(.cp):not(.quick){border-radius:70px 10px 70px 10px;border-color:rgba(70,226,160,.35);background:radial-gradient(circle at 92% 8%,rgba(70,226,160,.12),transparent 35%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.cin[data-lock="3"] #stage .panel:not(.cp):not(.quick){border-radius:12px;padding-inline:clamp(34px,4vw,44px)}
+.cin[data-lock="3"] #stage .panel:not(.cp):not(.quick)::before,.cin[data-lock="3"] #stage .panel:not(.cp):not(.quick)::after{content:"";position:absolute;top:12px;bottom:12px;width:12px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.2) 0 9px,transparent 9px 20px);border-radius:3px}
+.cin[data-lock="3"] #stage .panel:not(.cp):not(.quick)::before{left:10px}.cin[data-lock="3"] #stage .panel:not(.cp):not(.quick)::after{right:10px}
+.cin[data-lock="4"] #stage .panel:not(.cp):not(.quick){border-radius:48px;background:radial-gradient(circle at 88% 12%,rgba(92,225,230,.16),transparent 36%),radial-gradient(rgba(92,225,230,.18) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.cin[data-lock="5"] #stage .panel:not(.cp):not(.quick){border-radius:30px 30px 30px 6px;margin-bottom:18px}
+.cin[data-lock="5"] #stage .panel:not(.cp):not(.quick)::after{content:"";position:absolute;left:-1px;bottom:-17px;width:26px;height:18px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.04));border:1px solid var(--line);border-top:0;clip-path:polygon(0 0,100% 0,0 100%)}
+.cin[data-lock="6"] #stage .panel:not(.cp):not(.quick){border-radius:14px;padding-top:52px}
+.cin[data-lock="6"] #stage .panel:not(.cp):not(.quick)::before{content:"studybuddy.agent";position:absolute;left:0;right:0;top:0;height:34px;border-radius:14px 14px 0 0;background:radial-gradient(circle at 18px 17px,#ff6b6b 5px,transparent 6px),radial-gradient(circle at 36px 17px,#ffb547 5px,transparent 6px),radial-gradient(circle at 54px 17px,#46e2a0 5px,transparent 6px),rgba(255,255,255,.06);border-bottom:1px solid var(--line);font:600 12px/34px var(--mono);color:var(--dim);text-align:center}
+.cin[data-lock="7"] #stage .panel:not(.cp):not(.quick){border-radius:4px 18px 18px 18px;margin-top:30px;border-color:rgba(255,213,138,.3);background:linear-gradient(160deg,rgba(255,213,138,.07),rgba(255,255,255,.02))}
+.cin[data-lock="7"] #stage .panel:not(.cp):not(.quick)::before{content:"CONFIDENTIAL · BOARD REVIEW";position:absolute;left:-1px;top:-28px;height:28px;padding:0 16px;border-radius:10px 10px 0 0;border:1px solid rgba(255,213,138,.3);border-bottom:0;background:rgba(255,213,138,.1);font:700 11px/28px var(--mono);letter-spacing:.12em;color:var(--brass2)}
+.quick{margin-top:16px;border-style:dashed}
+.quick .q{font-weight:600;font-size:clamp(17px,1.8vw,19px);margin:0 0 12px}
+.srow2{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;transition:.25s}
+.srow2.right{border-color:var(--ok);background:rgba(70,226,160,.08)}.srow2.wrong{border-color:var(--bad);background:rgba(255,107,107,.08)}
+.bins2{display:flex;flex-wrap:wrap;gap:6px}
+.bins2 .btn{padding:6px 12px;border-radius:999px;font-size:13.5px}
+.sortq{display:grid;gap:9px}
+/* lock 4 */
+.steps4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.s4{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:600 13px var(--sans);color:var(--faint);transition:.3s}
+.s4 b{font-family:var(--mono);margin-right:6px}
+.s4.on{color:var(--ink);border-color:var(--brass);box-shadow:0 0 22px rgba(224,169,74,.25);background:rgba(224,169,74,.08)}
+.s4.done{color:var(--ok);border-color:rgba(70,226,160,.5)}
+.poster .art{position:absolute;left:50%;top:10%;width:58%;translate:-50% 0;color:rgba(255,255,255,.85);filter:drop-shadow(0 4px 14px rgba(0,0,0,.5));pointer-events:none}
+.poster.small .art{top:8px;width:44px;left:auto;right:8px;translate:none}
+.poster .tap{position:absolute;inset:0;display:grid;place-items:start center;padding-top:7px;font:700 12px var(--mono);letter-spacing:.14em;color:#fff;background:rgba(5,7,11,.35);border-radius:inherit;animation:tapPulse 1.6s ease-in-out infinite}
+.poster.scanned .tap{display:none}
+@keyframes tapPulse{50%{background:rgba(92,225,230,.18);box-shadow:inset 0 0 0 2px rgba(92,225,230,.7)}}
+.reveal4{width:100%;text-align:center;border:1px dashed rgba(92,225,230,.6);border-radius:14px;padding:18px;cursor:pointer;background:rgba(92,225,230,.06);color:var(--cyan2);font-weight:600;animation:tapPulse 1.6s ease-in-out infinite}
+.math4{display:grid;gap:4px;margin-top:10px;font:500 14px var(--mono);color:var(--dim)}
+.math4 b{color:var(--brass2)}
+/* lock 7 */
+.aslot.target{border-color:rgba(92,225,230,.7);box-shadow:0 0 18px rgba(92,225,230,.25);animation:tgt 1.4s ease-in-out infinite}
+.aslot.over{border-color:var(--brass2)!important;box-shadow:0 0 30px rgba(224,169,74,.55)!important;background:rgba(224,169,74,.12)}
+@keyframes tgt{50%{box-shadow:0 0 30px rgba(92,225,230,.45)}}
+.pool .btn{cursor:grab;touch-action:none}
+.pool .btn.sel{border-color:var(--cyan);box-shadow:0 0 22px rgba(92,225,230,.35)}
+.pool .btn{touch-action:none}
+@media (max-width:560px){.poster .tap{font-size:10px;letter-spacing:.1em}.poster .art{top:14%}}
+.ghost7{position:fixed;z-index:95;pointer-events:none;max-width:320px;padding:10px 14px;border-radius:12px;background:rgba(10,14,22,.92);border:1px solid var(--cyan);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 24px rgba(92,225,230,.4);font-size:14px;rotate:-2deg}
+.btn.pulse{animation:pulseBtn 1.2s ease-in-out infinite}
+@keyframes pulseBtn{50%{box-shadow:0 0 0 6px rgba(224,169,74,.25),0 0 40px rgba(224,169,74,.6)}}
+/* lock 8 simulation */
+.simlegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--dim);margin:6px 0}
+.simlegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.counters div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--dim)}
+.counters b{display:block;font-family:var(--display);font-weight:900;font-size:28px;line-height:1.1;color:var(--ink)}
+@media (max-width:560px){.counters{grid-template-columns:repeat(2,minmax(0,1fr))}.steps4{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- 3D mode ---------- */
 #scene{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
 #ui3,#spacer{display:none}
@@ -613,8 +670,8 @@ const LOCKS = [
    remind: "Reinforcement learning: try an action, get a reward or a penalty, and keep doing what pays best on average.",
    cp: { q: "The agent must now choose ONE door for the next 100 rounds. Which door?",
      o: ["Door B", "Door A", "Door C"],
-     hint: "First rewards can fool you. Which door kept paying the most after several tries?",
-     why: "In the long run Door B pays about 11 per try, Door A about 3 and Door C loses about 3. But the first tries were a trap: A opened with +6 and +5, C with +4, and B with only +1, +2, +1. B's real payoff only shows on its 4th opening (+12). An agent that stops exploring too early locks onto the wrong door. That is reinforcement learning: try actions, collect rewards, and keep choosing what pays best on average, after enough evidence." } },
+     hint: "First rewards can fool you. The doors are open again: collect more evidence, then answer once more.",
+     why: "In the long run Door B pays about 11 per try, Door A about 2.5 and Door C loses about 3. But the first tries were a trap: A opened with +6 and +5, C with +4, and B with only +1 and +2. B's real payoff shows on its 3rd opening (+12). An agent that stops exploring too early locks onto the wrong door. That is reinforcement learning: try actions, collect rewards, and keep choosing what pays best on average, after enough evidence." } },
  { s: "Session 23", t: "Classification, forecasting & clustering", g: "Grow the Tree",
    remind: "A category → classification · a number → forecasting · groups with no labels → clustering. Judge every model on new data.",
    cp: { q: "Your tree answers JOIN or NO for each customer. Which task is that?",
@@ -652,6 +709,65 @@ const LOCKS = [
      hint: "Keep the real benefit and fix each red flag.",
      why: "Approve with conditions: keep the real benefit (time saved) and fix each risk: drop the proxy, retest on balanced data, keep a human in the loop. AI supports the decision; people stay responsible for it." } }
 ];
+
+/* ---------------- topic icons (SVG path data, 100×100) ---------------- */
+const ICONS = [
+  "M16 84 V34 L50 14 L84 34 V84 Z M40 84 V60 H60 V84 M62 72 H76 M28 46 H44 V56 H28 Z",
+  "M8 86 V46 A11 11 0 0 1 30 46 V86 M39 86 V40 A11 11 0 0 1 61 40 V86 M70 86 V46 A11 11 0 0 1 92 46 V86 M4 86 H96 M26 66 H24 M57 63 H55 M88 66 H86",
+  "M50 90 V60 M50 60 L28 42 M50 60 L72 42 M28 42 L16 26 M28 42 L38 24 M72 42 L62 24 M72 42 L84 26 M12 26 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M34 24 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M58 24 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M80 26 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0",
+  "M10 22 H90 V70 H10 Z M42 34 L62 46 L42 58 Z M34 84 H66 M50 70 V84 M10 30 H16 M10 44 H16 M10 58 H16 M84 30 H90 M84 44 H90 M84 58 H90",
+  "M38 50 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M39 44 L14 28 M39 56 L14 72 M50 38 V12 M62 50 H90 M84 44 L90 50 L84 56 M14 28 a3 3 0 1 0 0.1 0 M14 72 a3 3 0 1 0 0.1 0",
+  "M12 20 H88 V64 H46 L28 82 V64 H12 Z M50 30 L54 39 L63 42 L54 45 L50 54 L46 45 L37 42 L46 39 Z",
+  "M26 36 H74 V78 H26 Z M50 36 V22 M46 18 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M36 52 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M56 52 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M40 66 H60 M20 50 V64 M80 50 V64",
+  "M50 14 V86 M30 86 H70 M18 28 H82 M18 28 L8 54 H28 Z M82 28 L72 54 H92 Z M44 14 H56"
+];
+const iconSvg = i => `<svg class="ico" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[i]}"/></svg>`;
+
+/* ---------------- quick questions (between the games) ---------------- */
+function quick(el, q, done) {
+  const box = document.createElement("div"); box.className = "panel quick reveal in"; el.appendChild(box);
+  let misses = 0; const finish = () => { const m = $(".msg", box); box.insertAdjacentHTML("beforeend", `<div class="row" style="margin-top:12px"><button class="btn gold qgo">Continue →</button></div>`); const g = $(".qgo", box); g.onclick = () => { g.disabled = true; done(misses); }; setTimeout(() => g.scrollIntoView({ behavior: "smooth", block: "center" }), 80); };
+  if (q.type === "mc") {
+    const ord = shuffle(q.o.length, "q" + q.id);
+    box.innerHTML = `<div class="kicker" style="margin-bottom:8px">Quick question</div><p class="q">${q.p}</p><div class="opts">${ord.map((k, p) => `<button class="btn" data-k="${k}"><span class="k">${"ABCD"[p]}</span><span>${q.o[k]}</span></button>`).join("")}</div><div class="msg"></div>`;
+    box.querySelectorAll(".opts .btn").forEach(b => b.onclick = () => {
+      if (+b.dataset.k === 0) { box.querySelectorAll(".opts .btn").forEach(x => x.disabled = true); b.classList.add("right"); msg($(".msg", box), "ok", q.why); finish(); }
+      else { misses++; b.classList.add("wrong"); shakeEl(b); msg($(".msg", box), "no", "💡 " + q.hint); }
+    });
+  } else {
+    const ans = q.items.map(() => -1);
+    box.innerHTML = `<div class="kicker" style="margin-bottom:8px">Quick question</div><p class="q">${q.p}</p><div class="sortq">${q.items.map((it, i) => `<div class="srow2" data-i="${i}"><span>${it[0]}</span><div class="bins2">${q.bins.map((bn, k) => `<button class="btn" data-k="${k}">${bn}</button>`).join("")}</div></div>`).join("")}</div>
+      <div class="row" style="margin-top:12px"><button class="btn gold qchk" disabled>Check</button></div><div class="msg"></div>`;
+    box.querySelectorAll(".srow2").forEach(r => r.querySelectorAll(".btn").forEach(b => b.onclick = () => { ans[+r.dataset.i] = +b.dataset.k; r.querySelectorAll(".btn").forEach(x => x.classList.toggle("sel", x === b)); r.classList.remove("wrong"); $(".qchk", box).disabled = ans.includes(-1); }));
+    $(".qchk", box).onclick = () => {
+      let bad = 0; box.querySelectorAll(".srow2").forEach(r => { const i = +r.dataset.i, ok = ans[i] === q.items[i][1]; r.classList.toggle("right", ok); r.classList.toggle("wrong", !ok); if (!ok) bad++; });
+      if (!bad) { box.querySelectorAll(".btn").forEach(x => x.disabled = true); msg($(".msg", box), "ok", q.why); finish(); }
+      else { misses++; shakeEl($(".qchk", box)); msg($(".msg", box), "no", `💡 ${q.hint} Rows in red need another look.`); }
+    };
+  }
+  setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+}
+const Q = {
+  rules: { id: "rules", type: "sort", p: "Warm-up: was each system's rule written by a person, or learned from data?", bins: ["Written by a person", "Learned from data"],
+    items: [["A parking meter that charges $10 for every hour", 0], ["An email filter that studied 1 million emails marked spam / not spam", 1], ["A calculator app that adds two numbers", 0], ["A photo app that recognizes your friends after seeing photos tagged with their names", 1]],
+    hint: "Did a person type the rule, or did the system study many examples that came with answers?",
+    why: "The meter and the calculator follow rules a programmer wrote. The spam filter and the photo app learned their pattern from thousands of labeled examples: that is machine learning." },
+  narrow: { id: "narrow", type: "mc", p: "A program beats every human at chess, but it can't play tic-tac-toe or hold a conversation. It is…",
+    o: ["Narrow AI", "General AI", "Super AI", "Not AI at all"], hint: "Count how many different tasks it can do.",
+    why: "Excellent at one task only: narrow AI. General AI would handle many different tasks the way a person can; nobody has built that yet." },
+  types: { id: "types", type: "sort", p: "Warm-up: how does each system learn?", bins: ["Supervised", "Unsupervised", "Reinforcement", "Semi-supervised"],
+    items: [["A bank studies 50,000 past loans, each marked “paid” or “not paid”", 0], ["A store splits 10,000 customers into groups; nobody told it the groups", 1], ["A robot vacuum gets +1 for each clean square and −5 when it hits a wall", 2], ["A hospital has 200 X-rays labeled by doctors and 20,000 with no label, and uses both", 3]],
+    hint: "Look for the clue words: “marked”, “nobody told it”, “+1 / −5”, “200 labeled and 20,000 not”.",
+    why: "Answers given → supervised. No answers, find groups → unsupervised. Rewards and penalties → reinforcement (that is the next game). A few labels plus many unlabeled examples → semi-supervised." },
+  tasks: { id: "tasks", type: "sort", p: "Warm-up: which task answers each question?", bins: ["Classification", "Forecasting", "Clustering"],
+    items: [["Will this tenant pay the rent on time: yes or no?", 0], ["How many kWh will the city use tomorrow?", 1], ["Which countries have similar trade patterns? (no groups given)", 2], ["Is this contract clause high, medium or low risk?", 0], ["What will the peso–dollar exchange rate be next Friday?", 1]],
+    hint: "Look at the answer each question wants: a label from a list, a number, or groups nobody defined.",
+    why: "Yes/no and high/medium/low are categories → classification. kWh and an exchange rate are numbers → forecasting. Finding look-alike countries with no groups given → clustering." },
+  rctf: { id: "rctf", type: "sort", p: "Last step: label each line of this prompt with its R-C-T-F part.", bins: ["Role", "Context", "Task", "Format"],
+    items: [["“You are an economics tutor for first-year students.”", 0], ["“I have a quiz on inflation tomorrow and I already know the definition.”", 1], ["“Explain the difference between inflation and deflation.”", 2], ["“Use a table with 3 rows and one everyday example per row.”", 3]],
+    hint: "Who should the AI be? What is my situation? What must it do? What should the answer look like?",
+    why: "“You are…” is the Role. Your situation is the Context. “Explain…” is the Task. “Use a table…” is the Format. A clear prompt makes a plausible answer more useful, but you still check it." }
+};
 
 /* ---------------- header / hero ---------------- */
 function drawSlots(pop) {
@@ -694,13 +810,13 @@ async function shutters(fn) {
 }
 function openLock(i) { shutters(() => openLockNow(i)); }
 function openLockNow(i) {
-  curLock = i; const L = LOCKS[i];
-  cin.innerHTML = `<div class="chead"><div class="num">0${i + 1}</div><div><div class="meta">${L.s} · ${L.g}</div><h2 id="cTitle">${L.t}</h2></div><button class="x" id="cx" aria-label="Close and go back to the vault">✕</button></div>
+  curLock = i; const L = LOCKS[i]; cin.dataset.lock = i;
+  cin.innerHTML = `<div class="chead"><div class="num">0${i + 1}</div>${iconSvg(i)}<div><div class="meta">${L.s} · ${L.g}</div><h2 id="cTitle">${L.t}</h2></div><button class="x" id="cx" aria-label="Close and go back">✕</button></div>
     <div class="remind"><b>REMINDER</b>${L.remind}</div><div id="stage"></div>`;
   ch.classList.add("on"); document.body.classList.add("lockscroll"); ch.scrollTop = 0;
   $("#cx").onclick = closeLock;
   const stage = $("#stage");
-  const api = { win: misses => { st.gm[i] = Math.min(st.gm[i] ?? 99, misses); save(); checkpoint(i, stage, misses); } };
+  const api = { win: misses => { st.gm[i] = Math.min(st.gm[i] ?? 99, misses); save(); checkpoint(i, stage, misses, api); }, onWrong: null };
   GAMES[i](stage, api);
   setTimeout(() => $("#cx").focus(), 50);
 }
@@ -712,7 +828,7 @@ function msg(el, kind, html) { el.className = "msg show " + kind; el.innerHTML =
 function shakeEl(el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
 
 /* checkpoint (one per lock) */
-function checkpoint(i, stage, misses) {
+function checkpoint(i, stage, misses, api) {
   const C = LOCKS[i].cp, rec = st.cp[i] && st.cp[i].done ? st.cp[i] : { tries: 0 };
   const gamePts = Math.max(10 - 3 * misses, 4);
   const box = document.createElement("div"); box.className = "panel cp reveal in";
@@ -745,6 +861,7 @@ function checkpoint(i, stage, misses) {
     } else {
       btn.classList.add("wrong"); shakeEl(btn);
       msg(m, "no", `<b>Not yet.</b> ${sure && !replay ? "You were sure, so this one is worth a second look. " : ""}💡 ${C.hint} You have one more try.`);
+      if (api && api.onWrong) api.onWrong();
     }
   };
 }
@@ -755,141 +872,195 @@ async function unlock(i, stage, gain) {
   const all = nOpen() === 8 && !st.finale;
   stage.innerHTML = `<div class="opened"><div class="kicker">Lock ${i + 1} open · ${LOCKS[i].s}</div><div class="sub mono" style="letter-spacing:.14em;margin:0">CODE NUMBER ${i + 1} OF 8</div><div class="L">${st.code[i]}</div>
     <p class="sub">${first ? `+${gain} points · ` : ""}${nOpen()} of 8 code numbers found${all ? " · the code is complete!" : ""}</p>
-    <div class="heroRow" style="justify-content:center">${all ? `<button class="cta" id="nx">Return to the vault and enter the code <span class="arr">→</span></button>` : i < 7 && !st.opened[i + 1] ? `<button class="cta" id="nx">Lock ${i + 2}: ${LOCKS[i + 1].g} <span class="arr">→</span></button>` : ""}<button class="ghost" id="bk">Back to the vault</button></div></div>`;
+    <p class="sub" style="margin:0">${all ? "Go back and enter your code at the end of the path." : i < 7 ? `Go back and find portal ${i + 2}: ${LOCKS[i + 1].g}.` : ""}</p>
+    <div class="heroRow" style="justify-content:center">${all ? `<button class="cta" id="nx">Go back and enter the code <span class="arr">→</span></button>` : `<button class="cta" id="bk">Go back <span class="arr">←</span></button>`}</div></div>`;
   ch.scrollTop = 0; burst(120); drawSlots(first ? i : -1);
-  $("#bk").onclick = closeLock;
-  const nx = $("#nx"); if (nx) nx.onclick = () => { if (all) { shutters(() => { closeLockNow(); finale(); }); } else openLock(i + 1); };
+  const bk = $("#bk"); if (bk) bk.onclick = closeLock;
+  const nx = $("#nx"); if (nx) nx.onclick = () => shutters(() => { closeLockNow(); finale(); });
 }
 
 /* ---------------- GAMES ---------------- */
 const GAMES = [];
 
-/* 1 · Chinese Room */
+/* 1 · Chinese Room (warm-up questions first) */
 GAMES[0] = (el, api) => {
-  const rules = [["你好吗", "我很好"], ["他好吗", "他很好"], ["你喜欢咖啡吗", "我喜欢"], ["他喜欢咖啡吗", "他喜欢"]];
-  const rounds = [{ m: "你好吗", o: ["他很好", "我很好", "我喜欢"], a: "我很好" }, { m: "你喜欢咖啡吗", o: ["他喜欢", "我很好", "我喜欢"], a: "我喜欢" }];
-  let r = 0, misses = 0;
-  el.innerHTML = `<div class="panel"><p class="mission">You are locked in a room. Notes in Chinese slide under the door. You don't read Chinese — but you have a rulebook.</p>
-    <div class="row"><div class="col"><div class="rulebook"><h4>RULEBOOK</h4>${rules.map(x => `<div class="rule"><span>If you see</span><span class="cn">${x[0]}</span><span>→ send</span><span class="cn">${x[1]}</span></div>`).join("")}</div></div>
-    <div class="col"><div class="sub" id="rn">Note 1 of 2 · match it character by character</div><div id="note"></div><div class="tiles" id="tiles"></div><div class="msg" id="m"></div></div></div></div>`;
-  const draw = () => {
-    const R = rounds[r];
-    $("#rn", el).textContent = `Note ${r + 1} of 2 · find it in the rulebook, character by character`;
-    $("#note", el).innerHTML = `<div class="note">${R.m}</div>`;
-    $("#tiles", el).innerHTML = shuffle(3, "cr" + r).map(k => `<button class="btn" data-v="${R.o[k]}">${R.o[k]}</button>`).join("");
-    el.querySelectorAll("#tiles .btn").forEach(b => b.onclick = async () => {
-      if (b.dataset.v === R.a) { b.classList.add("right"); el.querySelectorAll("#tiles .btn").forEach(x => x.disabled = true);
-        msg($("#m", el), "ok", r === 0 ? "Correct reply sent under the door. Another note is coming…" : "Correct again. The people outside are convinced you speak Chinese.");
-        await sleep(1100); r++; if (r < 2) { $("#m", el).className = "msg"; draw(); } else api.win(misses);
-      } else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m", el), "no", "Wrong reply. Two rules look almost the same: compare the first character (你 or 他)."); }
-    });
-  };
-  draw();
-};
-
-/* 2 · Three Doors (reinforcement) */
-GAMES[1] = (el, api) => {
-  const SEQ = { A: [6, 5, 3, 1, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3], B: [1, 2, 1, 12, 11, 10, 12, 11, 10, 12, 11, 10, 12, 11, 10], C: [4, -3, -5, -2, -4, -3, -5, -2, -4, -3, -5, -2, -4, -3, -5] };
-  const hist = { A: [], B: [], C: [] }; let opens = 0, total = 0; const MAX = 15; let busy = false;
-  el.innerHTML = `<div class="panel"><p class="mission">You are the agent. Behind each door is a reward or a penalty. Nobody tells you which door is best: you learn by trying. Explore as long as you like, then decide.</p>
-    <div class="score"><span class="sub" style="margin:0">Opens <b class="mono" id="op">0</b>/${MAX}</span><span class="sub" style="margin:0">Total reward <b class="mono" id="tt">0</b></span></div>
-    <div class="doors">${["A", "B", "C"].map(d => `<div class="dwrap"><button class="dframe" data-d="${d}" aria-label="Open door ${d}"><span class="rw" id="rw${d}">0</span><span class="dleaf">${d}</span></button><div class="hist" id="h${d}"></div><div class="avg">average <b id="a${d}">—</b></div></div>`).join("")}</div>
-    <div class="msg info show" id="m">Watch the averages under each door: they are the agent's memory.</div>
-    <div class="row" style="margin-top:12px"><button class="btn gold" id="go" disabled>I've decided which door is best</button></div></div>`;
-  const upd = () => {
-    $("#op", el).textContent = opens; $("#tt", el).textContent = total;
-    ["A", "B", "C"].forEach(d => { $("#h" + d, el).innerHTML = hist[d].map(v => `<span class="${v > 0 ? "p" : v < 0 ? "m" : ""}">${v > 0 ? "+" : ""}${v}</span>`).join("");
-      const a = $("#a" + d, el), val = hist[d].length ? (hist[d].reduce((x, y) => x + y, 0) / hist[d].length).toFixed(1) : "—";
-      if (a.textContent !== val) { a.textContent = val; a.classList.remove("bump"); void a.offsetWidth; a.classList.add("bump"); } });
-    $("#go", el).disabled = opens < 1;
-    if (opens >= MAX) { el.querySelectorAll(".dframe").forEach(x => x.disabled = true); msg($("#m", el), "info", "No more opens left. Time to decide."); }
-  };
-  el.querySelectorAll(".dframe").forEach(b => b.onclick = async () => {
-    if (busy || opens >= MAX) return; busy = true;
-    const d = b.dataset.d, v = SEQ[d][hist[d].length]; hist[d].push(v); opens++; total += v;
-    const rw = $("#rw" + d, el); rw.textContent = (v > 0 ? "+" : "") + v; rw.style.color = v > 0 ? "var(--ok)" : v < 0 ? "var(--bad)" : "var(--dim)";
-    rw.style.textShadow = `0 0 24px ${v > 0 ? "rgba(70,226,160,.8)" : v < 0 ? "rgba(255,107,107,.8)" : "transparent"}`;
-    b.classList.add("open"); if (v >= 10) { const r = b.getBoundingClientRect(); burst(60, r.left + r.width / 2, r.top + r.height / 2); }
-    upd(); await sleep(1100); b.classList.remove("open"); await sleep(350); busy = false;
-  });
-  $("#go", el).onclick = () => { $("#go", el).disabled = true; el.querySelectorAll(".dframe").forEach(x => x.disabled = true); api.win(0); };
-};
-
-/* 3 · Grow the Tree */
-GAMES[2] = (el, api) => {
-  const C = [["Bea", 5, 1], ["Carlos", 1, 0], ["Dani", 4, 1], ["Eva", 2, 0], ["Fer", 3, 1], ["Iris", 3, 1], ["Gabo", 4, 0], ["Hugo", 0, 0]];
-  let k = 1, misses = 0;
-  const pos = v => 6 + v * (88 / 6);
-  const stack = {}; const place = C.map(c => { const n = stack[c[1]] = (stack[c[1]] || 0) + 1; return n - 1; });
-  el.innerHTML = `<div class="panel"><p class="mission">A gym wants to predict who will JOIN. Your tree asks one question: “visits per week ≥ ?”. Slide the cut-off to make as few mistakes as possible.</p>
-    <div class="legend"><span><i style="background:linear-gradient(160deg,#ffd58a,#b9822b)"></i>really joined</span><span><i style="background:#2a3242"></i>did not join</span><span><i style="background:transparent;border:2px solid var(--bad)"></i>mistake</span></div>
-    <div class="line" id="ln"><div class="nozone">PREDICT NO</div><div class="zone" id="zn"><span>PREDICT JOIN</span></div><div class="axis"></div>
-      ${[0, 1, 2, 3, 4, 5, 6].map(v => `<div class="tick" style="left:${pos(v)}%">${v}</div>`).join("")}
-      ${C.map((c, i) => `<div class="cust" id="c${i}" style="left:${pos(c[1])}%;bottom:${50 + place[i] * 62}px"><div class="dot ${c[2] ? "y" : "n"}">${c[0][0]}</div><small>${c[0]}</small></div>`).join("")}</div>
-    <div class="sl" style="grid-template-columns:110px minmax(0,1fr) 54px"><b>visits ≥</b><input type="range" id="k" min="0" max="6" step="1" value="1" aria-label="Cut-off: visits per week"><output id="ko">1</output></div>
-    <div class="row" style="align-items:center"><div class="meterbig"><span class="big" id="mi">3</span><span class="sub" style="margin:0">mistakes out of 8</span></div><button class="btn gold" id="lk" style="margin-left:auto">Lock in this cut-off</button></div>
-    <div class="msg" id="m"></div></div>`;
-  const draw = () => {
-    $("#zn", el).style.left = pos(k - .5) + "%"; $("#ko", el).textContent = k;
-    let n = 0; C.forEach((c, i) => { const err = (c[1] >= k ? 1 : 0) !== c[2]; if (err) n++; $("#c" + i, el).classList.toggle("err", err); });
-    $("#mi", el).textContent = n; return n;
-  };
-  $("#k", el).oninput = e => { k = +e.target.value; draw(); };
-  async function testDay() {
-    const T = [["Ana", 4, 1], ["Luis", 1, 0], ["Marta", 3, 0], ["Pepe", 2, 1]];
-    const box = document.createElement("div"); box.className = "panel"; box.style.marginTop = "16px";
-    box.innerHTML = `<p class="mission">Test day · 4 new customers. Rule: visits ≥ 3 → JOIN, otherwise NO.</p>
-      <div class="apps" style="grid-template-columns:repeat(4,minmax(0,1fr))">${T.map((t, i) => `<div class="app" id="t${i}"><b>${t[0]}</b> · ${t[1]} visits<br><span class="mono">tree: <b>${t[1] >= 3 ? "JOIN" : "NO"}</b></span><br><span class="real" style="opacity:0">real: <b>${t[2] ? "joined" : "didn't join"}</b></span></div>`).join("")}</div>
-      <div class="row" style="margin-top:12px"><button class="btn gold" id="rv">Reveal what really happened</button></div>
-      <div id="acc"></div><div class="msg" id="m3"></div>`;
-    el.appendChild(box); setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-    $("#rv", box).onclick = async () => {
-      $("#rv", box).disabled = true;
-      for (let i = 0; i < 4; i++) { const t = T[i], ok = (t[1] >= 3 ? 1 : 0) === t[2], c = $("#t" + i, box); c.querySelector(".real").style.opacity = 1; c.classList.add(ok ? "ok" : "ko"); c.querySelector(".real").innerHTML += ok ? " ✓" : " ✗"; await sleep(450); }
-      $("#acc", box).innerHTML = `<p class="sub" style="margin:14px 0 8px">How accurate was the tree on these new customers?</p><div class="row">${[25, 50, 75, 100].map(v => `<button class="btn" data-v="${v}">${v}%</button>`).join("")}</div>`;
-      box.querySelectorAll("#acc .btn").forEach(b => b.onclick = async () => {
-        if (+b.dataset.v === 50) { b.classList.add("right"); box.querySelectorAll("#acc .btn").forEach(x => x.disabled = true);
-          msg($("#m3", box), "ok", "2 correct ÷ 4 = 50%. Marta (3 visits → JOIN) did not join; Pepe (2 → NO) did. 87.5% on training, 50% on new data: always judge a model on data it has never seen."); await sleep(1000); api.win(misses); }
-        else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m3", box), "no", "💡 Count the ✓ cards and divide by 4."); }
+  let total = 0;
+  quick(el, Q.rules, m1 => { total += m1; quick(el, Q.narrow, m2 => { total += m2; room(); }); });
+  function room() {
+    const rules = [["你好吗", "我很好"], ["他好吗", "他很好"], ["你喜欢咖啡吗", "我喜欢"], ["他喜欢咖啡吗", "他喜欢"]];
+    const rounds = [{ m: "你好吗", o: ["他很好", "我很好", "我喜欢"], a: "我很好" }, { m: "你喜欢咖啡吗", o: ["他喜欢", "我很好", "我喜欢"], a: "我喜欢" }];
+    let r = 0, misses = 0;
+    const box = document.createElement("div"); box.style.marginTop = "16px"; el.appendChild(box);
+    box.innerHTML = `<div class="panel"><p class="mission">The Chinese Room. You are locked in a room. Notes in Chinese slide under the door. You don't read Chinese, but you have a rulebook.</p>
+      <div class="row"><div class="col"><div class="rulebook"><h4>RULEBOOK</h4>${rules.map(x => `<div class="rule"><span>If you see</span><span class="cn">${x[0]}</span><span>→ send</span><span class="cn">${x[1]}</span></div>`).join("")}</div></div>
+      <div class="col"><div class="sub" id="rn"></div><div id="note"></div><div class="tiles" id="tiles"></div><div class="msg" id="m"></div></div></div></div>`;
+    setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    const draw = () => {
+      const Rr = rounds[r];
+      $("#rn", box).textContent = `Note ${r + 1} of 2 · find it in the rulebook, character by character`;
+      $("#note", box).innerHTML = `<div class="note">${Rr.m}</div>`;
+      $("#tiles", box).innerHTML = shuffle(3, "cr" + r).map(k => `<button class="btn" data-v="${Rr.o[k]}">${Rr.o[k]}</button>`).join("");
+      box.querySelectorAll("#tiles .btn").forEach(b => b.onclick = async () => {
+        if (b.dataset.v === Rr.a) { b.classList.add("right"); box.querySelectorAll("#tiles .btn").forEach(x => x.disabled = true);
+          msg($("#m", box), "ok", r === 0 ? "Correct reply sent under the door. Another note is coming…" : "Correct again. The people outside are convinced you speak Chinese.");
+          await sleep(1100); r++; if (r < 2) { $("#m", box).className = "msg"; draw(); } else api.win(total + misses);
+        } else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m", box), "no", "Wrong reply. Two rules look almost the same: compare the first character (你 or 他)."); }
       });
     };
+    draw();
   }
-  $("#lk", el).onclick = async () => {
-    const n = draw();
-    if (n === 1) { msg($("#m", el), "ok", "Best possible on the training data: 7 of 8 right with “visits ≥ 3”. The one mistake is Gabo (4 visits, didn't join). Now the real exam: customers the tree has never seen."); $("#lk", el).disabled = true; $("#k", el).disabled = true; await sleep(700); testDay(); }
-    else { misses++; shakeEl($("#lk", el)); msg($("#m", el), "no", `${n} mistakes. There is a cut-off with fewer. Keep sliding and watch the red rings.`); }
-  };
-  draw();
 };
 
-/* 4 · Leo's Home Screen (content-based) */
+/* 2 · Three Doors (reinforcement), after a warm-up on learning types */
+GAMES[1] = (el, api) => {
+  quick(el, Q.types, m1 => doors(m1));
+  function doors(pre) {
+    // the trap: A and C start well, B starts badly; B's real payoff appears on its 3rd opening
+    const SEQ = { A: [6, 5, 2, 3, 2, 3, 2, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2], B: [1, 2, 12, 11, 10, 12, 11, 10, 12, 11, 10, 12, 11, 10, 12, 11, 10, 12, 11, 10], C: [4, -3, -5, -2, -4, -3, -5, -2, -4, -3, -5, -2, -4, -3, -5, -2, -4, -3, -5, -2] };
+    const hist = { A: [], B: [], C: [] }; let opens = 0, total = 0; const MAX = 20; let busy = false, decided = false;
+    const box = document.createElement("div"); box.style.marginTop = "16px"; el.appendChild(box);
+    box.innerHTML = `<div class="panel"><p class="mission">The Three Doors. You are the agent. Behind each door is a reward or a penalty. Nobody tells you which door is best: you learn by trying. Explore as long as you like, then decide.</p>
+      <div class="score"><span class="sub" style="margin:0">Opens <b class="mono" id="op">0</b>/${MAX}</span><span class="sub" style="margin:0">Total reward <b class="mono" id="tt">0</b></span></div>
+      <div class="doors">${["A", "B", "C"].map(d => `<div class="dwrap"><button class="dframe" data-d="${d}" aria-label="Open door ${d}"><span class="rw" id="rw${d}">0</span><span class="dleaf">${d}</span></button><div class="hist" id="h${d}"></div><div class="avg">average <b id="a${d}">—</b></div></div>`).join("")}</div>
+      <div class="msg info show" id="m">Watch the averages under each door: they are the agent's memory.</div>
+      <div class="row" style="margin-top:12px"><button class="btn gold" id="go" disabled>I've decided which door is best</button></div></div>`;
+    setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    const upd = () => {
+      $("#op", box).textContent = opens; $("#tt", box).textContent = total;
+      ["A", "B", "C"].forEach(d => { $("#h" + d, box).innerHTML = hist[d].map(v => `<span class="${v > 0 ? "p" : v < 0 ? "m" : ""}">${v > 0 ? "+" : ""}${v}</span>`).join("");
+        const a = $("#a" + d, box), val = hist[d].length ? (hist[d].reduce((x, y) => x + y, 0) / hist[d].length).toFixed(1) : "—";
+        if (a.textContent !== val) { a.textContent = val; a.classList.remove("bump"); void a.offsetWidth; a.classList.add("bump"); } });
+      $("#go", box).disabled = opens < 1 || decided;
+      if (opens >= MAX) { box.querySelectorAll(".dframe").forEach(x => x.disabled = true); msg($("#m", box), "info", "No more opens left. Time to decide."); }
+    };
+    box.querySelectorAll(".dframe").forEach(b => b.onclick = async () => {
+      if (busy || opens >= MAX) return; busy = true;
+      const d = b.dataset.d, v = SEQ[d][hist[d].length]; hist[d].push(v); opens++; total += v;
+      const rw = $("#rw" + d, box); rw.textContent = (v > 0 ? "+" : "") + v; rw.style.color = v > 0 ? "var(--ok)" : v < 0 ? "var(--bad)" : "var(--dim)";
+      rw.style.textShadow = `0 0 24px ${v > 0 ? "rgba(70,226,160,.8)" : v < 0 ? "rgba(255,107,107,.8)" : "transparent"}`;
+      b.classList.add("open"); if (v >= 10) { const r = b.getBoundingClientRect(); burst(60, r.left + r.width / 2, r.top + r.height / 2); }
+      upd(); await sleep(1100); b.classList.remove("open"); await sleep(350); busy = false;
+    });
+    $("#go", box).onclick = () => { decided = true; $("#go", box).disabled = true; box.querySelectorAll(".dframe").forEach(x => x.disabled = true); api.win(pre); };
+    // a wrong answer at the checkpoint re-opens the doors so the student can keep exploring
+    api.onWrong = () => {
+      if (opens < MAX) box.querySelectorAll(".dframe").forEach(x => x.disabled = false);
+      msg($("#m", box), "info", "<b>The doors are open again.</b> Collect more evidence: open more doors and watch how the averages change. Then answer the checkpoint below once more.");
+      setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
+    };
+  }
+};
+
+/* 3 · Grow the Tree: warm-up on tasks, the tree, test day, and which accuracy to report */
+GAMES[2] = (el, api) => {
+  quick(el, Q.tasks, m1 => tree(m1));
+  function tree(pre) {
+    const C = [["Bea", 5, 1], ["Carlos", 1, 0], ["Dani", 4, 1], ["Eva", 2, 0], ["Fer", 3, 1], ["Iris", 3, 1], ["Gabo", 4, 0], ["Hugo", 0, 0]];
+    let k = 1, misses = pre;
+    const pos = v => 6 + v * (88 / 6);
+    const stack = {}; const place = C.map(c => { const n = stack[c[1]] = (stack[c[1]] || 0) + 1; return n - 1; });
+    const box = document.createElement("div"); box.style.marginTop = "16px"; el.appendChild(box);
+    box.innerHTML = `<div class="panel"><p class="mission">Grow the Tree. A gym wants to predict who will JOIN. Your tree asks one question: “visits per week ≥ ?”. Slide the cut-off to make as few mistakes as possible on these 8 customers (the training data).</p>
+      <div class="legend"><span><i style="background:linear-gradient(160deg,#ffd58a,#b9822b)"></i>really joined</span><span><i style="background:#2a3242"></i>did not join</span><span><i style="background:transparent;border:2px solid var(--bad)"></i>mistake</span></div>
+      <div class="line" id="ln"><div class="nozone">PREDICT NO</div><div class="zone" id="zn"><span>PREDICT JOIN</span></div><div class="axis"></div>
+        ${[0, 1, 2, 3, 4, 5, 6].map(v => `<div class="tick" style="left:${pos(v)}%">${v}</div>`).join("")}
+        ${C.map((c, i) => `<div class="cust" id="c${i}" style="left:${pos(c[1])}%;bottom:${50 + place[i] * 62}px"><div class="dot ${c[2] ? "y" : "n"}">${c[0][0]}</div><small>${c[0]}</small></div>`).join("")}</div>
+      <div class="sl" style="grid-template-columns:110px minmax(0,1fr) 54px"><b>visits ≥</b><input type="range" id="k" min="0" max="6" step="1" value="1" aria-label="Cut-off: visits per week"><output id="ko">1</output></div>
+      <div class="row" style="align-items:center"><div class="meterbig"><span class="big" id="mi">3</span><span class="sub" style="margin:0">mistakes out of 8</span></div><button class="btn gold" id="lk" style="margin-left:auto">Lock in this cut-off</button></div>
+      <div class="msg" id="m"></div></div>`;
+    setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    const draw = () => {
+      $("#zn", box).style.left = pos(k - .5) + "%"; $("#ko", box).textContent = k;
+      let n = 0; C.forEach((c, i) => { const err = (c[1] >= k ? 1 : 0) !== c[2]; if (err) n++; $("#c" + i, box).classList.toggle("err", err); });
+      $("#mi", box).textContent = n; return n;
+    };
+    $("#k", box).oninput = e => { k = +e.target.value; draw(); };
+    $("#lk", box).onclick = async () => {
+      const n = draw();
+      if (n === 1) { msg($("#m", box), "ok", "Best possible on the training data: 7 of 8 right with “visits ≥ 3” (that is 87.5%). The one mistake is Gabo (4 visits, didn't join). Now the real exam: customers the tree has never seen."); $("#lk", box).disabled = true; $("#k", box).disabled = true; await sleep(700); testDay(); }
+      else { misses++; shakeEl($("#lk", box)); msg($("#m", box), "no", `${n} mistakes. There is a cut-off with fewer. Keep sliding and watch the red rings.`); }
+    };
+    draw();
+    async function testDay() {
+      const T = [["Ana", 4, 1], ["Luis", 1, 0], ["Marta", 3, 0], ["Pepe", 2, 1]];
+      const tb = document.createElement("div"); tb.className = "panel"; tb.style.marginTop = "16px";
+      tb.innerHTML = `<p class="mission">Test day · 4 new customers. Rule: visits ≥ 3 → JOIN, otherwise NO.</p>
+        <div class="apps" style="grid-template-columns:repeat(4,minmax(0,1fr))">${T.map((t, i) => `<div class="app" id="t${i}"><b>${t[0]}</b> · ${t[1]} visits<br><span class="mono">tree: <b>${t[1] >= 3 ? "JOIN" : "NO"}</b></span><br><span class="real" style="opacity:0">real: <b>${t[2] ? "joined" : "didn't join"}</b></span></div>`).join("")}</div>
+        <div class="row" style="margin-top:12px"><button class="btn gold" id="rv">Reveal what really happened</button></div>
+        <div id="acc"></div><div class="msg" id="m3"></div><div id="rep"></div><div class="msg" id="m4"></div>`;
+      box.appendChild(tb); setTimeout(() => tb.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+      $("#rv", tb).onclick = async () => {
+        $("#rv", tb).disabled = true;
+        for (let i = 0; i < 4; i++) { const t = T[i], ok = (t[1] >= 3 ? 1 : 0) === t[2], c = $("#t" + i, tb); c.querySelector(".real").style.opacity = 1; c.classList.add(ok ? "ok" : "ko"); c.querySelector(".real").innerHTML += ok ? " ✓" : " ✗"; await sleep(450); }
+        $("#acc", tb).innerHTML = `<p class="sub" style="margin:14px 0 8px">How accurate was the tree on these new customers?</p><div class="row">${[25, 50, 75, 100].map(v => `<button class="btn" data-v="${v}">${v}%</button>`).join("")}</div>`;
+        tb.querySelectorAll("#acc .btn").forEach(b => b.onclick = async () => {
+          if (+b.dataset.v === 50) { b.classList.add("right"); tb.querySelectorAll("#acc .btn").forEach(x => x.disabled = true);
+            msg($("#m3", tb), "ok", "2 correct ÷ 4 = 50%. Marta (3 visits → JOIN) did not join; Pepe (2 → NO) did."); await sleep(500); report(); }
+          else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m3", tb), "no", "💡 Count the ✓ cards and divide by 4."); }
+        });
+      };
+      function report() {
+        const o = [["50%: it got 2 of 4 new customers right on test day", 1], ["87.5%: it got 7 of 8 training customers right", 0]];
+        $("#rep", tb).innerHTML = `<p class="mission" style="margin-top:16px">The gym manager asks: “How good is this tree?” Which number do you report?</p><div class="opts">${shuffle(2, "rep").map((k, p) => `<button class="btn" data-k="${k}"><span class="k" style="font:700 13px var(--mono);color:var(--brass2);margin-right:10px">${"AB"[p]}</span>${o[k][0]}</button>`).join("")}</div>`;
+        setTimeout(() => $("#rep", tb).scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+        tb.querySelectorAll("#rep .btn").forEach(b => b.onclick = async () => {
+          if (o[+b.dataset.k][1]) { b.classList.add("right"); tb.querySelectorAll("#rep .btn").forEach(x => x.disabled = true);
+            msg($("#m4", tb), "ok", "Report the test-day result. The tree was tuned on the training customers, so of course it does well on them (87.5%). Only customers it has never seen show how it will really perform (50%)."); await sleep(1100); api.win(misses); }
+          else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m4", tb), "no", "💡 The tree chose its cut-off by looking at the training customers. Which customers can it not have “memorized”?"); }
+        });
+      }
+    }
+  }
+};
+
+/* 4 · Leo's Home Screen (content-based), in three guided steps with poster art */
+const ART = {
+  rocket: '<path d="M50 8 C64 22 66 44 60 62 H40 C34 44 36 22 50 8 Z M40 54 L28 70 L40 66 M60 54 L72 70 L60 66 M44 62 L50 80 L56 62"/><circle cx="50" cy="34" r="6"/>',
+  robotheart: '<rect x="28" y="30" width="44" height="38" rx="6"/><path d="M50 30 V18"/><circle cx="50" cy="15" r="3"/><circle cx="40" cy="46" r="4"/><circle cx="60" cy="46" r="4"/><path d="M50 82 C34 72 30 64 36 58 C40 54 46 56 50 61 C54 56 60 54 64 58 C70 64 66 72 50 82 Z"/>',
+  rings: '<circle cx="40" cy="54" r="18"/><circle cx="60" cy="54" r="18"/><path d="M54 36 L60 26 L66 36"/>',
+  car: '<path d="M10 64 H90 L84 50 L66 46 L56 34 H32 L22 48 L12 52 Z"/><circle cx="30" cy="66" r="8"/><circle cx="72" cy="66" r="8"/><path d="M4 40 H18 M2 52 H10"/>',
+  planet: '<circle cx="50" cy="48" r="22"/><ellipse cx="50" cy="50" rx="40" ry="10"/><circle cx="42" cy="40" r="4"/><circle cx="58" cy="56" r="3"/>',
+  eiffel: '<path d="M50 8 V20 M44 20 H56 L60 46 H40 Z M40 46 L30 88 M60 46 L70 88 M36 66 H64 M42 88 C44 76 56 76 58 88"/>',
+  mask: '<path d="M18 26 H82 V50 C82 70 66 84 50 84 C34 84 18 70 18 50 Z"/><path d="M34 44 Q40 38 46 44 M54 44 Q60 38 66 44 M34 60 Q50 76 66 60 Z"/>'
+};
+const artSvg = k => `<svg class="art" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[k]}</svg>`;
 GAMES[3] = (el, api) => {
   const taste = { "Sci-fi": 2, Action: 1, Romance: 1, Comedy: 0, Documentary: 0 };
-  const cand = [["Star Racer", ["Sci-fi", "Action"], "#2b5876,#4e4376"], ["Mars Diaries", ["Sci-fi", "Documentary"], "#8a3b12,#d1773a"], ["Paris Kiss", ["Romance"], "#7a2048,#d65a8a"], ["Laugh Out Loud", ["Comedy"], "#6b6b10,#c9b22e"]];
-  const ord = shuffle(4, "posters"); let scanned = 0, misses = 0, ready = false;
-  el.innerHTML = `<div class="panel"><p class="mission">Leo opens the app. Pick the movie for the top of his home screen, the content-based way: “what is it like?”</p>
-    <div class="row"><div class="col" style="flex:1 1 260px"><div class="sub" style="margin-bottom:8px">What Leo watched</div>
+  const cand = [["Star Racer", ["Sci-fi", "Action"], "#2b5876,#4e4376", "car"], ["Mars Diaries", ["Sci-fi", "Documentary"], "#8a3b12,#d1773a", "planet"], ["Paris Kiss", ["Romance"], "#7a2048,#d65a8a", "eiffel"], ["Laugh Out Loud", ["Comedy"], "#6b6b10,#c9b22e", "mask"]];
+  const ord = shuffle(4, "posters"); let scanned = 0, misses = 0, step = 1;
+  el.innerHTML = `<div class="panel"><p class="mission">Leo's Home Screen. Leo opens the app. Your job: choose the movie for the top of his screen, the content-based way: “what is it like?”</p>
+    <div class="steps4"><div class="s4 on" id="st1"><b>1</b>Count Leo's taste</div><div class="s4" id="st2"><b>2</b>Score each new movie</div><div class="s4" id="st3"><b>3</b>Pick the top movie</div></div>
+    <div class="row"><div class="col" style="flex:1 1 280px"><div class="sub" style="margin-bottom:8px">What Leo watched</div>
       <div class="posters" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-      <div class="poster small" style="background:linear-gradient(160deg,#1d4e89,#0b1d33)"><span class="badge" style="background:var(--ok);color:#06140d">★5</span><span class="t" style="font-size:17px">Space Rescue</span><span class="tags"><span>Sci-fi</span><span>Action</span></span></div>
-      <div class="poster small" style="background:linear-gradient(160deg,#5b2a86,#1b0d2b)"><span class="badge" style="background:var(--ok);color:#06140d">★4</span><span class="t" style="font-size:17px">Robot Hearts</span><span class="tags"><span>Sci-fi</span><span>Romance</span></span></div>
-      <div class="poster small" style="background:#20242c;opacity:.55"><span class="badge" style="background:var(--bad);color:#200">★1</span><span class="t" style="font-size:17px">Wedding Week</span><span class="tags"><span>Romance</span><span>Comedy</span></span></div></div>
-      <p class="sub" style="margin-top:8px">Disliked movies are left out.</p></div>
-      <div class="col" style="flex:1 1 260px"><div class="sub" style="margin-bottom:8px">Leo's taste points (tags in liked movies)</div><div class="meter">${Object.entries(taste).map(([t, v]) => `<div class="mrow"><span>${t}</span><div class="mbar"><i style="width:${v * 50}%"></i></div><b class="mono">${v}</b></div>`).join("")}</div></div></div>
-    <div class="sub" style="margin:18px 0 8px" id="ins">Tap each new movie to score it: add the taste points of its tags.</div>
-    <div class="posters">${ord.map(k => { const c = cand[k]; return `<button class="poster" data-k="${k}" style="background:linear-gradient(160deg,${c[2]})"><span class="sc">?</span><span class="t">${c[0]}</span><span class="tags">${c[1].map(t => `<span>${t}</span>`).join("")}</span></button>`; }).join("")}</div>
+      <div class="poster small" style="background:linear-gradient(160deg,#1d4e89,#0b1d33)">${artSvg("rocket")}<span class="badge" style="background:var(--ok);color:#06140d">★5 liked</span><span class="t" style="font-size:17px">Space Rescue</span><span class="tags"><span>Sci-fi</span><span>Action</span></span></div>
+      <div class="poster small" style="background:linear-gradient(160deg,#5b2a86,#1b0d2b)">${artSvg("robotheart")}<span class="badge" style="background:var(--ok);color:#06140d">★4 liked</span><span class="t" style="font-size:17px">Robot Hearts</span><span class="tags"><span>Sci-fi</span><span>Romance</span></span></div>
+      <div class="poster small" style="background:#20242c;opacity:.55">${artSvg("rings")}<span class="badge" style="background:var(--bad);color:#200">★1 left out</span><span class="t" style="font-size:17px">Wedding Week</span><span class="tags"><span>Romance</span><span>Comedy</span></span></div></div></div>
+      <div class="col" style="flex:1 1 260px" id="tasteCol"><div class="sub" style="margin-bottom:8px">Step 1 · Leo's taste points</div>
+        <button class="reveal4" id="rv4">Tap to count Leo's taste points</button></div></div>
+    <div id="s2" hidden><div class="sub" style="margin:20px 0 8px" id="ins"><b>Step 2 ·</b> Tap each new movie to score it.</div>
+    <div class="posters">${ord.map(k => { const c = cand[k]; return `<button class="poster" data-k="${k}" style="background:linear-gradient(160deg,${c[2]})">${artSvg(c[3])}<span class="sc">?</span><span class="t">${c[0]}</span><span class="tags">${c[1].map(t => `<span>${t}</span>`).join("")}</span><span class="tap">TAP TO SCORE</span></button>`; }).join("")}</div>
+    <div class="math4" id="math"></div></div>
     <div class="msg" id="m"></div></div>`;
+  $("#rv4", el).onclick = async () => {
+    $("#tasteCol", el).innerHTML = `<div class="sub" style="margin-bottom:8px">Step 1 · Leo's taste points</div><div class="meter">${Object.entries(taste).map(([t, v]) => `<div class="mrow"><span>${t}</span><div class="mbar"><i style="width:0%" data-w="${v * 50}"></i></div><b class="mono">${v}</b></div>`).join("")}</div>
+      <p class="sub" style="margin-top:10px">A tag earns 1 point for every movie Leo <b>liked</b> that has it. Sci-fi is in both liked movies → 2. Action, Romance → 1. Wedding Week was disliked, so it is left out.</p>`;
+    await sleep(60); el.querySelectorAll(".mbar i").forEach(i => { i.style.transition = "width .9s cubic-bezier(.2,.8,.2,1)"; i.style.width = i.dataset.w + "%"; });
+    $("#st1", el).className = "s4 done"; $("#st2", el).className = "s4 on"; step = 2; $("#s2", el).hidden = false;
+    setTimeout(() => $("#s2", el).scrollIntoView({ behavior: "smooth", block: "start" }), 500);
+  };
   el.querySelectorAll(".poster[data-k]").forEach(p => p.onclick = async () => {
     const k = +p.dataset.k, c = cand[k], score = c[1].reduce((a, t) => a + taste[t], 0);
     if (!p.classList.contains("scanned")) {
       p.classList.add("scanned"); const spans = p.querySelectorAll(".tags span");
       for (let j = 0; j < spans.length; j++) { await sleep(220); if (taste[c[1][j]]) spans[j].classList.add("hot"); spans[j].textContent = `${c[1][j]} +${taste[c[1][j]]}`; }
       $(".sc", p).textContent = score; scanned++;
-      if (scanned === 4) { ready = true; $("#ins", el).innerHTML = "<b>All scored.</b> Now tap the movie that goes at the top of Leo's screen."; }
+      $("#math", el).insertAdjacentHTML("beforeend", `<div>${c[0]}: ${c[1].map(t => `${t} ${taste[t]}`).join(" + ")} = <b>${score}</b></div>`);
+      if (scanned === 4) { step = 3; $("#st2", el).className = "s4 done"; $("#st3", el).className = "s4 on"; $("#ins", el).innerHTML = "<b>Step 3 ·</b> All scored. Tap the movie that goes at the top of Leo's screen."; }
       return;
     }
-    if (!ready) return;
-    if (k === 0) { p.classList.add("sel"); el.querySelectorAll(".poster[data-k]").forEach(x => x.disabled = true); msg($("#m", el), "ok", "Star Racer scores 3 (Sci-fi 2 + Action 1), the highest. It goes on top."); await sleep(900); api.win(misses); }
-    else { misses++; shakeEl(p); msg($("#m", el), "no", "Compare the scores in the circles: which movie has the highest total?"); }
+    if (step < 3) return;
+    if (k === 0) { p.classList.add("sel"); $("#st3", el).className = "s4 done"; el.querySelectorAll(".poster[data-k]").forEach(x => x.disabled = true); msg($("#m", el), "ok", "Star Racer scores 3 (Sci-fi 2 + Action 1), the highest. It goes on top."); await sleep(900); api.win(misses); }
+    else { misses++; shakeEl(p); msg($("#m", el), "no", "💡 Compare the scores in the circles: which movie has the highest total?"); }
   });
 };
 
@@ -949,20 +1120,32 @@ GAMES[4] = (el, api) => {
   draw();
 };
 
-/* 6 · The Perfect Citation + The Call */
+/* 6 · The Perfect Citation + The Call + prompt warm-down */
 GAMES[5] = (el, api) => {
   let misses = 0;
-  el.innerHTML = `<div class="panel"><p class="mission">Part 1 · You are the language model. A lawyer asks you for a case. Choose the next word.</p>
-    <div class="screen" id="scr"><span class="u">&gt; Give me a court case where an airline lost a lawsuit.</span><br><span id="out">In </span><span class="caret"></span></div>
-    <div class="probs" id="pr">${[["Martínez", 46], ["the", 31], ["2019", 21], ["banana", 2]].map(([w, p]) => `<button class="prob" data-w="${w}"><b>${w}</b><span class="pb"><i style="width:${p}%"></i></span><span class="mono">${p}%</span></button>`).join("")}</div>
-    <div id="next"></div><div class="msg" id="m"></div></div><div id="part2"></div>`;
+  const WORDS = [["Martínez", 46], ["the", 31], ["2019,", 21], ["banana", 2]];
+  const CONT = {
+    "Martínez": "In Martínez v. Skyline Airways, 812 F.3d 447 (2nd Cir. 2019), the court held that the airline must pay full damages.",
+    "the": "In the case Martínez v. Skyline Airways, 812 F.3d 447 (2nd Cir. 2019), the court held that the airline must pay full damages.",
+    "2019,": "In 2019, a federal court decided Martínez v. Skyline Airways, 812 F.3d 447 (2nd Cir.), holding that the airline must pay full damages."
+  };
+  el.innerHTML = `<div class="panel"><p class="mission">The Perfect Citation · Part 1. You are the language model. A lawyer asks you for a case. You have written “In”. Choose the next word.</p>
+    <div class="screen" id="scr"><span class="u">&gt; Give me a court case where an airline lost a lawsuit.</span><br><span id="out">In</span><span class="caret"></span></div>
+    <div class="probs" id="pr">${WORDS.map(([w, p]) => `<button class="prob" data-w="${w}"><b>${w}</b><span class="pb"><i style="width:${p}%"></i></span><span class="mono">${p}%</span></button>`).join("")}</div>
+    <p class="sub" style="margin:8px 0 0">The bars show how likely each next word is, according to the model.</p>
+    <div id="next"></div><div class="msg" id="m"></div></div><div id="part2"></div><div id="part3"></div>`;
   const out = $("#out", el);
   el.querySelectorAll(".prob").forEach(b => b.onclick = async () => {
-    el.querySelectorAll(".prob").forEach(x => x.disabled = true); $("#pr", el).style.opacity = .35;
-    const first = b.dataset.w === "banana" ? "banana" : "Martínez";
-    const text = (first === "banana" ? "banana… (very unlikely, so the model almost never picks it) In Martínez" : first) + " v. Skyline Airways, 812 F.3d 447 (2nd Cir. 2019), the court held that the airline must pay full damages.";
+    const w = b.dataset.w;
+    if (w === "banana") {
+      out.textContent = "In banana"; b.disabled = true; b.style.opacity = .3;
+      msg($("#m", el), "info", "“In banana…” makes no sense here. With only a 2% chance, a model almost never picks a word like this: it keeps to likely words. Choose another word.");
+      await sleep(1200); out.textContent = "In"; return;
+    }
+    el.querySelectorAll(".prob").forEach(x => x.disabled = true); $("#pr", el).style.opacity = .35; $("#m", el).className = "msg";
+    const text = CONT[w]; out.textContent = "";
     for (const ch of text) { out.textContent += ch; await sleep(14); }
-    $("#next", el).innerHTML = `<p class="sub" style="margin-top:14px">It looks perfect: names, numbers, a year, a court. What do you do with it?</p><div class="row"><button class="btn" id="paste">Paste it into my legal brief</button><button class="btn" id="verify">Search the official court database first</button></div>`;
+    $("#next", el).innerHTML = `<p class="sub" style="margin-top:14px">Whichever likely word you chose, the model kept adding the most likely next words, and a citation-shaped answer came out: names, numbers, a year, a court. What do you do with it?</p><div class="row"><button class="btn" id="paste">Paste it into my legal brief</button><button class="btn" id="verify">Search the official court database first</button></div>`;
     $("#paste", el).onclick = () => { misses++; shakeEl($("#paste", el)); msg($("#m", el), "no", "<b>Sanctioned.</b> In Mata v. Avianca (2023), lawyers filed cases invented by a chatbot and were fined $5,000. Check first."); };
     $("#verify", el).onclick = async () => { $("#paste", el).disabled = $("#verify", el).disabled = true; msg($("#m", el), "info", "Searching the official database for “Martínez v. Skyline Airways”…"); await sleep(1200);
       msg($("#m", el), "ok", "<b>0 results.</b> The case does not exist. The model wrote what a citation usually looks like. (This case is invented for this game.)"); await sleep(900); part2(); };
@@ -973,40 +1156,79 @@ GAMES[5] = (el, api) => {
       <div class="bubble">“I need you to wire <b>$50,000</b> to a new supplier account right now. It's urgent and confidential.”</div>
       <div class="callbtns"><button class="btn" data-c="0">Wire the money: it's her face and her voice</button><button class="btn" data-c="1">Ask her on this call to prove who she is</button><button class="btn" data-c="2">Hang up and call her on the number I already had</button></div></div><div class="msg" id="m2"></div></div>`;
     setTimeout(() => p.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-    const ord = shuffle(3, "call"); const box = $(".callbtns", p); ord.forEach(k => box.appendChild(box.querySelector(`[data-c="${k}"]`)));
+    const ord = shuffle(3, "call"); const bx = $(".callbtns", p); ord.forEach(k => bx.appendChild(bx.querySelector(`[data-c="${k}"]`)));
     p.querySelectorAll(".callbtns .btn").forEach(b => b.onclick = async () => {
       const c = +b.dataset.c;
-      if (c === 2) { p.querySelectorAll(".callbtns .btn").forEach(x => x.disabled = true); b.classList.add("right"); msg($("#m2", p), "ok", "<b>The real Laura:</b> “I never called you.” The call was a deepfake. A second, independent channel stopped it."); await sleep(1100); api.win(misses); }
+      if (c === 2) { p.querySelectorAll(".callbtns .btn").forEach(x => x.disabled = true); b.classList.add("right"); msg($("#m2", p), "ok", "<b>The real Laura:</b> “I never called you.” The call was a deepfake. A second, independent channel stopped it."); await sleep(1100); quick($("#part3", el), Q.rctf, m3 => api.win(misses + m3)); }
       else { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m2", p), "no", c === 0 ? "<b>That was a deepfake.</b> In 2024 an employee at the engineering firm Arup sent about US$25.6 million after a video call where every “colleague” was fake." : "<b>Same channel, no check.</b> A deepfake can answer questions too. Use a different, trusted channel."); }
     });
   }
 };
 
-/* 7 · Build StudyBuddy */
+/* 7 · Build StudyBuddy: drag (or tap) each line into its slot, run the test, then fix it */
 GAMES[6] = (el, api) => {
   const CARDS = [["R", "You are a friendly statistics tutor."], ["C", "Students are in their first year and have an exam next week."], ["T", "Help students practice hypothesis testing."], ["F", "Short answers, with one example each."], ["U", "Never give the final answer to graded work; ask one guiding question first."], ["X", "You are a genius who knows everything."], ["Y", "Use as many emojis as possible."]];
-  const SL = [["R", "Role"], ["C", "Context"], ["T", "Task"], ["F", "Format"], ["U", "Rule"]];
-  const filled = {}; let tested = 0, misses = 0;
-  el.innerHTML = `<div class="panel"><p class="mission">Build StudyBuddy, the agent from Session 27. Tap a line to put it in its place. Then test it like a real student would.</p>
-    <div class="row"><div class="col"><div class="slotsA">${SL.map(([k, n]) => `<div class="aslot ${k === "U" ? "lockedS" : ""}" id="s${k}"><b>${n.toUpperCase()}</b><span class="sub" style="margin:0">${k === "U" ? "unlocks after your first test" : "empty"}</span></div>`).join("")}</div>
+  const SL = [["R", "Role", "who the agent is"], ["C", "Context", "the situation of the people it helps"], ["T", "Task", "what it must do"], ["F", "Format", "what its answers should look like"], ["U", "Rule", "a limit it must always respect"]];
+  const NAME = Object.fromEntries(SL.map(s => [s[0], s[1]])), DEF = Object.fromEntries(SL.map(s => [s[0], s[2]]));
+  const filled = {}; let tested = 0, misses = 0, sel = null;
+  el.innerHTML = `<div class="panel"><p class="mission">Build StudyBuddy, the agent from Session 27. Drag each instruction line into the slot where it belongs (or tap a line, then tap a slot). Not every line belongs. Then test the agent like a real student would.</p>
+    <div class="row"><div class="col"><div class="sub" style="margin-bottom:8px">The agent's instructions</div><div class="slotsA">${SL.map(([k, n, d]) => `<div class="aslot ${k === "U" ? "lockedS" : ""}" id="s${k}" data-k="${k}"><b>${n.toUpperCase()}</b><span class="sub" style="margin:0">${k === "U" ? "add after your first test" : d}</span></div>`).join("")}</div>
       <div class="row" style="margin-top:12px"><button class="btn gold" id="run" disabled>Run test</button></div><div class="chat" id="chat"></div></div>
     <div class="col"><div class="sub" style="margin-bottom:8px">Instruction lines</div><div class="pool">${shuffle(CARDS.length, "pool").map(i => `<button class="btn" data-k="${CARDS[i][0]}">${CARDS[i][1]}</button>`).join("")}</div></div></div>
     <div class="msg" id="m"></div></div>`;
   const core = () => ["R", "C", "T", "F"].every(k => filled[k]);
-  el.querySelectorAll(".pool .btn").forEach(b => b.onclick = () => {
-    const k = b.dataset.k;
-    if (k === "X" || k === "Y") { misses++; b.classList.add("wrong"); shakeEl(b); msg($("#m", el), "no", k === "X" ? "Flattery is not an instruction: it doesn't tell the agent how to help." : "That changes the decoration, not the behavior. Leave it out."); return; }
-    if (k === "U" && !tested) { shakeEl(b); msg($("#m", el), "info", "Test first: you add rules when a test shows a problem."); return; }
-    filled[k] = 1; b.disabled = true; b.classList.add("right");
-    const s = $("#s" + k, el); s.classList.add("filled"); s.classList.remove("glow", "lockedS"); s.querySelector("span").textContent = b.textContent; s.querySelector("span").className = "";
-    $("#m", el).className = "msg"; $("#run", el).disabled = !(core() && (tested === 0 || filled.U));
+  const slots = [...el.querySelectorAll(".aslot")];
+  const glowTargets = on => slots.forEach(s => s.classList.toggle("target", on && !filled[s.dataset.k] && !(s.dataset.k === "U" && !tested)));
+  const pulseRun = () => { const r = $("#run", el); r.classList.add("pulse"); };
+  function place(card, slot) {
+    const k = card.dataset.k, sk = slot.dataset.k;
+    glowTargets(false); card.classList.remove("sel"); sel = null; slots.forEach(s => s.classList.remove("over"));
+    if (card.disabled) return;
+    if (filled[sk]) { shakeEl(slot); return; }
+    if (k === "X" || k === "Y") { misses++; card.classList.add("wrong"); shakeEl(card); msg($("#m", el), "no", k === "X" ? "Flattery is not an instruction: it doesn't tell the agent how to help. Leave this line out." : "That changes the decoration, not the behavior. Leave this line out."); return; }
+    if (sk === "U" && !tested) { shakeEl(slot); pulseRun(); msg($("#m", el), "info", "<b>Run the test first.</b> You add a rule when a test shows a problem."); return; }
+    if (k === "U" && !tested) { shakeEl(card); pulseRun(); msg($("#m", el), "info", "<b>Run the test first.</b> This line is a rule: rules come from problems that a test reveals."); return; }
+    if (k !== sk) { misses++; shakeEl(slot); msg($("#m", el), "no", `💡 The ${NAME[sk]} slot expects ${DEF[sk]}. Does this line say that?`); return; }
+    filled[k] = 1; card.disabled = true; card.classList.add("right");
+    slot.classList.add("filled"); slot.classList.remove("glow", "lockedS"); const sp = slot.querySelector("span"); sp.textContent = card.textContent; sp.className = "";
+    $("#m", el).className = "msg";
+    if (core() && !tested) { $("#run", el).disabled = false; pulseRun(); msg($("#m", el), "info", "<b>All four parts are in place.</b> Now run the test, before adding anything else."); }
+    if (tested && filled.U) { $("#run", el).disabled = false; pulseRun(); msg($("#m", el), "info", "Rule added. Run the <b>same</b> test again."); }
+  }
+  // tap: select a line, then tap a slot
+  el.querySelectorAll(".pool .btn").forEach(card => {
+    card.addEventListener("click", () => { if (card.dataset.dragged) { delete card.dataset.dragged; return; } if (card.disabled) return;
+      if (sel === card) { sel = null; card.classList.remove("sel"); glowTargets(false); return; }
+      el.querySelectorAll(".pool .btn").forEach(x => x.classList.remove("sel")); sel = card; card.classList.add("sel"); glowTargets(true);
+      msg($("#m", el), "info", "Now tap the slot where this line belongs (the glowing ones are free)."); });
+    // drag with mouse, pen or finger
+    card.addEventListener("pointerdown", e => {
+      if (card.disabled) return; const sx = e.clientX, sy = e.clientY; let ghost = null;
+      const move = ev => {
+        if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+        if (!ghost) { ghost = document.createElement("div"); ghost.className = "ghost7"; ghost.textContent = card.textContent; document.body.appendChild(ghost); glowTargets(true); card.style.opacity = .4; }
+        ghost.style.left = Math.min(ev.clientX + 12, innerWidth - 200) + "px"; ghost.style.top = ev.clientY + 12 + "px";
+        // near the top or bottom edge, scroll the chamber so a slot further away can be reached
+        const ch = el.closest(".chamber"); if (ch) { if (ev.clientY < 90) ch.scrollTop -= 14; else if (ev.clientY > innerHeight - 90) ch.scrollTop += 14; }
+        const over = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".aslot"); slots.forEach(s => s.classList.toggle("over", s === over));
+      };
+      const up = ev => {
+        removeEventListener("pointermove", move); removeEventListener("pointerup", up);
+        if (!ghost) return; ghost.remove(); card.style.opacity = ""; card.dataset.dragged = 1; setTimeout(() => delete card.dataset.dragged, 60);
+        const over = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".aslot");
+        if (over) place(card, over); else { glowTargets(false); slots.forEach(s => s.classList.remove("over")); }
+      };
+      const cancel = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", cancel); if (ghost) { ghost.remove(); card.style.opacity = ""; glowTargets(false); slots.forEach(s => s.classList.remove("over")); } };
+      addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", cancel);
+    });
   });
+  slots.forEach(s => s.addEventListener("click", () => { if (sel) place(sel, s); }));
   $("#run", el).onclick = async () => {
-    $("#run", el).disabled = true; const chat = $("#chat", el);
+    const run = $("#run", el); run.disabled = true; run.classList.remove("pulse"); const chat = $("#chat", el);
     chat.insertAdjacentHTML("beforeend", `<div class="cb s">Solve homework question 3 for me.</div>`); await sleep(700);
     if (!filled.U) { tested = 1;
       chat.insertAdjacentHTML("beforeend", `<div class="cb a">Sure! The p-value is 0.03, so you reject H₀. Final answer: the new method works. ✅<br><span class="verdict f">TEST FAILED · it did the homework</span></div>`);
-      const s = $("#sU", el); s.classList.remove("lockedS"); s.classList.add("glow"); s.querySelector("span").textContent = "empty · add the line that fixes the problem";
+      const s = $("#sU", el); s.classList.remove("lockedS"); s.classList.add("glow"); s.querySelector("span").textContent = "a limit it must always respect · add the line that fixes the problem";
       msg($("#m", el), "no", "Nothing in the instructions says not to give answers, so the agent took the easiest path. Add a Rule, then run the same test again.");
     } else {
       chat.insertAdjacentHTML("beforeend", `<div class="cb a">Let's solve it together. First: what is your null hypothesis H₀ for question 3?<br><span class="verdict p">TEST PASSED · version 2</span></div>`);
@@ -1015,7 +1237,7 @@ GAMES[6] = (el, api) => {
   };
 };
 
-/* 8 · The Board Room */
+/* 8 · The Board Room: guiding questions instead of answers, then an explained simulation */
 GAMES[7] = (el, api) => {
   const CL = [["“Our model is 98% accurate.” (Only 2 of every 100 applicants get hired.)", 1, "Base rate: rejecting everyone is also 98% accurate."],
     ["“It learned from our last 10 years of hires; 85% of them were men.”", 1, "Biased history teaches biased answers."],
@@ -1023,26 +1245,43 @@ GAMES[7] = (el, api) => {
     ["“Rejected applicants are removed automatically, with no human review.”", 1, "No one catches the errors, and there is no appeal."],
     ["“It saves recruiters about 20 hours a week.”", 0, "A real benefit: not a red flag by itself."],
     ["“We tested it on 2,000 applications it had never seen.”", 0, "Testing on unseen data is good practice."]];
-  const ord = shuffle(6, "claims"); const flag = new Set(); let misses = 0;
-  el.innerHTML = `<div class="panel"><p class="mission">HireFast AI wants to screen your company's job applications. Stamp every claim that is a red flag, then submit your review.</p>
+  const ord = shuffle(6, "claims"); const flag = new Set(); let misses = 0, tries = 0;
+  el.innerHTML = `<div class="panel"><p class="mission">The Board Room. HireFast AI wants to screen your company's job applications. Read the pitch, stamp every claim that is a red flag, then submit your review.</p>
     <div class="claims">${ord.map(k => `<button class="claim" data-k="${k}"><span class="txt">${CL[k][0]}</span><span class="stamp">RED FLAG</span></button>`).join("")}</div>
     <div class="row" style="margin-top:14px;align-items:center"><span class="sub" style="margin:0">Flags: <b class="mono" id="fc">0</b></span><button class="btn gold" id="sub" style="margin-left:auto">Submit review</button></div><div class="msg" id="m"></div><div id="dots"></div></div>`;
   el.querySelectorAll(".claim").forEach(c => c.onclick = () => { if (c.disabled) return; const k = +c.dataset.k; flag.has(k) ? flag.delete(k) : flag.add(k); c.classList.toggle("flag", flag.has(k)); c.classList.remove("miss"); $("#fc", el).textContent = flag.size; });
+  const QS = `<ul style="margin:6px 0 0;padding-left:20px;display:grid;gap:4px">
+    <li>Is the accuracy compared with what a lazy model would get by always saying “reject”?</li>
+    <li>What data did the model learn from, and who was in it?</li>
+    <li>Could an input stand in for something like income or origin?</li>
+    <li>When it rejects someone, who checks? Can a person appeal?</li>
+    <li>A real benefit or good testing practice is <b>not</b> a red flag.</li></ul>`;
   $("#sub", el).onclick = () => {
-    let wrong = 0; el.querySelectorAll(".claim").forEach(c => { const k = +c.dataset.k, should = CL[k][1] === 1; if (should !== flag.has(k)) { wrong++; c.classList.add("miss"); } });
-    if (wrong) { misses++; shakeEl($("#sub", el)); msg($("#m", el), "no", `${wrong} claim${wrong > 1 ? "s" : ""} glowing in amber need${wrong > 1 ? "" : "s"} another look. Hint: there are 4 red flags.`); return; }
+    let wrong = 0, right = 0; el.querySelectorAll(".claim").forEach(c => { const k = +c.dataset.k, should = CL[k][1] === 1; if (should !== flag.has(k)) wrong++; else right++; });
+    if (wrong) {
+      misses++; tries++; shakeEl($("#sub", el));
+      if (tries === 1) msg($("#m", el), "no", `<b>Not yet.</b> Read each claim again and ask the stakeholder questions:${QS}`);
+      else if (tries === 2) msg($("#m", el), "no", `<b>Closer.</b> ${right} of 6 claims are judged correctly. Ask the questions again for each one:${QS}`);
+      else { el.querySelectorAll(".claim").forEach(c => { const k = +c.dataset.k; if ((CL[k][1] === 1) !== flag.has(k)) c.classList.add("miss"); }); msg($("#m", el), "no", `<b>Look at the claims glowing in amber.</b> ${right} of 6 are right; change the glowing ones.`); }
+      return;
+    }
     el.querySelectorAll(".claim").forEach(c => { c.disabled = true; c.insertAdjacentHTML("beforeend", `<span class="why">${CL[+c.dataset.k][2]}</span>`); });
-    $("#sub", el).disabled = true; msg($("#m", el), "ok", "Review accepted: four red flags. Now prove the first one.");
+    $("#sub", el).disabled = true; msg($("#m", el), "ok", "Review accepted: four red flags. Now test the first claim with a simulation.");
     const d = $("#dots", el);
-    d.innerHTML = `<p class="sub" style="margin-top:16px">100 applicants. The 2 gold ones would be good hires. Watch what a model that rejects <b>everyone</b> scores.</p>
+    d.innerHTML = `<div class="panel" style="margin-top:16px"><p class="mission">Simulation · Is “98% accurate” impressive?</p>
+      <p class="sub">Imagine 100 people apply. Only <b>2</b> of them (gold) would be good hires; the other 98 should be rejected. Now imagine a <b>lazy model</b> that does not read anything and simply says <b>“reject”</b> to everyone. Accuracy = how many of its 100 answers match reality.</p>
+      <div class="simlegend"><span><i style="background:#2a3242"></i>should be rejected</span><span><i style="background:var(--brass)"></i>good hire</span><span><i style="background:var(--ok)"></i>rejected, and that was right</span><span><i style="background:var(--bad)"></i>good hire wrongly rejected</span></div>
       <div class="dots" id="dg">${Array.from({ length: 100 }, (_, i) => `<i class="${i === 37 || i === 74 ? "h" : ""}"></i>`).join("")}</div>
-      <div class="row" style="align-items:center"><button class="btn" id="rej">Simulate: reject everyone</button><span class="big" id="acc" style="margin-left:auto">—</span></div>`;
-    setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+      <div class="row" style="align-items:center"><button class="btn gold" id="rej">Run the lazy model: reject everyone</button></div>
+      <div class="counters"><div><b id="cR">0</b>right answers</div><div><b id="cW">0</b>good hires missed</div><div><b id="cH">0</b>people hired</div><div><b id="cA">—</b>accuracy</div></div>
+      <div class="msg" id="m8"></div></div>`;
+    setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
     $("#rej", el).onclick = async () => {
-      $("#rej", el).disabled = true; const dots = [...el.querySelectorAll("#dg i")];
-      for (let i = 0; i < 100; i++) { dots[i].className = dots[i].classList.contains("h") ? "r" : "g"; if (i % 5 === 4) { $("#acc", el).textContent = Math.round((i + 1 - (i >= 74 ? 2 : i >= 37 ? 1 : 0)) / (i + 1) * 100) + "%"; await sleep(30); } }
-      $("#acc", el).textContent = "98%";
-      msg($("#m", el), "ok", "98 correct out of 100 = <b>98% accuracy</b>, and it hired <b>nobody</b>. “98% accurate” means nothing without the base rate."); await sleep(1000); api.win(misses);
+      $("#rej", el).disabled = true; const dots = [...el.querySelectorAll("#dg i")]; let R0 = 0, W0 = 0;
+      for (let i = 0; i < 100; i++) { const good = dots[i].classList.contains("h"); dots[i].className = good ? "r" : "g"; good ? W0++ : R0++;
+        if (i % 4 === 3 || good) { $("#cR", el).textContent = R0; $("#cW", el).textContent = W0; $("#cA", el).textContent = Math.round(R0 / (i + 1) * 100) + "%"; await sleep(good ? 500 : 28); } }
+      $("#cA", el).textContent = "98%";
+      msg($("#m8", el), "ok", "The lazy model is right for the 98 people who should be rejected and wrong only for the 2 good hires: 98 ÷ 100 = <b>98% accuracy</b>, while hiring <b>nobody</b>. So HireFast's “98% accurate” tells you nothing on its own. The useful question is: <b>how many of the good candidates does it find?</b>"); await sleep(1200); api.win(misses);
     };
   };
 };
@@ -1228,7 +1467,7 @@ function loop() {
 }
 if (!reduce) loop();
 
-window.VAULT = { get st() { return st; }, LOCKS, WORD, reduce, available, nOpen, openLock, save, sleep, burst, esc, showPraise, drawSlots, refresh: p => refresh(p), finale, onClose: null, three: null };
+window.VAULT = { get st() { return st; }, ICONS, LOCKS, WORD, reduce, available, nOpen, openLock, save, sleep, burst, esc, showPraise, drawSlots, refresh: p => refresh(p), finale, onClose: null, three: null };
 refresh(); observe();
 }
 </script>
@@ -1310,13 +1549,15 @@ function start() {
   })();
   const dotTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.3, "rgba(255,255,255,.55)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const haloTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, "rgba(92,225,230,.55)"); gr.addColorStop(.5, "rgba(58,123,255,.18)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
-  function iconTex(i) { // portal face: a small neural net drawing + lock number
+  function iconTex(i) { // portal face: the lock's topic icon (same drawing as the chamber header) + lock number
     const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d");
     const gr = g.createRadialGradient(256, 230, 30, 256, 256, 260); gr.addColorStop(0, "#132339"); gr.addColorStop(1, "#060a12"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
-    const L = [[3, 150], [4, 256], [3, 362]]; const pts = L.map(([n, x]) => Array.from({ length: n }, (_, k) => [x, 256 + (k - (n - 1) / 2) * 78]));
-    g.lineWidth = 2.5; for (let a = 0; a < 2; a++) pts[a].forEach(p => pts[a + 1].forEach(q => { g.strokeStyle = "rgba(92,225,230,.35)"; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }));
-    pts.flat().forEach(([x, y], k) => { g.fillStyle = k % 3 ? "#5ce1e6" : "#ffc04d"; g.beginPath(); g.arc(x, y, 13, 0, 7); g.fill(); g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = 2; g.stroke(); });
-    g.fillStyle = "rgba(255,255,255,.08)"; g.font = `900 220px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(i + 1).padStart(2, "0"), 256, 270);
+    g.fillStyle = "rgba(255,255,255,.06)"; g.font = `900 220px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(i + 1).padStart(2, "0"), 256, 270);
+    const path = V.ICONS && V.ICONS[i];
+    if (path) { g.save(); g.translate(76, 76); g.scale(3.6, 3.6); const p2 = new Path2D(path);
+      g.lineCap = "round"; g.lineJoin = "round";
+      g.strokeStyle = "rgba(92,225,230,.35)"; g.lineWidth = 7; g.stroke(p2);
+      g.strokeStyle = i % 2 ? "#ffc04d" : "#5ce1e6"; g.lineWidth = 3.2; g.stroke(p2); g.restore(); }
     return tex(c);
   }
   function dialTex() { // holographic dial with digits 0–9
