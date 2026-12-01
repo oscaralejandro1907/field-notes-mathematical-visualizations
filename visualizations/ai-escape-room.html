@@ -451,6 +451,7 @@ body.shut .shutter span{animation:spin2 .9s cubic-bezier(.3,.8,.3,1)}
 .pool .btn{cursor:grab;touch-action:none}
 .pool .btn.sel{border-color:var(--cyan);box-shadow:0 0 22px rgba(92,225,230,.35)}
 .pool .btn{touch-action:none}
+[hidden]{display:none!important}
 .pass{display:inline-block;font:800 clamp(20px,3.4vw,30px) var(--mono);letter-spacing:.12em;color:var(--brass2);padding:4px 14px;border:1px dashed var(--brass);border-radius:10px;background:rgba(224,169,74,.08);text-shadow:0 0 18px rgba(255,192,77,.5)}
 .passbox{margin:16px auto 6px;max-width:520px;padding:14px 18px;border:1px solid rgba(224,169,74,.45);border-radius:16px;background:rgba(10,14,22,.6);text-align:center}
 .passbox p{margin:10px 0 0;font-size:14.5px;color:var(--dim)}
@@ -835,25 +836,28 @@ function shakeEl(el) { el.classList.remove("shake"); void el.offsetWidth; el.cla
 /* checkpoint (one per lock) */
 function checkpoint(i, stage, misses, api) {
   const C = LOCKS[i].cp, rec = st.cp[i] && st.cp[i].done ? st.cp[i] : { tries: 0 };
+  // a first answer already given (then the lock was closed or the page reloaded) stays the one that counts
+  const prior = st.cp[i] && !st.cp[i].done ? st.cp[i] : null;
   const gamePts = Math.max(10 - 3 * misses, 4);
   const box = document.createElement("div"); box.className = "panel cp reveal in";
   const ord = shuffle(C.o.length, "cp" + i);
   let pick = -1, sure = null;
   box.innerHTML = `<div class="kicker" style="margin-bottom:8px">Checkpoint · lock ${i + 1}</div><p class="q">${C.q}</p>
     <div class="opts">${ord.map((k, p) => `<button class="btn" data-k="${k}"><span class="k">${"ABCD"[p]}</span><span>${C.o[k]}</span></button>`).join("")}</div>
-    <div class="conf" ${rec.tries ? "hidden" : ""}><span>How sure are you?</span><button class="btn" data-s="1">I'm sure</button><button class="btn" data-s="0">Not sure</button></div>
+    <div class="conf" ${rec.tries || prior ? "hidden" : ""}><span>How sure are you?</span><button class="btn" data-s="1">I'm sure</button><button class="btn" data-s="0">Not sure</button></div>
     <div class="row" style="margin-top:14px"><button class="btn gold" id="chk" disabled>Check</button></div><div class="msg" id="cpm"></div>`;
   stage.appendChild(box);
   setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
   const chk = $("#chk", box), m = $("#cpm", box);
   const upd = () => chk.disabled = pick < 0 || (!st.cp[i]?.done && tries === 0 && sure === null);
-  let tries = 0;
+  let tries = prior ? 1 : 0;
+  if (prior) msg(m, "info", "Your first answer to this checkpoint is already saved for your confidence map. This is your second try.");
   box.querySelectorAll(".opts .btn").forEach(b => b.onclick = () => { pick = +b.dataset.k; box.querySelectorAll(".opts .btn").forEach(x => x.classList.toggle("sel", x === b)); box.querySelectorAll(".opts .btn").forEach(x => x.classList.remove("wrong")); upd(); });
   box.querySelectorAll(".conf .btn").forEach(b => b.onclick = () => { sure = b.dataset.s === "1"; box.querySelectorAll(".conf .btn").forEach(x => x.classList.toggle("sel", x === b)); upd(); });
   chk.onclick = () => {
     const ok = pick === 0; tries++;
     const replay = st.cp[i] && st.cp[i].done;
-    if (!replay && tries === 1) { st.cp[i] = { sure, first: ok, tries: 1 }; $(".conf", box).hidden = true; }
+    if (!replay && !prior && tries === 1) { st.cp[i] = { sure, first: ok, tries: 1 }; $(".conf", box).hidden = true; save(); }
     const btn = box.querySelector(`.opts .btn[data-k="${pick}"]`);
     if (ok || tries >= 2) {
       box.querySelectorAll(".opts .btn").forEach(x => { x.disabled = true; x.classList.remove("sel"); if (+x.dataset.k === 0) x.classList.add("right"); });
